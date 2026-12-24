@@ -1,0 +1,13 @@
+{
+  "slowScale": 0.3,
+  "slowSeconds": 1.2,
+  "slowEaseSeconds": 0.6,
+  "surpriseStunSeconds": 2.5,
+  "punchFieldOfView": -9,
+  "punchSeconds": 0.7,
+  "shakeMetres": 0.25,
+  "squadEngageRadius": 35,
+  "squadDefendRadius": 5,
+  "squadFlankMetres": 10,
+  "squadSpacing": 1.2
+}

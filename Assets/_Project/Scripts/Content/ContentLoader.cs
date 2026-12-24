@@ -96,6 +96,7 @@ namespace GanimiKava.Content
                 case "combat": SetSingle(ref r.Combat, Convert<CombatTuning>(json, path, errors), path, errors); break;
                 case "ai": SetSingle(ref r.Ai, Convert<AiTuning>(json, path, errors), path, errors); break;
                 case "behaviors": AddItems(r.Behaviors, json, path, errors); break;
+                case "ambush": SetSingle(ref r.Ambush, Convert<AmbushTuning>(json, path, errors), path, errors); break;
                 case "economy": SetSingle(ref r.Economy, Convert<Economy>(json, path, errors), path, errors); break;
                 case "daily": SetSingle(ref r.Daily, Convert<DailyChallenge>(json, path, errors), path, errors); break;
                 default: errors.Add($"{ManifestPath}: unknown file type '{file.type}' for '{path}'."); break;

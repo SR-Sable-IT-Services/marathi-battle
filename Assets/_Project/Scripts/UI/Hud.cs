@@ -10,8 +10,9 @@ namespace GanimiKava.UI
         private const int Samples = 5;
 
         private readonly VisualElement fill, healthFill, crosshair, test;
-        private readonly Label stamina, hidden, language, open, health, fallen, alarm;
+        private readonly Label stamina, hidden, language, open, health, fallen, alarm, shout;
         private ContentRegistry content;
+        private float shoutUntil;
         private string currentLanguage;
 
         public Hud(VisualElement root, ContentRegistry content, System.Action toggleLanguage)
@@ -38,6 +39,8 @@ namespace GanimiKava.UI
             crosshair = GameUI.Box(centre, 14, 14, 7, Color.white);
             crosshair.pickingMode = PickingMode.Ignore;
             fallen = GameUI.Label(centre, 72);
+            shout = GameUI.Label(centre, 84);
+            shout.style.color = new Color(1f, 0.65f, 0.1f);
 
             stamina = GameUI.Label(panel, 30);
             var bar = GameUI.Box(panel, 420, 18, 9, new Color(0f, 0f, 0f, 0.5f));
@@ -71,6 +74,13 @@ namespace GanimiKava.UI
             hidden.style.color = concealment > 0f ? new Color(0.5f, 1f, 0.5f) : Color.white;
         }
 
+        /// <summary>A large message for a moment, such as the ambush cry.</summary>
+        public void Shout(string textKey)
+        {
+            shout.text = content.Text(textKey, currentLanguage);
+            shoutUntil = Time.unscaledTime + 2f;
+        }
+
         public void ShowAlarm(bool alarmed, float secondsLeft)
         {
             alarm.text = !alarmed ? ""
@@ -81,6 +91,7 @@ namespace GanimiKava.UI
         public void ShowCombat(float healthFraction, bool aiming, bool down)
         {
             healthFill.style.width = 420f * Mathf.Clamp01(healthFraction);
+            if (Time.unscaledTime > shoutUntil) shout.text = "";
             crosshair.style.display = aiming && !down ? DisplayStyle.Flex : DisplayStyle.None;
             fallen.style.display = down ? DisplayStyle.Flex : DisplayStyle.None;
         }

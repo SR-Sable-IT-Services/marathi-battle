@@ -16,7 +16,7 @@ A step is ticked only after it works in Unity. Checked against BRIEF.md on 2026-
       hero special abilities, object pooling
 - [ ] 6. Enemy AI (written; decisions tested; not verified in Unity): NavMesh, patrol, vision cones, noise, alert states, search, flank, call for help,
       reinforcements; infantry, scouts, cavalry, elephants (fear fire), artillery, supply carts
-- [ ] 7. Squad orders (hold, attack, flank, retreat, trigger trap), tutari ambush trigger, 5 traps, slow-mo,
+- [ ] 7. (written; rules tested; not verified in Unity) Squad orders (hold, attack, flank, retreat, trigger trap), tutari ambush trigger, 5 traps, slow-mo,
       camera punch
 - [ ] 8. LevelBuilder + flow from JSON
   - state machine Scout > Plan > Stealth > Strike > Withdraw > Result, with tests

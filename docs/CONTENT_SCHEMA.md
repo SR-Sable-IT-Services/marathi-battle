@@ -15,7 +15,7 @@ All files live in `Assets/StreamingAssets/content/`. The code truth is `Scripts/
 - Check content: menu **Ganimi Kava > Content > Validate**.
 
 ## manifest.json
-File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level, player, camera, controls, animation, combat, ai, behaviors. Bump `contentVersion` on every content release.
+File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level, player, camera, controls, animation, combat, ai, behaviors, ambush. Bump `contentVersion` on every content release.
 
 ```json
 {
@@ -204,7 +204,8 @@ Enemies need `perception`; `loot` is loot points.
 ```
 
 ## traps
-`type`: rockslide, rollingLogs, grassFire, bridgeCut, smoke.
+`type`: rockslide, rollingLogs, grassFire, bridgeCut, smoke. One use each; they hurt enemies only. `damage` is per
+second for grassFire. grassFire and smoke last `durationSeconds`; `delaySeconds` is the warning before any trap strikes.
 
 ```json
 {
@@ -215,7 +216,9 @@ Enemies need `perception`; `loot` is loot points.
   "damage": 150,
   "radius": 6,
   "durationSeconds": 2,
-  "assetKey": "traps/rockslide"
+  "assetKey": "traps/rockslide",
+  "delaySeconds": 0.8,
+  "knockbackMetres": 1.5
 }
 ```
 
@@ -354,7 +357,9 @@ enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock,
     "mavla_archers"
   ],
   "trapIds": [
-    "rockslide"
+    "rockslide",
+    "grass_fire",
+    "smoke"
   ],
   "planBudget": 110,
   "reinforcementSeconds": 120,
@@ -455,13 +460,35 @@ enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock,
     {
       "id": "east_slope",
       "position": [
-        7,
+        1,
         0,
-        -4
+        -6
       ],
       "allowedTypes": [
         "rockslide",
         "rollingLogs"
+      ]
+    },
+    {
+      "id": "dry_grass",
+      "position": [
+        -1,
+        0,
+        12
+      ],
+      "allowedTypes": [
+        "grassFire"
+      ]
+    },
+    {
+      "id": "road_bend",
+      "position": [
+        1,
+        0,
+        26
+      ],
+      "allowedTypes": [
+        "smoke"
       ]
     }
   ],
@@ -584,7 +611,7 @@ Over-the-shoulder camera. Angles in degrees; look speed is per screen unit dragg
 ```
 
 ## controls
-Exactly one control per `action`: move, sprint, crouch, dodge, attack, shoot, special. `corner`: bottomLeft, bottomRight. `x`, `y`, `size` in
+Exactly one control per `action`: move, sprint, crouch, dodge, attack, shoot, special, horn, orderHold, orderAttack, orderFlank, orderRetreat, trap. `corner`: bottomLeft, bottomRight, topCentre (x from the middle, y from the top). `x`, `y`, `size` in
 1920x1080 units. The saved control layout overrides these.
 
 ```json
@@ -683,6 +710,25 @@ What a kind of enemy does once alarmed. Enemy units name one in `behaviorId`.
   "flees": false,
   "fearsFire": false,
   "callsForHelp": true
+}
+```
+
+## ambush.json
+Slow-motion and camera kick after a surprise ambush (`slowSeconds` is real time), and how squads behave.
+
+```json
+{
+  "slowScale": 0.3,
+  "slowSeconds": 1.2,
+  "slowEaseSeconds": 0.6,
+  "surpriseStunSeconds": 2.5,
+  "punchFieldOfView": -9,
+  "punchSeconds": 0.7,
+  "shakeMetres": 0.25,
+  "squadEngageRadius": 35,
+  "squadDefendRadius": 5,
+  "squadFlankMetres": 10,
+  "squadSpacing": 1.2
 }
 ```
 

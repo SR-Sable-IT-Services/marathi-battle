@@ -16,6 +16,7 @@
    - Attack **J**, aim/shoot **K** (hold, then release), special **Q**. A convoy (blue figures)
      enters after a few seconds. The line on the ground is what each one can see; the dot is white, yellow
      (suspicious) or red (alarmed). Sneak up crouched, or get seen and watch the countdown.
+   - Horn **H** while they are unaware for slow-motion. Trap **T**. Squad orders **1-4** (hold, attack, flank, retreat).
    - Crouch in the yellow grass: the top left should show "hidden".
    - **अक्षर चाचणी** (Text test): see which column shows Marathi correctly.
 8. Phone: **File > Build Profiles > Android > Switch Platform**, then **Ganimi Kava > Build > Android APK**

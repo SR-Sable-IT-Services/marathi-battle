@@ -26,6 +26,7 @@ namespace GanimiKava.Player
         private Hud hud;
         private HeroCombat combat;
         private Battlefield field;
+        private HeroCamera cameraRig;
         private EnemyDirector director;
         private float noiseTimer;
 
@@ -51,18 +52,28 @@ namespace GanimiKava.Player
             surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
             surface.BuildNavMesh();
             field = new GameObject("Battlefield").AddComponent<Battlefield>();
-            field.Init(content, content.Difficulties[DifficultyId], new EventBus());
+            var events = new EventBus();
+            events.Subscribe<AmbushSprung>(e => services.Analytics.Log(AnalyticsEvents.AmbushTriggered,
+                new Dictionary<string, object> { { "surprise", e.Surprise } }));
+            events.Subscribe<TrapSprung>(e => services.Analytics.Log(AnalyticsEvents.TrapUsed,
+                new Dictionary<string, object> { { "trap", e.TrapId } }));
+            events.Subscribe<UnitFell>(e =>
+            {
+                if (e.Friendly) services.Analytics.Log(AnalyticsEvents.UnitLost,
+                    new Dictionary<string, object> { { "unit", e.UnitId } });
+            });
+            field.Init(content, content.Difficulties[DifficultyId], events);
 
-            var cameraRig = new GameObject("CameraPivot").AddComponent<HeroCamera>();
+            cameraRig = new GameObject("CameraPivot").AddComponent<HeroCamera>();
             cameraRig.Init(content.Camera, input, settings.sensitivity, level.heroSpawn.rotationY);
             hero = SpawnHero(cameraRig.transform);
             cameraRig.Follow(hero);
-            SpawnCharacters();
 
             var root = GameUI.CreateRoot(gameObject);
             controls = new TouchControls(root, content, settings, input);
             hud = new Hud(root, content, ToggleLanguage);
             combat.Attach(controls, hud);
+            SpawnCharacters();
             Refresh();
             StartCoroutine(ClearAtEndOfFrame());
         }
@@ -99,7 +110,7 @@ namespace GanimiKava.Player
             return controller;
         }
 
-        // The hero's model, plus the level's squads waiting in cover, all from their content entries.
+        // The hero's model, the convoy, the squads and the traps, all from content.
         private async void SpawnCharacters()
         {
             try
@@ -114,34 +125,41 @@ namespace GanimiKava.Player
                 hero.Combatant.SetAnimator(model);
                 hero.GetComponent<WeaponUser>().SetAnimator(model);
 
-                for (var i = 0; i < level.squadIds.Count && i < level.coverSpots.Count; i++)
-                {
-                    var unit = content.Units[level.squadIds[i]];
-                    var centre = Playground.ToVector(level.coverSpots[i].position);
-                    for (var n = 0; n < unit.squadSize; n++)
-                    {
-                        var place = new GameObject($"{unit.id}_{n}");
-                        place.transform.position = centre + new Vector3((n - unit.squadSize / 2f) * 0.9f, 0f, 0f);
-                        // So that enemy arrows can hit them.
-                        var collider = place.AddComponent<CapsuleCollider>();
-                        collider.height = 1.8f;
-                        collider.radius = 0.35f;
-                        collider.center = Vector3.up * 0.9f;
-                        var ally = place.AddComponent<Combatant>();
-                        ally.Init(field, unit, true);
-                        // Waiting in cover, so as hidden as the spot allows.
-                        ally.Concealment = level.coverSpots[i].concealment;
-                        ally.SetAnimator(await spawner.SpawnAsync(unit, place.transform));
-                    }
-                }
-
                 director = new GameObject("EnemyDirector").AddComponent<EnemyDirector>();
                 director.Init(field, spawner, level);
+
+                var commander = new GameObject("SquadCommander").AddComponent<SquadCommander>();
+                var ambush = gameObject.AddComponent<AmbushDirector>();
+                ambush.Init(field, input, hero.transform, cameraRig, commander, director, PlaceTraps(), hud);
+                await commander.Init(field, spawner, level, ambush.Ambush);
             }
             catch (System.Exception e)
             {
                 Debug.LogWarning($"[Ganimi Kava] {e.Message} Run 'Ganimi Kava > Setup > Run Project Setup'.");
             }
+        }
+
+        // Each of the level's traps goes in the first free spot that takes it.
+        private List<TrapDevice> PlaceTraps()
+        {
+            var placed = new List<TrapDevice>();
+            var used = new HashSet<string>();
+            foreach (var id in level.trapIds)
+            {
+                var trap = services.Content.Traps[id];
+                foreach (var spot in level.trapSpots)
+                {
+                    if (!spot.allowedTypes.Contains(trap.type) || !used.Add(spot.id)) continue;
+                    var device = new GameObject(id).AddComponent<TrapDevice>();
+                    device.transform.position = Playground.ToVector(spot.position);
+                    device.Init(field, trap);
+                    Playground.Shape(PrimitiveType.Cube, "Marker", device.transform.position + Vector3.up * 0.15f,
+                        new Vector3(0.8f, 0.3f, 0.8f), new Color(0.5f, 0.1f, 0.1f), false).transform.SetParent(device.transform);
+                    placed.Add(device);
+                    break;
+                }
+            }
+            return placed;
         }
 
         // Footsteps, a few times a second.
@@ -199,7 +217,7 @@ namespace GanimiKava.Player
             }
         }
 
-        // For testing in the Editor: WASD, Shift sprint, C crouch, Space dodge, J attack, K aim/shoot, Q special; drag with the mouse to look.
+        // For testing in the Editor: WASD, Shift sprint, C crouch, Space dodge, J attack, K aim/shoot, Q special, H horn, T trap, 1-4 orders; drag with the mouse to look.
         private void ReadKeyboard()
         {
             var keys = Keyboard.current;
@@ -211,6 +229,12 @@ namespace GanimiKava.Player
             if (keys.spaceKey.wasPressedThisFrame) input.DodgePressed = true;
             if (keys.jKey.wasPressedThisFrame) input.AttackPressed = true;
             if (keys.qKey.wasPressedThisFrame) input.SpecialPressed = true;
+            if (keys.hKey.wasPressedThisFrame) input.HornPressed = true;
+            if (keys.tKey.wasPressedThisFrame) input.TrapPressed = true;
+            if (keys.digit1Key.wasPressedThisFrame) input.Order = SquadOrder.Hold;
+            if (keys.digit2Key.wasPressedThisFrame) input.Order = SquadOrder.Attack;
+            if (keys.digit3Key.wasPressedThisFrame) input.Order = SquadOrder.Flank;
+            if (keys.digit4Key.wasPressedThisFrame) input.Order = SquadOrder.Retreat;
             if (keys.kKey.wasPressedThisFrame) input.Aiming = true;
             if (keys.kKey.wasReleasedThisFrame)
             {

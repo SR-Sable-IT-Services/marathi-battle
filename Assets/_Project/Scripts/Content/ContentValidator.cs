@@ -40,6 +40,7 @@ namespace GanimiKava.Content
                 AnimationAndAssets();
                 CombatRules();
                 AiRules();
+                AmbushRules();
                 foreach (var level in r.Levels.Values) LevelRules(level);
             }
 
@@ -184,6 +185,10 @@ namespace GanimiKava.Content
                     Range(at, "damage", t.damage, 0f, 10000f);
                     Range(at, "radius", t.radius, 0.5f, 50f);
                     Range(at, "durationSeconds", t.durationSeconds, 0f, 120f);
+                    Range(at, "delaySeconds", t.delaySeconds, 0f, 10f);
+                    Range(at, "knockbackMetres", t.knockbackMetres, 0f, 15f);
+                    if (t.type == TrapType.GrassFire || t.type == TrapType.Smoke)
+                        Range(at, "durationSeconds", t.durationSeconds, 1f, 120f);
                 }
 
                 foreach (var c in r.Conditions.Values)
@@ -312,6 +317,23 @@ namespace GanimiKava.Content
                 Range("ai", "attackPauseSeconds", a.attackPauseSeconds, 0f, 10f);
             }
 
+            private void AmbushRules()
+            {
+                var a = r.Ambush;
+                if (a == null) { Fail("ambush", "missing"); return; }
+                Range("ambush", "slowScale", a.slowScale, 0.05f, 1f);
+                Range("ambush", "slowSeconds", a.slowSeconds, 0f, 10f);
+                Range("ambush", "slowEaseSeconds", a.slowEaseSeconds, 0f, 5f);
+                Range("ambush", "surpriseStunSeconds", a.surpriseStunSeconds, 0f, 10f);
+                Range("ambush", "punchFieldOfView", a.punchFieldOfView, -30f, 30f);
+                Range("ambush", "punchSeconds", a.punchSeconds, 0.05f, 5f);
+                Range("ambush", "shakeMetres", a.shakeMetres, 0f, 2f);
+                Range("ambush", "squadEngageRadius", a.squadEngageRadius, 5f, 200f);
+                Range("ambush", "squadDefendRadius", a.squadDefendRadius, 1f, 30f);
+                Range("ambush", "squadFlankMetres", a.squadFlankMetres, 2f, 40f);
+                Range("ambush", "squadSpacing", a.squadSpacing, 0.6f, 5f);
+            }
+
             private void AnimationAndAssets()
             {
                 var a = r.Animation;
@@ -377,7 +399,8 @@ namespace GanimiKava.Content
                 {
                     var at = Id("control", button.id);
                     Text(at, button.textKey);
-                    Range(at, "x", button.x, 0f, 1500f);
+                    var minX = button.corner == ScreenCorner.TopCentre ? -900f : 0f;
+                    Range(at, "x", button.x, minX, 1500f);
                     Range(at, "y", button.y, 0f, 900f);
                     Range(at, "size", button.size, 80f, 600f);
                 }

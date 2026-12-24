@@ -102,9 +102,10 @@ namespace GanimiKava.AI
         {
             var ai = field.Content.Ai;
             var eye = transform.position + Vector3.up * ai.eyeHeight;
+            if (field.InSmoke(transform.position)) return;
             foreach (var other in field.Combatants)
             {
-                if (!other.Friendly || !other.Fighter.Alive) continue;
+                if (!other.Friendly || !other.Fighter.Alive || field.InSmoke(other.transform.position)) continue;
                 var strength = Vision.Strength(eye.ToVec3(), transform.forward.ToVec3(), other.transform.position.ToVec3(),
                     range, self.Unit.perception.visionAngle, other.Concealment, self.Unit.perception.detectsHidden,
                     condition.torchesRevealUnits, ai);

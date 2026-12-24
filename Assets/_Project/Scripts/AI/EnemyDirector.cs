@@ -29,6 +29,19 @@ namespace GanimiKava.AI
             foreach (var wave in level.waves) Schedule(wave);
         }
 
+        /// <summary>True once any enemy has raised the alarm.</summary>
+        public bool Alarmed => Reinforcements != null && Reinforcements.Started;
+
+        /// <summary>The horn is heard by every enemy close enough to answer a shout.</summary>
+        public void AlarmAll(Vector3 threat)
+        {
+            var radius = field.Content.Ai.callForHelpRadius;
+            foreach (var enemy in agents)
+                if (enemy.Alive && (enemy.transform.position - threat).sqrMagnitude <= radius * radius)
+                    enemy.Brain.Alarm(threat.ToVec3());
+            RaiseAlarm();
+        }
+
         internal void RaiseAlarm()
         {
             if (Reinforcements.Started) return;

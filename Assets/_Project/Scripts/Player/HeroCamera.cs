@@ -12,6 +12,8 @@ namespace GanimiKava.Player
         private PlayerInputState input;
         private HeroController hero;
         private float sensitivity, yaw, pitch = 10f, height;
+        private CinemachineCamera lens;
+        private Vector3 shake;
 
         public void Init(CameraTuning cameraTuning, PlayerInputState inputState, float userSensitivity, float startYaw)
         {
@@ -31,6 +33,7 @@ namespace GanimiKava.Player
             if (main.GetComponent<CinemachineBrain>() == null) main.gameObject.AddComponent<CinemachineBrain>();
 
             var virtualCamera = new GameObject("HeroCamera").AddComponent<CinemachineCamera>();
+            lens = virtualCamera;
             virtualCamera.Follow = transform;
             virtualCamera.Lens.FieldOfView = tuning.fieldOfView;
 
@@ -51,6 +54,13 @@ namespace GanimiKava.Player
             Place();
         }
 
+        /// <summary>A momentary change of zoom and position, for impact.</summary>
+        public void Kick(float fieldOfView, Vector3 offset)
+        {
+            if (lens != null) lens.Lens.FieldOfView = tuning.fieldOfView + fieldOfView;
+            shake = offset;
+        }
+
         private void LateUpdate()
         {
             if (hero == null) return;
@@ -63,7 +73,7 @@ namespace GanimiKava.Player
 
         private void Place()
         {
-            transform.SetPositionAndRotation(hero.transform.position + Vector3.up * height, Quaternion.Euler(pitch, yaw, 0f));
+            transform.SetPositionAndRotation(hero.transform.position + Vector3.up * height + shake, Quaternion.Euler(pitch, yaw, 0f));
         }
     }
 }

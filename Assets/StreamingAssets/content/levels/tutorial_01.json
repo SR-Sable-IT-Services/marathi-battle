@@ -13,7 +13,9 @@
     "mavla_archers"
   ],
   "trapIds": [
-    "rockslide"
+    "rockslide",
+    "grass_fire",
+    "smoke"
   ],
   "planBudget": 110,
   "reinforcementSeconds": 120,
@@ -114,13 +116,35 @@
     {
       "id": "east_slope",
       "position": [
-        7,
+        1,
         0,
-        -4
+        -6
       ],
       "allowedTypes": [
         "rockslide",
         "rollingLogs"
+      ]
+    },
+    {
+      "id": "dry_grass",
+      "position": [
+        -1,
+        0,
+        12
+      ],
+      "allowedTypes": [
+        "grassFire"
+      ]
+    },
+    {
+      "id": "road_bend",
+      "position": [
+        1,
+        0,
+        26
+      ],
+      "allowedTypes": [
+        "smoke"
       ]
     }
   ],

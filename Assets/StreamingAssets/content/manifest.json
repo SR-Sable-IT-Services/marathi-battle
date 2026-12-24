@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 5,
+  "contentVersion": 6,
   "files": [
     {
       "type": "difficulty",
@@ -89,6 +89,10 @@
     {
       "type": "behaviors",
       "path": "behaviors.json"
+    },
+    {
+      "type": "ambush",
+      "path": "ambush.json"
     }
   ]
 }

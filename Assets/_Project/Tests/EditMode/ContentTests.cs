@@ -66,7 +66,7 @@ namespace GanimiKava.Tests
         public void EveryTrapNeedsASpot()
         {
             var content = new TestContent();
-            content.Replace("levels/tutorial_01.json", "\"trapIds\": [", "\"trapIds\": [\"smoke\",");
+            content.Replace("levels/tutorial_01.json", "\"trapIds\": [", "\"trapIds\": [\"rope_bridge\",");
             AssertRejected(content, "no trap spot");
         }
 

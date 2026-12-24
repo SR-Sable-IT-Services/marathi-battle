@@ -23,5 +23,8 @@
 | Hit detection by reach and arc, arrows by sphere cast | Predictable on phones; no physics-driven melee. |
 | Enemy decisions live in `EnemyBrain` (engine-free); `Scripts/AI` supplies senses and moves | Stealth rules can be tested exactly. |
 | NavMesh is built at runtime from colliders | Levels come from data, so there is no baked scene. |
+| Orders apply to all squads together | Quick to use on a phone; per-squad selection can be added later. |
+| Traps hurt enemies only | Keeps the first version forgiving. |
+| Being spotted springs the ambush without the surprise bonus | Rewards waiting for the right moment. |
 | Newtonsoft JSON for content | JsonUtility cannot read dictionaries or report missing fields well. |
 | Unity `.meta` files are generated on the laptop and committed | GUIDs must come from the Editor that imports the assets. |

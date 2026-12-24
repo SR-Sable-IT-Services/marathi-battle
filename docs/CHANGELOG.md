@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Ambush: horn with slow-motion, camera punch and surprise stun; squad orders hold/attack/flank/retreat; five
+  one-use traps including fire that frightens elephants and blinding smoke.
 - Enemy AI: vision cones with cover and night torches, hearing, suspicious/alarmed/searching states, calls for
   help, flanking, fleeing carts, fire fear, convoy waves, reinforcement timer. Replaces the training enemies.
 - Combat: health, sword combos, bow with aim-assist and ammo, hit stun, knockback, falling and getting up, rally

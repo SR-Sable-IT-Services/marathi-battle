@@ -56,6 +56,14 @@ namespace GanimiKava.UI
         public static void Place(VisualElement element, ScreenCorner corner, float x, float y)
         {
             element.style.position = Position.Absolute;
+            if (corner == ScreenCorner.TopCentre)
+            {
+                element.style.top = y;
+                element.style.left = Length.Percent(50);
+                var half = element.style.width.value.value / 2f;
+                element.style.marginLeft = x - half;
+                return;
+            }
             element.style.bottom = y;
             if (corner == ScreenCorner.BottomLeft) element.style.left = x;
             else element.style.right = x;

@@ -139,6 +139,9 @@ namespace GanimiKava.Content
         public float damage;
         public float radius;
         public float durationSeconds;
+        /// <summary>Warning time between pulling the trap and it striking.</summary>
+        public float delaySeconds;
+        public float knockbackMetres;
         public string assetKey;
     }
 
@@ -437,9 +440,31 @@ namespace GanimiKava.Content
         public bool callsForHelp;
     }
 
-    public enum ControlAction { Move, Sprint, Crouch, Dodge, Attack, Shoot, Special }
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class AmbushTuning
+    {
+        public float slowScale;
+        /// <summary>Real seconds, not slowed game seconds.</summary>
+        public float slowSeconds;
+        public float slowEaseSeconds;
+        public float surpriseStunSeconds;
+        public float punchFieldOfView;
+        public float punchSeconds;
+        public float shakeMetres;
+        public float squadEngageRadius;
+        public float squadDefendRadius;
+        public float squadFlankMetres;
+        public float squadSpacing;
+    }
 
-    public enum ScreenCorner { BottomLeft, BottomRight }
+    public enum ControlAction
+    {
+        Move, Sprint, Crouch, Dodge, Attack, Shoot, Special,
+        Horn, OrderHold, OrderAttack, OrderFlank, OrderRetreat, Trap
+    }
+
+    /// <summary>For TopCentre, x is the offset from the middle and y the distance from the top.</summary>
+    public enum ScreenCorner { BottomLeft, BottomRight, TopCentre }
 
     /// <summary>Default place of one touch control, in 1920x1080 units from a corner.</summary>
     public sealed class ControlButton : ContentItem

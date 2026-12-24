@@ -17,6 +17,17 @@ namespace GanimiKava.Combat
 
         /// <summary>Burning spots that frighten some enemies. Traps add to this.</summary>
         public readonly List<Vector3> Fires = new List<Vector3>();
+        /// <summary>Active smoke traps. Nothing sees into or out of them.</summary>
+        public readonly List<TrapDevice> Smokes = new List<TrapDevice>();
+
+        public bool InSmoke(Vector3 position)
+        {
+            foreach (var smoke in Smokes)
+                if ((smoke.transform.position - position).sqrMagnitude <= smoke.Trap.radius * smoke.Trap.radius)
+                    return true;
+            return false;
+        }
+
         /// <summary>A sound at a position, heard out to a radius.</summary>
         public event System.Action<Vector3, float> NoiseMade;
 

@@ -52,6 +52,12 @@ namespace GanimiKava.UI
                         case ControlAction.Attack: Press(box, () => input.AttackPressed = true, null); break;
                         case ControlAction.Special: Press(box, () => input.SpecialPressed = true, null); break;
                         case ControlAction.Shoot: ShootButton(box); break;
+                        case ControlAction.Horn: Press(box, () => input.HornPressed = true, null); break;
+                        case ControlAction.Trap: Press(box, () => input.TrapPressed = true, null); break;
+                        case ControlAction.OrderHold: Press(box, () => input.Order = SquadOrder.Hold, null); break;
+                        case ControlAction.OrderAttack: Press(box, () => input.Order = SquadOrder.Attack, null); break;
+                        case ControlAction.OrderFlank: Press(box, () => input.Order = SquadOrder.Flank, null); break;
+                        case ControlAction.OrderRetreat: Press(box, () => input.Order = SquadOrder.Retreat, null); break;
                     }
                 }
             }

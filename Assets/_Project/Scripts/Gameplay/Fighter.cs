@@ -30,6 +30,8 @@ namespace GanimiKava.Gameplay
             return taken;
         }
 
+        public void Stun(float seconds) => stunLeft = Math.Max(stunLeft, seconds);
+
         public void Rally(float damageMultiplier, float seconds)
         {
             buff = damageMultiplier;

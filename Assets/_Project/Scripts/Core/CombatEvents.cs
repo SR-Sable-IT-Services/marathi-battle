@@ -16,6 +16,18 @@ namespace GanimiKava.Core
 
     public readonly struct EnemiesAlarmed { }
 
+    public readonly struct AmbushSprung
+    {
+        public readonly bool Surprise;
+        public AmbushSprung(bool surprise) { Surprise = surprise; }
+    }
+
+    public readonly struct TrapSprung
+    {
+        public readonly string TrapId;
+        public TrapSprung(string trapId) { TrapId = trapId; }
+    }
+
     public readonly struct ReinforcementsArrived { }
 
     public readonly struct UnitFell

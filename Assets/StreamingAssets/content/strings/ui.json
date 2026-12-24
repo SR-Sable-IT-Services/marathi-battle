@@ -22,5 +22,13 @@
   {"id": "hud.health", "mr": "जीव", "en": "Health"},
   {"id": "hud.fallen", "mr": "पडलात", "en": "You fell"},
   {"id": "hud.reinforcements", "mr": "कुमक येत आहे", "en": "Reinforcements in"},
-  {"id": "hud.arrived", "mr": "कुमक आली!", "en": "Reinforcements are here!"}
+  {"id": "hud.arrived", "mr": "कुमक आली!", "en": "Reinforcements are here!"},
+  {"id": "control.horn", "mr": "तुतारी", "en": "Horn"},
+  {"id": "control.hold", "mr": "थांबा", "en": "Hold"},
+  {"id": "control.assault", "mr": "हल्ला", "en": "Attack"},
+  {"id": "control.flank", "mr": "घेरा", "en": "Flank"},
+  {"id": "control.retreat", "mr": "माघार", "en": "Retreat"},
+  {"id": "control.trap", "mr": "सापळा", "en": "Trap"},
+  {"id": "hud.ambush", "mr": "हर हर महादेव!", "en": "Ambush!"},
+  {"id": "hud.surprise", "mr": "शत्रू बेसावध!", "en": "Caught by surprise!"}
 ]}
