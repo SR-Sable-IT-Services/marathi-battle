@@ -1,4 +1,5 @@
 using System.IO;
+using System.Reflection;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.SceneManagement;
@@ -48,6 +49,18 @@ namespace GanimiKava.EditorTools
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
 
             UseNewInputSystem();
+            UseAdvancedText();
+        }
+
+        // Needed for Devanagari shaping. The setting has no public API in this Unity version.
+        private static void UseAdvancedText()
+        {
+            var property = System.Type.GetType("UnityEditor.UIElements.UIToolkitProjectSettings, UnityEditor.UIElementsModule")
+                ?.GetProperty("enableAdvancedText",
+                    BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
+            if (property == null)
+                Debug.LogWarning("[Ganimi Kava] Turn on Project Settings > UI Toolkit > Enable Advanced Text Generator.");
+            else property.SetValue(null, true);
         }
 
         // There is no public API for "Active Input Handling"; 1 = Input System package only.

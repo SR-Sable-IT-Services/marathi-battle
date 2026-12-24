@@ -8,7 +8,7 @@
 3. Clone the repo, add the folder in Unity Hub and open it. If asked
    to enable the new Input System, choose **Yes**.
 4. Menu **Ganimi Kava > Setup > Run Project Setup** (also creates placeholder characters and Addressables).
-5. **Edit > Project Settings > UI Toolkit > Enable Advanced Text Generator**. Restart Unity.
+5. Restart Unity once, so the input and Marathi text settings apply.
 6. **Window > General > Test Runner > EditMode > Run All**. All tests should pass.
 7. Open `Assets/_Project/Scenes/Boot.unity` and press **Play**.
    - **Main menu:** Campaign > The First Ambush > pick difficulty > Start. **Settings** has language, camera, graphics,

@@ -1,0 +1,117 @@
+# Tests, then the Android APK. See docs/CI.md for the three secrets the Unity steps need.
+name: build
+
+on:
+  push:
+    paths: ['Assets/**', 'Packages/**', 'ProjectSettings/**', 'tools/**', '.github/workflows/**']
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  checks: write
+
+env:
+  UNITY_IMAGE: unityci/editor:ubuntu-6000.3.31f1-android-4
+
+jobs:
+  rules:
+    name: Game rules tests (no Unity)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet test tools/dotnet-tests/Tests/Tests.csproj
+
+  android:
+    name: Android APK
+    needs: rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Look for the Unity licence
+        id: licence
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ] && [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Add the UNITY_LICENSE, UNITY_EMAIL and UNITY_PASSWORD secrets (docs/CI.md). No APK was built."
+            exit 1
+          fi
+
+      - name: Free disk space for the Unity image
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
+          restore-keys: Library-Android-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}-
+
+      # A separate run, so that the settings it changes are in force when the build starts the editor again.
+      - name: Set up the project
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          customImage: ${{ env.UNITY_IMAGE }}
+          buildMethod: GanimiKava.EditorTools.ProjectSetup.Run
+          versioning: None
+          allowDirtyBuild: true
+
+      - name: Build the APK
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          customImage: ${{ env.UNITY_IMAGE }}
+          buildMethod: GanimiKava.EditorTools.AndroidBuild.BuildForCi
+          buildName: GanimiKava
+          versioning: None
+          allowDirtyBuild: true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GanimiKava-apk
+          path: build/Android/*.apk
+          if-no-files-found: error
+
+      # One fixed download link for the phone.
+      - name: Publish the APK as the latest test build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk=$(ls build/Android/*.apk | head -1)
+          gh release delete test-build --yes --cleanup-tag || true
+          gh release create test-build "$apk" --prerelease --target "$GITHUB_SHA" \
+            --title "Test build ${GITHUB_SHA::7}" \
+            --notes "Debug-signed test APK. Uninstall an older one before installing."
+
+      # After publishing, so a failing test still leaves an APK to try; the run is marked failed.
+      - name: Unity edit-mode tests
+        uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          testMode: EditMode
+          customImage: ${{ env.UNITY_IMAGE }}
+          githubToken: ${{ github.token }}
