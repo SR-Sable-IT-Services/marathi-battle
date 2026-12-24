@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 7,
+  "contentVersion": 8,
   "files": [
     {
       "type": "difficulty",
@@ -93,6 +93,10 @@
     {
       "type": "ambush",
       "path": "ambush.json"
+    },
+    {
+      "type": "options",
+      "path": "options.json"
     }
   ]
 }

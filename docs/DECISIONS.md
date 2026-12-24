@@ -29,5 +29,8 @@
 | Each level plays in its own runtime scene | Replaying just unloads it. |
 | An escape wins only if `winEnemyLosses` of the convoy fell | Stops winning by running away. |
 | Escape closes `escapeGraceSeconds` after reinforcements arrive | The new arrivals get a chance to matter. |
+| Menus and levels are each a runtime scene, switched by `AppRunner` | No hand-built scenes; leaving clears everything. |
+| Settings buttons step through values instead of sliders | Simple to use on a phone and to build from code. |
+| A level opens when the previous one is cleared on any difficulty | Easy players can finish the story. |
 | Newtonsoft JSON for content | JsonUtility cannot read dictionaries or report missing fields well. |
 | Unity `.meta` files are generated on the laptop and committed | GUIDs must come from the Editor that imports the assets. |

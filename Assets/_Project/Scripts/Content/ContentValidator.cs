@@ -41,6 +41,7 @@ namespace GanimiKava.Content
                 CombatRules();
                 AiRules();
                 AmbushRules();
+                OptionRules();
                 foreach (var level in r.Levels.Values) LevelRules(level);
             }
 
@@ -338,6 +339,31 @@ namespace GanimiKava.Content
                 Range("ambush", "squadSpacing", a.squadSpacing, 0.6f, 5f);
                 Range("ambush", "escapeWaitSeconds", a.escapeWaitSeconds, 0f, 120f);
                 Range("ambush", "escapeGraceSeconds", a.escapeGraceSeconds, 0f, 600f);
+            }
+
+            private void OptionRules()
+            {
+                var o = r.Options;
+                if (o == null) { Fail("options", "missing"); return; }
+                Range("options", "sensitivityMin", o.sensitivityMin, 0.1f, 1f);
+                Range("options", "sensitivityMax", o.sensitivityMax, 1f, 5f);
+                Range("options", "sensitivityStep", o.sensitivityStep, 0.05f, 1f);
+                Range("options", "volumeStep", o.volumeStep, 0.05f, 0.5f);
+                Range("options", "controlScaleMin", o.controlScaleMin, 0.5f, 1f);
+                Range("options", "controlScaleMax", o.controlScaleMax, 1f, 2.5f);
+                Range("options", "controlScaleStep", o.controlScaleStep, 0.05f, 0.5f);
+                if (o.frameRates.Count == 0) Fail("options", "needs a frame rate");
+                foreach (var rate in o.frameRates) Range("options", "frameRate", rate, 30, 120);
+                if (o.graphics.Count == 0) Fail("options", "needs a graphics preset");
+                if (o.graphics.Select(g => g.id).Distinct().Count() != o.graphics.Count) Fail("options", "graphics ids repeat");
+                foreach (var g in o.graphics)
+                {
+                    var at = Id("graphics", g.id);
+                    Text(at, g.nameKey);
+                    Range(at, "renderScale", g.renderScale, 0.5f, 1f);
+                    Range(at, "shadowDistance", g.shadowDistance, 0f, 200f);
+                    if (g.msaa != 1 && g.msaa != 2 && g.msaa != 4 && g.msaa != 8) Fail(at, "msaa must be 1, 2, 4 or 8");
+                }
             }
 
             private static bool IsColour(string value) =>

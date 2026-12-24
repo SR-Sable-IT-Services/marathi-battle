@@ -43,7 +43,7 @@ namespace GanimiKava.UI
         }
 
         /// <summary>A side panel of text with one action button, over a draggable view.</summary>
-        public void ShowBriefing(string title, IEnumerable<string> lines, string action, Action pressed, string language, Action toggle)
+        public void ShowBriefing(string title, IEnumerable<string> lines, string action, Action pressed, string pause, Action pausePressed)
         {
             Clear();
             DragArea();
@@ -61,7 +61,7 @@ namespace GanimiKava.UI
             foreach (var text in lines) Line(panel, text, 30, Color.white);
 
             Button(screen, action, 420, pressed, bottom: 40, right: 60);
-            Button(screen, language, 240, toggle, top: 40, right: 60);
+            Button(screen, pause, 240, pausePressed, top: 40, right: 60);
         }
 
         /// <summary>Adds or relabels a tappable marker; place it each frame with <see cref="MoveSpot"/>.</summary>
@@ -88,7 +88,7 @@ namespace GanimiKava.UI
             spot.box.style.top = panelPosition.y - 60f;
         }
 
-        public void ShowResult(string title, IEnumerable<string> lines, string retry, Action pressed)
+        public void ShowResult(string title, IEnumerable<string> lines, string retry, Action pressed, string map, Action mapPressed)
         {
             Clear();
             var back = Full();
@@ -99,8 +99,8 @@ namespace GanimiKava.UI
 
             Line(back, title, 80, Accent);
             foreach (var text in lines) Line(back, text, 36, Color.white);
-            var button = Button(back, retry, 360, pressed);
-            button.style.marginTop = 30;
+            Button(back, retry, 360, pressed).style.marginTop = 30;
+            Button(back, map, 360, mapPressed).style.marginTop = 20;
         }
 
         private static VisualElement Full()

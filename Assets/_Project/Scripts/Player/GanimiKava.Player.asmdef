@@ -12,7 +12,9 @@
     "Unity.Cinemachine",
     "GanimiKava.Combat",
     "GanimiKava.AI",
-    "Unity.AI.Navigation"
+    "Unity.AI.Navigation",
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
   ],
   "noEngineReferences": false,
   "autoReferenced": true

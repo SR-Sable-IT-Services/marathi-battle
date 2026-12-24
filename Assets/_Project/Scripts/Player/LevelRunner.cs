@@ -17,12 +17,6 @@ namespace GanimiKava.Player
     /// <summary>Plays one level from content, from scouting to the result, in its own scene.</summary>
     public sealed class LevelRunner : MonoBehaviour
     {
-        // Level and difficulty selection arrive with the menus (step 9).
-        private const string LevelId = "tutorial_01";
-        private const string DifficultyId = "normal";
-
-        private static int attempt;
-
         private readonly PlayerInputState input = new PlayerInputState();
         private GameServices services;
         private ContentRegistry content;
@@ -46,40 +40,19 @@ namespace GanimiKava.Player
         private AmbushDirector ambush;
         private readonly List<GameObject> routes = new List<GameObject>();
         private float noiseTimer, started;
-        private bool arrived, ended, alive;
+        private bool arrived, ended, alive, paused;
+        private string levelId, difficultyId;
+        private Page pausePage;
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void Register()
-        {
-            attempt = 0;
-            GameBootstrap.Ready -= Begin;
-            GameBootstrap.Ready += Begin;
-        }
-
-        // Everything a level creates goes into its own scene, so unloading it clears the lot.
-        private static void Begin(GameServices ready)
-        {
-            SceneManager.SetActiveScene(SceneManager.CreateScene($"Level_{++attempt}"));
-            new GameObject("LevelRunner").AddComponent<LevelRunner>().Build(ready);
-        }
-
-        private void Restart()
-        {
-            var old = gameObject.scene;
-            var next = services;
-            Time.timeScale = 1f;
-            // Start the new level only once the old one (and its camera) is gone.
-            SceneManager.UnloadSceneAsync(old).completed += _ => Begin(next);
-        }
-
-        private void Build(GameServices ready)
+        public void Build(GameServices ready, string playLevelId, string playDifficultyId)
         {
             services = ready;
             content = services.Content;
-            level = content.Levels[LevelId];
-            difficulty = content.Difficulties[DifficultyId];
+            levelId = playLevelId;
+            difficultyId = playDifficultyId;
+            level = content.Levels[levelId];
+            difficulty = content.Difficulties[difficultyId];
             var settings = services.Save.Data.settings;
-            Application.targetFrameRate = settings.targetFps;
 
             LevelBuilder.Build(level, content.Conditions[level.conditionId]);
             field = new GameObject("Battlefield").AddComponent<Battlefield>();
@@ -102,7 +75,7 @@ namespace GanimiKava.Player
             play.style.left = play.style.right = play.style.top = play.style.bottom = 0;
             root.Add(play);
             controls = new TouchControls(play, content, settings, input);
-            hud = new Hud(play, content, ToggleLanguage);
+            hud = new Hud(play, content, Pause);
             combat.Attach(controls, hud);
             screens = new FlowScreens(root) { Dragged = overhead.Pan };
 
@@ -136,7 +109,7 @@ namespace GanimiKava.Player
 
         private void Log(string name, string key = null, object value = null)
         {
-            var parameters = new Dictionary<string, object> { { "level", LevelId }, { "difficulty", DifficultyId } };
+            var parameters = new Dictionary<string, object> { { "level", levelId }, { "difficulty", difficultyId } };
             if (key != null) parameters[key] = value;
             services.Analytics.Log(name, parameters);
         }
@@ -225,7 +198,7 @@ namespace GanimiKava.Player
             {
                 flow.FinishScout();
                 ShowPlan();
-            }, Say("hud.language"), ToggleLanguage);
+            }, Say("pause.button"), Pause);
         }
 
         private void ShowPlan()
@@ -233,7 +206,7 @@ namespace GanimiKava.Player
             screens.Objective(Say(level.nameKey));
             screens.ShowBriefing(Say("flow.plan"),
                 new[] { Say("flow.plan_hint"), $"{Say("flow.budget")}: {plan.Left} / {plan.Budget}" },
-                Say("flow.start"), StartStealth, Say("hud.language"), ToggleLanguage);
+                Say("flow.start"), StartStealth, Say("pause.button"), Pause);
             foreach (var spot in level.coverSpots)
                 SpotButton(spot.id, $"{Say(CoverKey(spot.type))} {Mathf.RoundToInt(spot.concealment * 100f)}%");
             foreach (var spot in level.trapSpots) SpotButton(spot.id, Say("flow.trap_spot"));
@@ -321,6 +294,13 @@ namespace GanimiKava.Player
         private void Update()
         {
             if (!alive || ended) return;
+            // Escape is also the Android back button.
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                if (paused) Resume();
+                else Pause();
+            }
+            if (paused) return;
             ReadKeyboard();
             if (flow.Phase == LevelPhase.Scout || flow.Phase == LevelPhase.Plan) return;
 
@@ -353,7 +333,7 @@ namespace GanimiKava.Player
 
         private void LateUpdate()
         {
-            if (!alive || ended) return;
+            if (!alive || ended || paused) return;
             if (flow.Phase == LevelPhase.Plan) PlaceSpotButtons();
             if (flow.Phase == LevelPhase.Scout || flow.Phase == LevelPhase.Plan) return;
 
@@ -423,7 +403,8 @@ namespace GanimiKava.Player
             lines.Add($"{Say("result.enemies")}: {tally.EnemiesDefeated} / {tally.EnemiesTotal}");
             lines.Add($"{Say("result.loot")}: {tally.Loot} / {tally.LootTotal}");
             lines.Add($"{Say("result.squad")}: {tally.SquadSurvived} / {tally.SquadStarted}");
-            screens.ShowResult(Say(flow.Won ? "result.victory" : "result.defeat"), lines, Say("result.retry"), Restart);
+            screens.ShowResult(Say(flow.Won ? "result.victory" : "result.defeat"), lines,
+                Say("result.retry"), () => AppRunner.Play(levelId, difficultyId), Say("result.map"), AppRunner.OpenMap);
         }
 
         private void Record(out int stars, out Reward reward)
@@ -445,7 +426,7 @@ namespace GanimiKava.Player
             stars = LevelScore.Stars(level.starGoals, tally);
             reward = LevelScore.Rewards(level, content.Economy, difficulty, stars, tally.Loot);
             var data = services.Save.Data;
-            data.RecordClear(LevelId, DifficultyId, stars);
+            data.RecordClear(levelId, difficultyId, stars);
             data.hons += reward.hons;
             data.xp += reward.xp;
             if (difficulty.badgeId != null && !data.badges.Contains(difficulty.badgeId)) data.badges.Add(difficulty.badgeId);
@@ -453,7 +434,7 @@ namespace GanimiKava.Player
 
             if (level.mode != LevelMode.HoldPass) Log(AnalyticsEvents.WithdrawSuccess, "survivors", tally.SquadSurvived);
             Log(AnalyticsEvents.LevelComplete, "stars", stars);
-            Debug.Log($"[Ganimi Kava] {LevelId} won in {Time.time - started:0}s");
+            Debug.Log($"[Ganimi Kava] {levelId} won in {Time.time - started:0}s");
         }
 
         // Footsteps, a few times a second.
@@ -467,13 +448,65 @@ namespace GanimiKava.Player
             field.MakeNoise(hero.transform.position, radius);
         }
 
-        private void ToggleLanguage()
+        private void Pause()
+        {
+            if (paused || ended) return;
+            paused = true;
+            Time.timeScale = 0f;
+            Freeze(true);
+            ShowPauseMenu();
+        }
+
+        private void ShowPauseMenu()
+        {
+            pausePage = new Page(root, Say("pause.title"));
+            pausePage.Add(Say("pause.resume"), Resume);
+            pausePage.Add(Say("pause.restart"), () => AppRunner.Play(levelId, difficultyId));
+            pausePage.Add(Say("menu.settings"), () =>
+            {
+                pausePage.Close();
+                pausePage = null;
+                SettingsMenu.Show(root, services, false, () =>
+                {
+                    ApplySettings();
+                    ShowPauseMenu();
+                });
+            });
+            pausePage.Add(Say("pause.quit"), AppRunner.OpenMap);
+        }
+
+        private void Resume()
+        {
+            // Null while the settings page is up; its Back button returns to the pause menu.
+            if (pausePage == null) return;
+            pausePage.Close();
+            pausePage = null;
+            paused = false;
+            Time.timeScale = 1f;
+            Freeze(false);
+        }
+
+        // Stops the scripts that act on button presses or set the game speed.
+        private void Freeze(bool frozen)
+        {
+            var action = flow.Phase != LevelPhase.Scout && flow.Phase != LevelPhase.Plan;
+            hero.enabled = !frozen && action;
+            combat.enabled = !frozen && action;
+            if (ambush != null) ambush.enabled = !frozen;
+        }
+
+        private void ApplySettings()
         {
             var settings = services.Save.Data.settings;
-            settings.language = settings.language == ContentRegistry.Marathi ? ContentRegistry.English : ContentRegistry.Marathi;
-            services.Save.Save();
-            Log(AnalyticsEvents.LanguageChanged, "language", settings.language);
+            cameraRig.Sensitivity = settings.sensitivity;
+            hero.GetComponent<WeaponUser>().AssistStrength = settings.aimAssist ? difficulty.aimAssist : 0f;
             Refresh();
+        }
+
+        // A call or a switch to another app pauses the game.
+        private void OnApplicationPause(bool away)
+        {
+            if (away && alive) Pause();
         }
 
         // Every script has read this frame's presses by then.

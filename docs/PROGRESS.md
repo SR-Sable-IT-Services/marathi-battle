@@ -1,10 +1,10 @@
 # Progress
 
 ## Done
-- Engine-free logic of steps 2-8: 84 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
+- Engine-free logic of steps 2-9: 89 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
 
 ## In progress
-- Steps 1-8 wait for the first open on the laptop.
+- Steps 1-9 wait for the first open on the laptop.
 - Step 4: spawning, Animator, Addressables generator and Mixamo import rules written. No art yet (placeholders).
 
 ## Next
@@ -12,10 +12,12 @@
 - Commit the files Unity generates (`.meta`, `ProjectSettings/`, `Packages/`, `Assets/AddressableAssetsData`,
   `Assets/_Project/Data`, `Prefabs`, `Scenes`).
 - Add Mixamo characters (docs/MIXAMO.md) and CC0 art once LFS budget allows.
-- Step 9: menu, chapter map, level and difficulty select, story cards, pause, settings.
+- Step 10: tutorial events, 15 levels, Chapters 1-3, story cards.
 
 ## Open issues
-- Orders go to all squads at once. Level and difficulty are fixed in `LevelRunner` until step 9.
+- Music, sound and vibration settings are saved but do nothing until step 12.
+- Graphics presets change the URP asset at runtime; in the Editor that change stays after Play.
+- Orders go to all squads at once. 
 - Loot counts when an enemy falls. Monsoon changes light, fog and speed; rain effects are step 12.
 - Terrain art keys in levels are not loaded yet; levels are built from placeholder shapes.
 - Only the tutorial level exists, so hold-the-pass, raid, night, fog and monsoon are untried in play.

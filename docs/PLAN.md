@@ -23,7 +23,7 @@ A step is ticked only after it works in Unity. Checked against BRIEF.md on 2026-
   - scout camera, budget placement, cover/detection meter, loot, escape zones, units left behind are lost
   - level modes (ambush, hold the pass, raid); day, night torches, fog, monsoon
   - results, fail reasons (spotted/overrun/timeout), stars per difficulty, Hard unlock, level analytics events
-- [ ] 9. UI: menu, chapter map, level + difficulty select, story cards, HUD, pause, results; settings (control
+- [ ] 9. (written; rules tested; not verified in Unity) UI: menu, chapter map, level + difficulty select, story cards, HUD, pause, results; settings (control
       layout editor, sensitivity, aim assist, graphics presets, 30/60 fps, music/SFX, haptics, language);
       UI strings in JSON, mr default + en
 - [ ] 10. Content: tutorial (tutorial_step events) + 15 levels x 3 difficulties, Chapters 1-3, bilingual story

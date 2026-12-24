@@ -54,6 +54,8 @@ namespace GanimiKava.Player
             Place();
         }
 
+        public float Sensitivity { set => sensitivity = value; }
+
         public void SetView(bool active)
         {
             if (lens != null) lens.gameObject.SetActive(active);

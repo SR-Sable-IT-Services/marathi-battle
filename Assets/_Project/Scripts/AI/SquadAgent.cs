@@ -36,6 +36,8 @@ namespace GanimiKava.AI
 
         private void Update()
         {
+            if (Time.timeScale <= 0f) return;
+
             if (!self.Fighter.Alive)
             {
                 if (agent.enabled)

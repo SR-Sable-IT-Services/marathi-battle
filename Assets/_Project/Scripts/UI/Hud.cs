@@ -4,18 +4,16 @@ using UnityEngine.UIElements;
 
 namespace GanimiKava.UI
 {
-    /// <summary>Stamina bar, hidden indicator, language button and the Marathi rendering test.</summary>
+    /// <summary>Health, stamina, hidden indicator, alarm, shouts and the pause button.</summary>
     public sealed class Hud
     {
-        private const int Samples = 5;
-
-        private readonly VisualElement fill, healthFill, crosshair, test;
-        private readonly Label stamina, hidden, language, open, health, fallen, alarm, shout;
+        private readonly VisualElement fill, healthFill, crosshair;
+        private readonly Label stamina, hidden, pause, health, fallen, alarm, shout;
         private ContentRegistry content;
         private float shoutUntil;
         private string currentLanguage;
 
-        public Hud(VisualElement root, ContentRegistry content, System.Action toggleLanguage)
+        public Hud(VisualElement root, ContentRegistry content, System.Action pressedPause)
         {
             this.content = content;
 
@@ -50,16 +48,18 @@ namespace GanimiKava.UI
             alarm = GameUI.Label(panel, 40);
             alarm.style.color = new Color(1f, 0.35f, 0.25f);
 
-            language = TopButton(root, 60, toggleLanguage);
-            open = TopButton(root, 320, () => test.style.display = DisplayStyle.Flex);
-            test = BuildTest(root);
+            var button = GameUI.Box(root, 240, 80, 16, new Color(0f, 0f, 0f, 0.5f));
+            button.style.position = Position.Absolute;
+            button.style.top = 40;
+            button.style.right = 60;
+            button.RegisterCallback<PointerDownEvent>(_ => pressedPause());
+            pause = GameUI.Label(button, 30);
         }
 
         public void Refresh(string newLanguage)
         {
             currentLanguage = newLanguage;
-            language.text = content.Text("hud.language", newLanguage);
-            open.text = content.Text("test.open", newLanguage);
+            pause.text = content.Text("pause.button", newLanguage);
             stamina.text = content.Text("hud.stamina", newLanguage);
             health.text = content.Text("hud.health", newLanguage);
             fallen.text = content.Text("hud.fallen", newLanguage);
@@ -94,54 +94,6 @@ namespace GanimiKava.UI
             if (Time.unscaledTime > shoutUntil) shout.text = "";
             crosshair.style.display = aiming && !down ? DisplayStyle.Flex : DisplayStyle.None;
             fallen.style.display = down ? DisplayStyle.Flex : DisplayStyle.None;
-        }
-
-        private static Label TopButton(VisualElement root, float right, System.Action clicked)
-        {
-            var box = GameUI.Box(root, 240, 80, 16, new Color(0f, 0f, 0f, 0.5f));
-            box.style.position = Position.Absolute;
-            box.style.top = 40;
-            box.style.right = right;
-            box.RegisterCallback<PointerDownEvent>(_ => clicked());
-            return GameUI.Label(box, 30);
-        }
-
-        // Shows the same words with both text engines, to see which one joins Devanagari correctly.
-        private VisualElement BuildTest(VisualElement root)
-        {
-            var screen = new VisualElement();
-            screen.style.position = Position.Absolute;
-            screen.style.left = screen.style.right = screen.style.top = screen.style.bottom = 0;
-            screen.style.backgroundColor = new Color(0.08f, 0.06f, 0.05f, 0.98f);
-            screen.style.flexDirection = FlexDirection.Row;
-            screen.style.justifyContent = Justify.SpaceAround;
-            screen.style.paddingTop = 80;
-            screen.style.display = DisplayStyle.None;
-            root.Add(screen);
-
-            foreach (var advanced in new[] { false, true })
-            {
-                var column = new VisualElement();
-                screen.Add(column);
-                var title = GameUI.Label(column, 44);
-                title.text = content.Text(advanced ? "test.advanced" : "test.standard");
-                title.style.color = new Color(1f, 0.65f, 0.1f);
-                TextGeneratorChoice.Apply(title, advanced);
-                for (var i = 1; i <= Samples; i++)
-                {
-                    var sample = GameUI.Label(column, 48);
-                    sample.text = content.Text($"test.sample_{i}");
-                    sample.style.marginTop = 30;
-                    TextGeneratorChoice.Apply(sample, advanced);
-                }
-            }
-
-            var close = GameUI.Box(screen, 220, 80, 16, new Color(1f, 1f, 1f, 0.2f));
-            close.style.position = Position.Absolute;
-            close.style.bottom = 40;
-            close.RegisterCallback<PointerDownEvent>(_ => screen.style.display = DisplayStyle.None);
-            GameUI.Label(close, 32).text = content.Text("test.close");
-            return screen;
         }
     }
 }

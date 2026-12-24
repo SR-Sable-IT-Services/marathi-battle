@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Menus: main menu, chapter map with stars, story card with difficulty choice, pause, settings with button layout
+  editor, graphics presets and frame rate. The Marathi text test moved into Settings.
 - Level flow: scout view with route and composition, budgeted planning by tapping spots, stealth, strike,
   withdraw and result with stars, rewards, saving and replay; hold-the-pass and raid rules; lighting and fog per
   condition; night torches.

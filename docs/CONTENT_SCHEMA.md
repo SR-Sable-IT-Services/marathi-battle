@@ -15,7 +15,7 @@ All files live in `Assets/StreamingAssets/content/`. The code truth is `Scripts/
 - Check content: menu **Ganimi Kava > Content > Validate**.
 
 ## manifest.json
-File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level, player, camera, controls, animation, combat, ai, behaviors, ambush. Bump `contentVersion` on every content release.
+File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level, player, camera, controls, animation, combat, ai, behaviors, ambush, options. Bump `contentVersion` on every content release.
 
 ```json
 {
@@ -741,6 +741,48 @@ Slow-motion and camera kick after a surprise ambush (`slowSeconds` is real time)
   "squadSpacing": 1.2,
   "escapeWaitSeconds": 8,
   "escapeGraceSeconds": 30
+}
+```
+
+## options.json
+The choices offered in Settings. `msaa` is 1, 2, 4 or 8.
+
+```json
+{
+  "sensitivityMin": 0.4,
+  "sensitivityMax": 2.0,
+  "sensitivityStep": 0.2,
+  "volumeStep": 0.2,
+  "frameRates": [
+    30,
+    60
+  ],
+  "controlScaleMin": 0.7,
+  "controlScaleMax": 1.5,
+  "controlScaleStep": 0.1,
+  "graphics": [
+    {
+      "id": "low",
+      "nameKey": "graphics.low",
+      "renderScale": 0.7,
+      "shadowDistance": 0,
+      "msaa": 1
+    },
+    {
+      "id": "medium",
+      "nameKey": "graphics.medium",
+      "renderScale": 0.85,
+      "shadowDistance": 30,
+      "msaa": 2
+    },
+    {
+      "id": "high",
+      "nameKey": "graphics.high",
+      "renderScale": 1.0,
+      "shadowDistance": 60,
+      "msaa": 4
+    }
+  ]
 }
 ```
 

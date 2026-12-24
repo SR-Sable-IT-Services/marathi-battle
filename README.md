@@ -11,6 +11,8 @@
 5. **Edit > Project Settings > UI Toolkit > Enable Advanced Text Generator**. Restart Unity.
 6. **Window > General > Test Runner > EditMode > Run All**. All tests should pass.
 7. Open `Assets/_Project/Scenes/Boot.unity` and press **Play**.
+   - **Main menu:** Campaign > The First Ambush > pick difficulty > Start. **Settings** has language, camera, graphics,
+     button layout and the text test. **Esc** pauses a level.
    - **Scout:** drag to look; the red line is the enemy route. Press **Make the plan**.
    - **Plan:** tap the spots to cycle squads and traps within the budget, then **Begin**.
    - Move **WASD**, sprint **Shift**, crouch **C**, dodge **Space**, drag to look. On-screen controls also work.
@@ -20,7 +22,7 @@
      Crouch in the yellow grass: the top left should show "hidden".
    - **Win:** strike while they are unaware, beat at least 3 of the convoy, then reach the green circle
      (order retreat so your men follow). Check the result screen and **Play again**.
-   - **अक्षर चाचणी** (Text test): see which column shows Marathi correctly.
+   - In Settings, **अक्षर चाचणी** (Text test): see which column shows Marathi correctly.
 8. Phone: **File > Build Profiles > Android > Switch Platform**, then **Ganimi Kava > Build > Android APK**
    (`Builds/GanimiKava.apk`). Repeat the text test there, and try moving and looking with two fingers.
 9. Commit what Unity generated (`git add -A`) and push.

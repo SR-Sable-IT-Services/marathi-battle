@@ -472,6 +472,31 @@ namespace GanimiKava.Content
         public float escapeGraceSeconds;
     }
 
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class GraphicsPreset
+    {
+        public string id;
+        public string nameKey;
+        public float renderScale;
+        public float shadowDistance;
+        public int msaa;
+    }
+
+    /// <summary>The choices offered in Settings.</summary>
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class OptionsTuning
+    {
+        public float sensitivityMin;
+        public float sensitivityMax;
+        public float sensitivityStep;
+        public float volumeStep;
+        public List<int> frameRates;
+        public float controlScaleMin;
+        public float controlScaleMax;
+        public float controlScaleStep;
+        public List<GraphicsPreset> graphics;
+    }
+
     public enum ControlAction
     {
         Move, Sprint, Crouch, Dodge, Attack, Shoot, Special,

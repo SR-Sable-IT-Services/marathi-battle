@@ -1,0 +1,36 @@
+{
+  "sensitivityMin": 0.4,
+  "sensitivityMax": 2.0,
+  "sensitivityStep": 0.2,
+  "volumeStep": 0.2,
+  "frameRates": [
+    30,
+    60
+  ],
+  "controlScaleMin": 0.7,
+  "controlScaleMax": 1.5,
+  "controlScaleStep": 0.1,
+  "graphics": [
+    {
+      "id": "low",
+      "nameKey": "graphics.low",
+      "renderScale": 0.7,
+      "shadowDistance": 0,
+      "msaa": 1
+    },
+    {
+      "id": "medium",
+      "nameKey": "graphics.medium",
+      "renderScale": 0.85,
+      "shadowDistance": 30,
+      "msaa": 2
+    },
+    {
+      "id": "high",
+      "nameKey": "graphics.high",
+      "renderScale": 1.0,
+      "shadowDistance": 60,
+      "msaa": 4
+    }
+  ]
+}
