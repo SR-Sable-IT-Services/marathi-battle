@@ -10,7 +10,7 @@ A step is ticked only after it works in Unity. Checked against BRIEF.md on 2026-
   - first: Marathi rendering test on a phone (TextMeshPro vs UI Toolkit Advanced Text Generator), bundle
     Noto Sans Devanagari (OFL)
   - third-person move/sprint/dodge/crouch, stamina, Cinemachine camera, touch joystick + buttons, event bus
-- [ ] 4. Characters and animation: Humanoid + Mixamo steps, shared Animator + override controllers, data-driven
+- [ ] 4. Characters and animation (system written, not verified in Unity; real art waits for LFS budget): Humanoid + Mixamo steps, shared Animator + override controllers, data-driven
       spawning, Addressables groups made by an Editor script, check asset keys resolve, CC0 art + CREDITS.md
 - [ ] 5. Combat: talwar/dandpatta combos, bow and thrown weapons, hit reactions, knockback, health, aim-assist,
       hero special abilities, object pooling

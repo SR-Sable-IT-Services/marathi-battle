@@ -8,7 +8,9 @@
     "GanimiKava.Core",
     "GanimiKava.Content",
     "GanimiKava.Meta",
-    "GanimiKava.Gameplay"
+    "GanimiKava.Gameplay",
+    "Unity.Addressables",
+    "Unity.Addressables.Editor"
   ],
   "includePlatforms": [
     "Editor"

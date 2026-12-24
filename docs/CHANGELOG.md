@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Characters: spawn any unit from data through Addressables, shared Animator + override controllers, placeholder
+  generator, Mixamo import rules and guide, squads shown in cover, asset key checks.
 - Player controller: move, sprint, dodge, crouch/hide, stamina, over-the-shoulder camera, touch controls, keyboard
   for the Editor, Marathi/English toggle, Marathi text test, player/camera/control data, event bus, font.
 - Fixed: loader crashed on `null` list entries; damaged save values could crash the game.

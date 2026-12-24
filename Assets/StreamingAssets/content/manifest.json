@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 2,
+  "contentVersion": 3,
   "files": [
     {
       "type": "difficulty",
@@ -73,6 +73,10 @@
     {
       "type": "strings",
       "path": "strings/ui.json"
+    },
+    {
+      "type": "animation",
+      "path": "animation.json"
     }
   ]
 }

@@ -1,15 +1,18 @@
 # Progress
 
 ## Done
-- Steps 2 and 3 engine-free logic: 44 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
+- Engine-free logic of steps 2-4: 47 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
 
 ## In progress
-- Steps 1-3 wait for the first open on the laptop.
+- Steps 1-4 wait for the first open on the laptop.
+- Step 4: spawning, Animator, Addressables generator and Mixamo import rules written. No art yet (placeholders).
 
 ## Next
-- README "First open" steps, then the Marathi text test and movement feel on a phone.
-- Commit the files Unity generates (`.meta`, `ProjectSettings/`, `Packages/`, `Assets/_Project/Data`, `Scenes`).
-- Choose the UI text engine from the test result; then step 4 (characters and animation).
+- README "First open" steps; Marathi text test and movement feel on a phone; report errors.
+- Commit the files Unity generates (`.meta`, `ProjectSettings/`, `Packages/`, `Assets/AddressableAssetsData`,
+  `Assets/_Project/Data`, `Prefabs`, `Scenes`).
+- Add Mixamo characters (docs/MIXAMO.md) and CC0 art once LFS budget allows.
+- Step 5: combat.
 
 ## Open issues
 - BLOCKER for art/audio: the repository's Git LFS budget is exceeded, so LFS files cannot be pushed. Raise the
@@ -22,6 +25,8 @@
   drag direction and speed, IL2CPP stripping.
 - "Events" content and UI strings have no format yet (backend phase / step 9).
 - Assumed: the tutorial is in addition to the 15 levels. Confirm before step 10.
+- Step 4 Editor code compiled only against 2021.1 `UnityEditor.dll` with a hand-written Addressables stand-in.
+- UNTESTED in Unity: Addressables generation and loading, Animator generation, Mixamo import rules,
 - UNTESTED in Unity: package resolution, editor patch 6000.3.31f1, setup menu, APK build, everything in
   `Scripts/Services` and `Scripts/Editor`, the settings tests, loading content on Android.
 - Content numbers are first guesses, not balanced.

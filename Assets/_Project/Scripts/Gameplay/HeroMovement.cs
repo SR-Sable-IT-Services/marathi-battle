@@ -20,6 +20,7 @@ namespace GanimiKava.Gameplay
         private float dodgeLeft, cooldownLeft, dodgeX, dodgeY;
         private bool exhausted;
 
+        public float BaseSpeed => baseSpeed;
         public Stamina Stamina { get; }
         public bool Crouching { get; private set; }
 

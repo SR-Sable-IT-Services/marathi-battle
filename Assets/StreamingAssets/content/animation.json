@@ -1,0 +1,8 @@
+{
+  "walkBlend": 0.45,
+  "runBlend": 1.0,
+  "sprintBlend": 1.6,
+  "crouchWalkBlend": 0.5,
+  "transitionSeconds": 0.15,
+  "dampSeconds": 0.1
+}

@@ -1,5 +1,7 @@
 using System.IO;
 using UnityEditor;
+using UnityEditor.AddressableAssets.Settings;
+using UnityEditor.AddressableAssets.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
@@ -15,6 +17,13 @@ namespace GanimiKava.EditorTools
             ProjectSetup.Run();
             Directory.CreateDirectory(Path.GetDirectoryName(OutputPath));
             EditorUserBuildSettings.buildAppBundle = false;
+
+            AddressableAssetSettings.BuildPlayerContent(out var addressables);
+            if (!string.IsNullOrEmpty(addressables.Error))
+            {
+                Debug.LogError($"[Ganimi Kava] Addressables build failed: {addressables.Error}");
+                return;
+            }
 
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {

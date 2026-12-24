@@ -7,7 +7,7 @@ All files live in `Assets/StreamingAssets/content/`. The code truth is `Scripts/
 - Every field is required unless listed as optional. Unknown fields are errors.
 - Ids: lowercase snake_case, permanent. Text keys may also use dots.
 - `*Key` fields ending a name or story are text keys (need `mr` and `en`); `assetKey`, `animationSetKey`,
-  `environmentAssetKey` are Addressables keys (not checked against Addressables until step 4).
+  `environmentAssetKey` are Addressables keys, format `folder/name` (see Asset keys and art).
 - Positions are `[x, y, z]` in metres. Enum values are camelCase strings.
 - One error anywhere rejects all content; every error found is logged.
 - Lists cannot contain `null`.
@@ -15,7 +15,7 @@ All files live in `Assets/StreamingAssets/content/`. The code truth is `Scripts/
 - Check content: menu **Ganimi Kava > Content > Validate**.
 
 ## manifest.json
-File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level, player, camera, controls. Bump `contentVersion` on every content release.
+File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level, player, camera, controls, animation. Bump `contentVersion` on every content release.
 
 ```json
 {
@@ -570,6 +570,27 @@ Exactly one control per `action`: move, sprint, crouch, dodge. `corner`: bottomL
   "size": 340
 }
 ```
+
+## animation.json
+Blend points are movement speed / the unit's base speed.
+
+```json
+{
+  "walkBlend": 0.45,
+  "runBlend": 1.0,
+  "sprintBlend": 1.6,
+  "crouchWalkBlend": 0.5,
+  "transitionSeconds": 0.15,
+  "dampSeconds": 0.1
+}
+```
+
+## Asset keys and art
+Keys look like `folder/name` and one key means one kind of asset. **Ganimi Kava > Content > Build Characters and
+Addressables** (also part of Project Setup) registers every key, using:
+- `Assets/_Project/Art/Keys/<key>.prefab` or `.fbx` if present, else a generated placeholder.
+- Animation sets: `Assets/_Project/Art/Animations/<set>/<slot>.fbx`, slots: idle, walk, run, sprint, crouch_idle,
+  crouch_walk, dodge.
 
 ## Save file
 `save.json` in `persistentDataPath`, with `save.json.bak`. Format: `Scripts/Meta/SaveData.cs`. To change it, raise

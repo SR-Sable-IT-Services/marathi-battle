@@ -354,6 +354,18 @@ namespace GanimiKava.Content
         public float collisionRadius;
     }
 
+    /// <summary>Blend points are movement speed divided by the unit's base speed.</summary>
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class AnimationTuning
+    {
+        public float walkBlend;
+        public float runBlend;
+        public float sprintBlend;
+        public float crouchWalkBlend;
+        public float transitionSeconds;
+        public float dampSeconds;
+    }
+
     public enum ControlAction { Move, Sprint, Crouch, Dodge }
 
     public enum ScreenCorner { BottomLeft, BottomRight }

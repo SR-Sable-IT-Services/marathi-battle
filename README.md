@@ -7,11 +7,12 @@
 2. In Unity Hub install **Unity 6.3 LTS** with **Android Build Support** (SDK, NDK, OpenJDK).
 3. Clone the repo, add the folder in Unity Hub and open it. If asked
    to enable the new Input System, choose **Yes**.
-4. Menu **Ganimi Kava > Setup > Run Project Setup**.
+4. Menu **Ganimi Kava > Setup > Run Project Setup** (also creates placeholder characters and Addressables).
 5. **Edit > Project Settings > UI Toolkit > Enable Advanced Text Generator**. Restart Unity.
 6. **Window > General > Test Runner > EditMode > Run All**. All tests should pass.
 7. Open `Assets/_Project/Scenes/Boot.unity` and press **Play**.
    - Move **WASD**, sprint **Shift**, crouch **C**, dodge **Space**, drag to look. The on-screen controls also work.
+   - Squads (placeholder figures) should be standing in the cover spots.
    - Crouch in the yellow grass: the top left should show "hidden".
    - **अक्षर चाचणी** (Text test): see which column shows Marathi correctly.
 8. Phone: **File > Build Profiles > Android > Switch Platform**, then **Ganimi Kava > Build > Android APK**
@@ -21,4 +22,4 @@
 ## Tests without Unity
 `dotnet test tools/dotnet-tests/Tests/Tests.csproj`
 
-Docs are in `docs/`.
+Docs are in `docs/`. Adding real characters: `docs/MIXAMO.md`.

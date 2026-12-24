@@ -23,6 +23,7 @@ namespace GanimiKava.EditorTools
             ApplyPlayerSettings();
             CreatePipeline();
             CreateBootScene();
+            CharacterSetup.Run();
             AssetDatabase.SaveAssets();
             Debug.Log("[Ganimi Kava] Project setup finished. Restart the editor once so the input setting applies.");
         }

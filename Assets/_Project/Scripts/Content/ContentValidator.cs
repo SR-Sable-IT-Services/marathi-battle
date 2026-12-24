@@ -10,6 +10,8 @@ namespace GanimiKava.Content
         private static readonly Regex ContentId = new Regex("^[a-z0-9]+(_[a-z0-9]+)*$");
         private static readonly Regex TextKey = new Regex("^[a-z0-9_]+(\\.[a-z0-9_]+)*$");
 
+        private static readonly Regex AssetKeyFormat = new Regex("^[a-z0-9_]+(/[a-z0-9_]+)+$");
+
         public static List<string> Validate(ContentRegistry registry)
         {
             var check = new Check(registry);
@@ -35,6 +37,7 @@ namespace GanimiKava.Content
                 Progression();
                 Chapters();
                 PlayerAndControls();
+                AnimationAndAssets();
                 foreach (var level in r.Levels.Values) LevelRules(level);
             }
 
@@ -233,6 +236,24 @@ namespace GanimiKava.Content
                 }
             }
 
+            private void AnimationAndAssets()
+            {
+                var a = r.Animation;
+                if (a == null) Fail("animation", "missing");
+                else
+                {
+                    Range("animation", "walkBlend", a.walkBlend, 0.05f, 1f);
+                    Range("animation", "runBlend", a.runBlend, a.walkBlend + 0.01f, 3f);
+                    Range("animation", "sprintBlend", a.sprintBlend, a.runBlend + 0.01f, 5f);
+                    Range("animation", "crouchWalkBlend", a.crouchWalkBlend, 0.05f, 2f);
+                    Range("animation", "transitionSeconds", a.transitionSeconds, 0f, 1f);
+                    Range("animation", "dampSeconds", a.dampSeconds, 0f, 1f);
+                }
+
+                foreach (var group in AssetKeys.Collect(r).GroupBy(x => x.Key))
+                    if (group.Count() > 1) Fail($"asset key '{group.Key}'", "used for two different kinds of asset");
+            }
+
             private void PlayerAndControls()
             {
                 var p = r.Player;
@@ -409,7 +430,8 @@ namespace GanimiKava.Content
 
             private void Asset(string at, string key)
             {
-                if (string.IsNullOrWhiteSpace(key)) Fail(at, "empty asset key");
+                // Keys double as file paths when real art replaces a placeholder.
+                if (key == null || !AssetKeyFormat.IsMatch(key)) Fail(at, $"asset key '{key}' must look like folder/name");
             }
 
             private void Ref<T>(string at, string kind, string id, Dictionary<string, T> target)

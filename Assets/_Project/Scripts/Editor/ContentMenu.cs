@@ -46,7 +46,7 @@ namespace GanimiKava.EditorTools
             AssetDatabase.SaveAssets();
         }
 
-        private static ContentRegistry Load()
+        internal static ContentRegistry Load()
         {
             var result = new ContentLoader(new FileSource()).LoadAsync().GetAwaiter().GetResult();
             foreach (var error in result.Errors) Debug.LogError($"[content] {error}");

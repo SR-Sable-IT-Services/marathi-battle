@@ -1,5 +1,6 @@
 using GanimiKava.Content;
 using GanimiKava.Gameplay;
+using GanimiKava.Services;
 using UnityEngine;
 
 namespace GanimiKava.Player
@@ -12,7 +13,9 @@ namespace GanimiKava.Player
         private Transform visual, view;
         private PlayerTuning tuning;
         private PlayerInputState input;
+        private CharacterAnimator animator;
         private float fallSpeed;
+        private bool squash, wasDodging;
 
         public HeroMovement Movement { get; private set; }
         public bool Moving { get; private set; }
@@ -26,7 +29,16 @@ namespace GanimiKava.Player
             visual = heroVisual;
             view = cameraPivot;
             body = GetComponent<CharacterController>();
+            SetModel(heroVisual, null);
             SetHeight(tuning.standingHeight);
+        }
+
+        /// <summary>The model's pivot is at its feet.</summary>
+        public void SetModel(Transform model, CharacterAnimator driver)
+        {
+            visual = model;
+            animator = driver;
+            squash = model.GetComponent<PlaceholderBody>() != null;
         }
 
         private void Update()
@@ -45,6 +57,13 @@ namespace GanimiKava.Player
             body.Move((direction.normalized * move.Speed + Vector3.down * fallSpeed) * Time.deltaTime);
 
             SetHeight(Movement.Crouching ? tuning.crouchingHeight : tuning.standingHeight);
+
+            if (animator != null)
+            {
+                if (move.Dodging && !wasDodging) animator.PlayDodge();
+                animator.Move(move.Speed / Movement.BaseSpeed, Movement.Crouching);
+            }
+            wasDodging = move.Dodging;
         }
 
         private void SetHeight(float height)
@@ -52,8 +71,8 @@ namespace GanimiKava.Player
             body.radius = tuning.bodyRadius;
             body.height = height;
             body.center = new Vector3(0f, height / 2f, 0f);
-            visual.localScale = new Vector3(tuning.bodyRadius * 2f, height / 2f, tuning.bodyRadius * 2f);
-            visual.localPosition = body.center;
+            // Real models crouch through their animation.
+            if (squash) visual.localScale = new Vector3(1f, height / tuning.standingHeight, 1f);
         }
     }
 }

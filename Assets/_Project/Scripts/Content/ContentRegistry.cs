@@ -23,6 +23,7 @@ namespace GanimiKava.Content
         public readonly Dictionary<string, ControlButton> Controls = new Dictionary<string, ControlButton>();
         public PlayerTuning Player;
         public CameraTuning Camera;
+        public AnimationTuning Animation;
         public Economy Economy;
         public DailyChallenge Daily;
 

@@ -123,3 +123,28 @@ namespace GanimiKava.Tests
         }
     }
 }
+
+namespace GanimiKava.Tests
+{
+    public class AssetKeyTests
+    {
+        [Test]
+        public void EveryKindOfAssetIsCollectedOnce()
+        {
+            var keys = AssetKeys.Collect(new TestContent().Load().Registry);
+            Assert.AreEqual(keys.Count, keys.Select(k => k.Key).Distinct().Count());
+            foreach (AssetKind kind in System.Enum.GetValues(typeof(AssetKind)))
+                Assert.IsTrue(keys.Any(k => k.Kind == kind), kind.ToString());
+        }
+
+        [TestCase("\"assetKey\": \"units/tanaji\"", "\"assetKey\": \"../tanaji\"", "folder/name")]
+        [TestCase("\"assetKey\": \"units/tanaji\"", "\"assetKey\": \"weapons/talwar\"", "two different kinds")]
+        public void BadAssetKeysAreRejected(string find, string replacement, string expected)
+        {
+            var content = new TestContent();
+            content.Replace("units.json", find, replacement);
+            var result = content.Load();
+            Assert.IsTrue(result.Errors.Any(e => e.Contains(expected)), string.Join("\n", result.Errors));
+        }
+    }
+}

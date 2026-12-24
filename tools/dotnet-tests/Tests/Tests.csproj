@@ -5,8 +5,8 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
-    <!-- ProjectSettingsTests needs the Unity Editor, so it is left out. -->
-    <Compile Include="../../../Assets/_Project/Tests/EditMode/**/*.cs" Exclude="../../../Assets/_Project/Tests/EditMode/ProjectSettingsTests.cs" />
+    <!-- ProjectSettingsTests and AddressablesTests need the Unity Editor, so it is left out. -->
+    <Compile Include="../../../Assets/_Project/Tests/EditMode/**/*.cs" Exclude="../../../Assets/_Project/Tests/EditMode/ProjectSettingsTests.cs;../../../Assets/_Project/Tests/EditMode/AddressablesTests.cs" />
     <ProjectReference Include="../Game/Game.csproj" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="NUnit" Version="3.14.0" />
