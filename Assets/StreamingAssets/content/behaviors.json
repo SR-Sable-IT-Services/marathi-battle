@@ -1,0 +1,6 @@
+{"items": [
+  {"id": "soldier", "fights": true, "flanks": false, "flees": false, "fearsFire": false, "callsForHelp": true},
+  {"id": "flanker", "fights": true, "flanks": true, "flees": false, "fearsFire": false, "callsForHelp": true},
+  {"id": "war_beast", "fights": true, "flanks": false, "flees": false, "fearsFire": true, "callsForHelp": false},
+  {"id": "convoy", "fights": false, "flanks": false, "flees": true, "fearsFire": true, "callsForHelp": true}
+]}

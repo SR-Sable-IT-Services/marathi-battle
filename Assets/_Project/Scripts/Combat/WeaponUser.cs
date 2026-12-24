@@ -78,6 +78,7 @@ namespace GanimiKava.Combat
                 field.Tuning.aimAssistDegrees, Ranged.range * self.Unit.stats.range).ToVector3();
 
             Ammo--;
+            if (self.Friendly) field.MakeNoise(transform.position, field.Content.Ai.noiseImpact);
             animator?.PlayShoot();
             field.Fire(self, Ranged, from, aim);
             return true;
@@ -94,7 +95,11 @@ namespace GanimiKava.Combat
             }
 
             var swing = Combo.Tick(Time.deltaTime);
-            if (swing.Started) animator?.PlayAttack(swing.Step);
+            if (swing.Started)
+            {
+                animator?.PlayAttack(swing.Step);
+                if (self.Friendly) field.MakeNoise(transform.position, field.Content.Ai.noiseAttack);
+            }
             if (!swing.Hit) return;
 
             var damage = Melee.damage * self.Unit.stats.damage * self.Fighter.DamageMultiplier * Combo.DamageScale;

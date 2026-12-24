@@ -177,5 +177,21 @@
   "reward": {
     "hons": 80,
     "xp": 60
-  }
+  },
+  "reinforcements": [
+    {
+      "delaySeconds": 0,
+      "pathId": "pass_road",
+      "groups": [
+        {
+          "unitId": "enemy_cavalry",
+          "count": 2
+        },
+        {
+          "unitId": "enemy_infantry",
+          "count": 4
+        }
+      ]
+    }
+  ]
 }

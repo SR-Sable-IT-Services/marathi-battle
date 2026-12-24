@@ -14,7 +14,7 @@ A step is ticked only after it works in Unity. Checked against BRIEF.md on 2026-
       spawning, Addressables groups made by an Editor script, check asset keys resolve, CC0 art + CREDITS.md
 - [ ] 5. Combat (written; rules tested; not verified in Unity): talwar/dandpatta combos, bow and thrown weapons, hit reactions, knockback, health, aim-assist,
       hero special abilities, object pooling
-- [ ] 6. Enemy AI: NavMesh, patrol, vision cones, noise, alert states, search, flank, call for help,
+- [ ] 6. Enemy AI (written; decisions tested; not verified in Unity): NavMesh, patrol, vision cones, noise, alert states, search, flank, call for help,
       reinforcements; infantry, scouts, cavalry, elephants (fear fire), artillery, supply carts
 - [ ] 7. Squad orders (hold, attack, flank, retreat, trigger trap), tutari ambush trigger, 5 traps, slow-mo,
       camera punch

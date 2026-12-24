@@ -1,0 +1,132 @@
+using System.Collections.Generic;
+using GanimiKava.Combat;
+using GanimiKava.Content;
+using GanimiKava.Core;
+using GanimiKava.Gameplay;
+using GanimiKava.Services;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace GanimiKava.AI
+{
+    /// <summary>Spawns a level's convoy, passes shouts between enemies and runs the reinforcement timer.</summary>
+    public sealed class EnemyDirector : MonoBehaviour
+    {
+        private readonly List<EnemyAgent> agents = new List<EnemyAgent>();
+        private Battlefield field;
+        private CharacterSpawner spawner;
+        private Level level;
+        private int spawned;
+
+        public AlarmClock Reinforcements { get; private set; }
+
+        public void Init(Battlefield battlefield, CharacterSpawner characterSpawner, Level currentLevel)
+        {
+            field = battlefield;
+            spawner = characterSpawner;
+            level = currentLevel;
+            Reinforcements = new AlarmClock(DifficultyScaler.ReinforcementSeconds(level.reinforcementSeconds, field.Difficulty));
+            foreach (var wave in level.waves) Schedule(wave);
+        }
+
+        internal void RaiseAlarm()
+        {
+            if (Reinforcements.Started) return;
+            Reinforcements.Start();
+            field.Events.Publish(new EnemiesAlarmed());
+        }
+
+        internal void CallForHelp(EnemyAgent caller)
+        {
+            var radius = field.Content.Ai.callForHelpRadius;
+            foreach (var other in agents)
+                if (other != caller && other.Alive
+                    && (other.transform.position - caller.transform.position).sqrMagnitude <= radius * radius)
+                    other.Brain.Alarm(caller.Brain.LastKnown);
+        }
+
+        private void Update()
+        {
+            if (Reinforcements == null || !Reinforcements.Tick(Time.deltaTime)) return;
+            foreach (var wave in level.reinforcements) Schedule(wave);
+            field.Events.Publish(new ReinforcementsArrived());
+        }
+
+        private async void Schedule(Wave wave)
+        {
+            try
+            {
+                // Game time, so a paused or slowed game delays the convoy too.
+                for (var waited = 0f; waited < wave.delaySeconds; waited += Time.deltaTime)
+                {
+                    await System.Threading.Tasks.Task.Yield();
+                    if (this == null) return;
+                }
+
+                var path = Path(wave.pathId);
+                var row = 0;
+                foreach (var group in wave.groups)
+                {
+                    var count = DifficultyScaler.EnemyCount(group.count, field.Difficulty);
+                    for (var i = 0; i < count; i++, row++)
+                    {
+                        if (this == null) return;
+                        await Spawn(field.Content.Units[group.unitId], path, row);
+                    }
+                }
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogException(e);
+            }
+        }
+
+        private List<Vector3> Path(string id)
+        {
+            var points = new List<Vector3>();
+            foreach (var path in level.paths)
+            {
+                if (path.id != id) continue;
+                foreach (var p in path.points) points.Add(new Vector3(p[0], p[1], p[2]));
+            }
+            return points;
+        }
+
+        private async System.Threading.Tasks.Task Spawn(Unit unit, List<Vector3> path, int row)
+        {
+            // Two abreast, strung out along the start of the path.
+            var forward = (path[1] - path[0]).normalized;
+            var across = Vector3.Cross(Vector3.up, forward);
+            var position = path[0] + across * (row % 2 == 0 ? -1.2f : 1.2f) + forward * (row / 2 * 2f);
+            if (NavMesh.SamplePosition(position, out var hit, 5f, NavMesh.AllAreas)) position = hit.position;
+
+            var body = new GameObject($"{unit.id}_{spawned}");
+            body.transform.SetPositionAndRotation(position, Quaternion.LookRotation(forward));
+
+            var collider = body.AddComponent<CapsuleCollider>();
+            collider.height = 1.8f;
+            collider.radius = 0.4f;
+            collider.center = Vector3.up * 0.9f;
+
+            var agent = body.AddComponent<NavMeshAgent>();
+            agent.radius = 0.4f;
+            agent.angularSpeed = 360f;
+            agent.acceleration = 12f;
+
+            var combatant = body.AddComponent<Combatant>();
+            combatant.Init(field, unit, true);
+            var weapons = body.AddComponent<WeaponUser>();
+            weapons.Init(field, _ => true);
+            var enemy = body.AddComponent<EnemyAgent>();
+            enemy.Init(this, field, field.Content.Conditions[level.conditionId], path, spawned % 2 == 0 ? 1f : -1f);
+            agents.Add(enemy);
+            spawned++;
+
+            var model = await spawner.SpawnAsync(unit, body.transform);
+            if (model == null) return;
+            combatant.SetAnimator(model);
+            weapons.SetAnimator(model);
+            enemy.SetAnimator(model);
+        }
+    }
+}

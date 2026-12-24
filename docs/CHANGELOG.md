@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Enemy AI: vision cones with cover and night torches, hearing, suspicious/alarmed/searching states, calls for
+  help, flanking, fleeing carts, fire fear, convoy waves, reinforcement timer. Replaces the training enemies.
 - Combat: health, sword combos, bow with aim-assist and ammo, hit stun, knockback, falling and getting up, rally
   and hold-the-pass abilities, pooled arrows, attack/shoot/special buttons, training enemies.
 - Characters: spawn any unit from data through Addressables, shared Animator + override controllers, placeholder

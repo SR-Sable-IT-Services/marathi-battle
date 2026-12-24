@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 4,
+  "contentVersion": 5,
   "files": [
     {
       "type": "difficulty",
@@ -81,6 +81,14 @@
     {
       "type": "combat",
       "path": "combat.json"
+    },
+    {
+      "type": "ai",
+      "path": "ai.json"
+    },
+    {
+      "type": "behaviors",
+      "path": "behaviors.json"
     }
   ]
 }

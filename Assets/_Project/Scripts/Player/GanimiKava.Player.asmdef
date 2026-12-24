@@ -10,7 +10,9 @@
     "GanimiKava.UI",
     "Unity.InputSystem",
     "Unity.Cinemachine",
-    "GanimiKava.Combat"
+    "GanimiKava.Combat",
+    "GanimiKava.AI",
+    "Unity.AI.Navigation"
   ],
   "noEngineReferences": false,
   "autoReferenced": true

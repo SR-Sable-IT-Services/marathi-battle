@@ -23,6 +23,7 @@ namespace GanimiKava.Player
         /// <summary>Set while swinging or aiming, so the stick does not turn the hero off the target.</summary>
         public bool FaceLocked;
         public bool Moving { get; private set; }
+        public bool Sprinting { get; private set; }
 
         public void Init(PlayerTuning playerTuning, HeroMovement movement, PlayerInputState inputState,
             Transform heroVisual, Transform cameraPivot)
@@ -54,6 +55,7 @@ namespace GanimiKava.Player
             var direction = yaw * new Vector3(move.DirectionX, 0f, move.DirectionY);
             if (move.Dodging && direction == Vector3.zero) direction = transform.forward;
             Moving = move.Speed > 0f;
+            Sprinting = move.Sprinting;
 
             if (direction.sqrMagnitude > 0.001f && (!FaceLocked || move.Dodging))
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(direction),

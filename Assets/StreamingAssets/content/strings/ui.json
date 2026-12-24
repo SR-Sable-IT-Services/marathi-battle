@@ -20,5 +20,7 @@
   {"id": "control.shoot", "mr": "बाण", "en": "Shoot"},
   {"id": "control.special", "mr": "खास", "en": "Special"},
   {"id": "hud.health", "mr": "जीव", "en": "Health"},
-  {"id": "hud.fallen", "mr": "पडलात", "en": "You fell"}
+  {"id": "hud.fallen", "mr": "पडलात", "en": "You fell"},
+  {"id": "hud.reinforcements", "mr": "कुमक येत आहे", "en": "Reinforcements in"},
+  {"id": "hud.arrived", "mr": "कुमक आली!", "en": "Reinforcements are here!"}
 ]}

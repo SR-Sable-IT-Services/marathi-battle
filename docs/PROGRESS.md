@@ -1,10 +1,10 @@
 # Progress
 
 ## Done
-- Engine-free logic of steps 2-5: 56 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
+- Engine-free logic of steps 2-6: 68 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
 
 ## In progress
-- Steps 1-5 wait for the first open on the laptop.
+- Steps 1-6 wait for the first open on the laptop.
 - Step 4: spawning, Animator, Addressables generator and Mixamo import rules written. No art yet (placeholders).
 
 ## Next
@@ -12,9 +12,12 @@
 - Commit the files Unity generates (`.meta`, `ProjectSettings/`, `Packages/`, `Assets/AddressableAssetsData`,
   `Assets/_Project/Data`, `Prefabs`, `Scenes`).
 - Add Mixamo characters (docs/MIXAMO.md) and CC0 art once LFS budget allows.
-- Step 6: enemy AI (replaces `TrainingEnemy`).
+- Step 7: squad orders, ambush trigger, traps, slow-motion.
 
 ## Open issues
+- Step 6: nothing lights fires until grass-fire traps (step 7). Convoys walk the path back and forth; leaving the
+  valley comes with level flow (step 8). Squads can be attacked but cannot fight back until step 7.
+- AI numbers (sight, hearing, timers) are untuned.
 - Step 5 numbers (damage, timing, assist) are untuned. Feel can only be judged in Unity.
 - No kill-cam or hit effects yet (step 12). Squads stand still until step 7.
 - BLOCKER for art/audio: the repository's Git LFS budget is exceeded, so LFS files cannot be pushed. Raise the

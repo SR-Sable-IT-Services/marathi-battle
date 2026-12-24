@@ -58,6 +58,7 @@ namespace GanimiKava.Combat
 
             if (nearest < float.MaxValue || life <= 0f)
             {
+                if (shooter != null && shooter.Friendly) field.MakeNoise(transform.position, field.Tuning.projectileRadius + field.Content.Ai.noiseImpact);
                 if (struck != null) struck.TakeHit(shooter, damage, transform.position - step, field.Tuning.knockbackMetres);
                 gameObject.SetActive(false);
                 field.Recycle(this);

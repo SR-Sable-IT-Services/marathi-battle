@@ -15,7 +15,14 @@ namespace GanimiKava.Combat
         public CombatTuning Tuning => Content.Combat;
         public readonly List<Combatant> Combatants = new List<Combatant>();
 
+        /// <summary>Burning spots that frighten some enemies. Traps add to this.</summary>
+        public readonly List<Vector3> Fires = new List<Vector3>();
+        /// <summary>A sound at a position, heard out to a radius.</summary>
+        public event System.Action<Vector3, float> NoiseMade;
+
         private Pool<Projectile> projectiles;
+
+        public void MakeNoise(Vector3 position, float radius) => NoiseMade?.Invoke(position, radius);
 
         public void Init(ContentRegistry content, DifficultyProfile difficulty, EventBus events)
         {

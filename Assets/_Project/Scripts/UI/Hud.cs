@@ -10,7 +10,7 @@ namespace GanimiKava.UI
         private const int Samples = 5;
 
         private readonly VisualElement fill, healthFill, crosshair, test;
-        private readonly Label stamina, hidden, language, open, health, fallen;
+        private readonly Label stamina, hidden, language, open, health, fallen, alarm;
         private ContentRegistry content;
         private string currentLanguage;
 
@@ -44,6 +44,8 @@ namespace GanimiKava.UI
             bar.style.alignItems = Align.FlexStart;
             fill = GameUI.Box(bar, 420, 18, 9, new Color(1f, 0.65f, 0.1f));
             hidden = GameUI.Label(panel, 36);
+            alarm = GameUI.Label(panel, 40);
+            alarm.style.color = new Color(1f, 0.35f, 0.25f);
 
             language = TopButton(root, 60, toggleLanguage);
             open = TopButton(root, 320, () => test.style.display = DisplayStyle.Flex);
@@ -67,6 +69,13 @@ namespace GanimiKava.UI
                 ? $"{content.Text("hud.hidden", currentLanguage)} {Mathf.RoundToInt(concealment * 100f)}%"
                 : content.Text("hud.exposed", currentLanguage);
             hidden.style.color = concealment > 0f ? new Color(0.5f, 1f, 0.5f) : Color.white;
+        }
+
+        public void ShowAlarm(bool alarmed, float secondsLeft)
+        {
+            alarm.text = !alarmed ? ""
+                : secondsLeft > 0f ? $"{content.Text("hud.reinforcements", currentLanguage)} {Mathf.CeilToInt(secondsLeft)}"
+                : content.Text("hud.arrived", currentLanguage);
         }
 
         public void ShowCombat(float healthFraction, bool aiming, bool down)

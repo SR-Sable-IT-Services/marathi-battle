@@ -14,6 +14,10 @@ namespace GanimiKava.Core
         }
     }
 
+    public readonly struct EnemiesAlarmed { }
+
+    public readonly struct ReinforcementsArrived { }
+
     public readonly struct UnitFell
     {
         public readonly string UnitId;

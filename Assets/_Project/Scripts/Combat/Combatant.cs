@@ -20,6 +20,10 @@ namespace GanimiKava.Combat
         public bool Friendly { get; private set; }
         /// <summary>Set while dodging.</summary>
         public bool Untouchable;
+        /// <summary>How well cover hides this one from enemies, 0..1.</summary>
+        public float Concealment;
+        /// <summary>Raised when damage is taken, with the attacker if known.</summary>
+        public System.Action<Combatant> Struck;
         public Vector3 Chest => transform.position + Vector3.up * 1.1f;
         /// <summary>Extra knockback movement this frame, for owners that move through a CharacterController.</summary>
         public Vector3 Knockback { get; private set; }
@@ -53,6 +57,7 @@ namespace GanimiKava.Combat
             pushLeft = field.Tuning.knockbackSeconds;
             push = away.normalized * (knockbackMetres / pushLeft);
 
+            Struck?.Invoke(attacker);
             field.Events.Publish(new HitLanded(attacker != null ? attacker.Unit.id : null, Unit.id, taken));
             if (Fighter.Alive) animator?.PlayHit();
             else
@@ -75,7 +80,12 @@ namespace GanimiKava.Combat
 
             Knockback = pushLeft > 0f ? push * Mathf.Min(Time.deltaTime, pushLeft) : Vector3.zero;
             pushLeft -= Time.deltaTime;
-            if (GetComponent<CharacterController>() == null) transform.position += Knockback;
+            if (Knockback != Vector3.zero && GetComponent<CharacterController>() == null)
+            {
+                var agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
+                if (agent != null && agent.isOnNavMesh) agent.Move(Knockback);
+                else transform.position += Knockback;
+            }
 
             if (bar == null) return;
             bar.gameObject.SetActive(Fighter.Alive && Fighter.Health < Fighter.MaxHealth);

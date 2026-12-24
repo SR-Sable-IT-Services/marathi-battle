@@ -117,6 +117,8 @@ namespace GanimiKava.Content
         public UnitStats stats;
         /// <summary>Required for enemies.</summary>
         [JsonProperty(Required = Required.Default)] public Perception perception;
+        /// <summary>Required for enemies.</summary>
+        [JsonProperty(Required = Required.Default)] public string behaviorId;
         [JsonProperty(Required = Required.Default)] public string abilityId;
         [JsonProperty(Required = Required.Default)] public UnlockRule unlock;
         [JsonProperty(Required = Required.Default)] public string upgradeCurveId;
@@ -310,6 +312,8 @@ namespace GanimiKava.Content
         public List<EnemyPath> paths;
         public List<CoverSpot> coverSpots;
         public List<Wave> waves;
+        /// <summary>Arrive when the alarm timer runs out; delaySeconds counts from then.</summary>
+        public List<Wave> reinforcements;
         public List<Zone> escapeZones;
         public List<StarGoal> starGoals;
         public Reward reward;
@@ -389,6 +393,48 @@ namespace GanimiKava.Content
         public float projectileGravity;
         public float projectileLifetimeSeconds;
         public float respawnSeconds;
+    }
+
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class AiTuning
+    {
+        public float suspiciousAt;
+        public float awarenessDecayPerSecond;
+        /// <summary>How much slower a target at the edge of vision is noticed, 0..1.</summary>
+        public float distanceFalloff;
+        public float closeSenseRadius;
+        /// <summary>Scouts multiply a target's concealment by this.</summary>
+        public float hiddenSightMultiplier;
+        public float torchRadius;
+        public float eyeHeight;
+        public float noiseSprint;
+        public float noiseWalk;
+        public float noiseCrouch;
+        public float noiseAttack;
+        public float noiseImpact;
+        public float loseSightSeconds;
+        public float searchSeconds;
+        public float searchRadius;
+        public float callForHelpRadius;
+        public float callDelaySeconds;
+        public float flankMetres;
+        public float fireFearRadius;
+        public float fleeMetres;
+        public float rangedRangeFraction;
+        public float maxSpreadDegrees;
+        public float patrolSpeedFraction;
+        public float searchSpeedFraction;
+        public float arriveMetres;
+        public float attackPauseSeconds;
+    }
+
+    public sealed class Behavior : ContentItem
+    {
+        public bool fights;
+        public bool flanks;
+        public bool flees;
+        public bool fearsFire;
+        public bool callsForHelp;
     }
 
     public enum ControlAction { Move, Sprint, Crouch, Dodge, Attack, Shoot, Special }

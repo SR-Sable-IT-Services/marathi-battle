@@ -1,10 +1,13 @@
 using System.Collections.Generic;
+using GanimiKava.AI;
 using GanimiKava.Combat;
 using GanimiKava.Core;
 using GanimiKava.Gameplay;
 using GanimiKava.Services;
 using GanimiKava.UI;
+using Unity.AI.Navigation;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
 
 namespace GanimiKava.Player
@@ -23,6 +26,8 @@ namespace GanimiKava.Player
         private Hud hud;
         private HeroCombat combat;
         private Battlefield field;
+        private EnemyDirector director;
+        private float noiseTimer;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
@@ -42,6 +47,9 @@ namespace GanimiKava.Player
             Application.targetFrameRate = settings.targetFps;
 
             Playground.Build(level);
+            var surface = new GameObject("NavMesh").AddComponent<NavMeshSurface>();
+            surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+            surface.BuildNavMesh();
             field = new GameObject("Battlefield").AddComponent<Battlefield>();
             field.Init(content, content.Difficulties[DifficultyId], new EventBus());
 
@@ -114,13 +122,21 @@ namespace GanimiKava.Player
                     {
                         var place = new GameObject($"{unit.id}_{n}");
                         place.transform.position = centre + new Vector3((n - unit.squadSize / 2f) * 0.9f, 0f, 0f);
+                        // So that enemy arrows can hit them.
+                        var collider = place.AddComponent<CapsuleCollider>();
+                        collider.height = 1.8f;
+                        collider.radius = 0.35f;
+                        collider.center = Vector3.up * 0.9f;
                         var ally = place.AddComponent<Combatant>();
                         ally.Init(field, unit, true);
+                        // Waiting in cover, so as hidden as the spot allows.
+                        ally.Concealment = level.coverSpots[i].concealment;
                         ally.SetAnimator(await spawner.SpawnAsync(unit, place.transform));
                     }
                 }
 
-                await SpawnTrainingEnemies(spawner);
+                director = new GameObject("EnemyDirector").AddComponent<EnemyDirector>();
+                director.Init(field, spawner, level);
             }
             catch (System.Exception e)
             {
@@ -128,36 +144,15 @@ namespace GanimiKava.Player
             }
         }
 
-        // A few of each enemy from the level, lined up near the hero to practise on.
-        private async System.Threading.Tasks.Task SpawnTrainingEnemies(CharacterSpawner spawner)
+        // Footsteps, a few times a second.
+        private void HeroNoise()
         {
-            var spawn = Playground.ToVector(level.heroSpawn.position);
-            var index = 0;
-            foreach (var wave in level.waves)
-            foreach (var group in wave.groups)
-            for (var n = 0; n < Mathf.Min(group.count, 3); n++)
-            {
-                var unit = services.Content.Units[group.unitId];
-                var place = new GameObject($"{unit.id}_{index}");
-                place.transform.SetPositionAndRotation(spawn + new Vector3(4f + index % 4 * 2.5f, 0f, 6f + index / 4 * 3f),
-                    Quaternion.Euler(0f, 180f, 0f));
-                index++;
-
-                var collider = place.AddComponent<CapsuleCollider>();
-                collider.height = 1.8f;
-                collider.radius = 0.4f;
-                collider.center = Vector3.up * 0.9f;
-
-                var combatant = place.AddComponent<Combatant>();
-                combatant.Init(field, unit, true);
-                var weapons = place.AddComponent<WeaponUser>();
-                weapons.Init(field, _ => true);
-                place.AddComponent<TrainingEnemy>().Init(field);
-
-                var model = await spawner.SpawnAsync(unit, place.transform);
-                combatant.SetAnimator(model);
-                weapons.SetAnimator(model);
-            }
+            noiseTimer -= Time.deltaTime;
+            if (noiseTimer > 0f || !hero.Moving) return;
+            noiseTimer = 0.3f;
+            var ai = services.Content.Ai;
+            var radius = hero.Sprinting ? ai.noiseSprint : hero.Movement.Crouching ? ai.noiseCrouch : ai.noiseWalk;
+            field.MakeNoise(hero.transform.position, radius);
         }
 
         private void ToggleLanguage()
@@ -187,6 +182,10 @@ namespace GanimiKava.Player
             var concealment = Concealment.At(position.x, position.z, hero.Movement.Crouching, hero.Moving,
                 level.coverSpots, services.Content.Player.movingConcealmentMultiplier);
             hud.Show(hero.Movement.Stamina.Current / hero.Movement.Stamina.Max, concealment);
+            hero.Combatant.Concealment = concealment;
+            HeroNoise();
+            if (director != null)
+                hud.ShowAlarm(director.Reinforcements.Started, director.Reinforcements.Left);
         }
 
         // Every script has read this frame's presses by then.

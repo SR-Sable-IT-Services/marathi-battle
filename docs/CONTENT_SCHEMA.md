@@ -15,7 +15,7 @@ All files live in `Assets/StreamingAssets/content/`. The code truth is `Scripts/
 - Check content: menu **Ganimi Kava > Content > Validate**.
 
 ## manifest.json
-File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level, player, camera, controls, animation, combat. Bump `contentVersion` on every content release.
+File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level, player, camera, controls, animation, combat, ai, behaviors. Bump `contentVersion` on every content release.
 
 ```json
 {
@@ -334,7 +334,7 @@ A level's `chapterId` and the chapter's `levelIds` must agree.
 
 ## level
 `mode`: ambush, holdPass, raid. `holdSeconds` is required for holdPass. Every trap in `trapIds` needs a `trapSpots`
-entry whose `allowedTypes` includes its type. Exactly 3 `starGoals`, each a different type: lootCollected,
+entry whose `allowedTypes` includes its type. `reinforcements` are waves (may be empty) that arrive when the alarm timer runs out. Exactly 3 `starGoals`, each a different type: lootCollected,
 enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock, ridge, treeLine, tallGrass;
 `concealment` 0..1.
 
@@ -438,6 +438,17 @@ enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock,
       ],
       "radius": 5,
       "concealment": 0.6
+    },
+    {
+      "id": "south_grass",
+      "type": "tallGrass",
+      "position": [
+        -12,
+        0,
+        -15
+      ],
+      "radius": 4,
+      "concealment": 0.85
     }
   ],
   "trapSpots": [
@@ -507,7 +518,23 @@ enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock,
   "reward": {
     "hons": 80,
     "xp": 60
-  }
+  },
+  "reinforcements": [
+    {
+      "delaySeconds": 0,
+      "pathId": "pass_road",
+      "groups": [
+        {
+          "unitId": "enemy_cavalry",
+          "count": 2
+        },
+        {
+          "unitId": "enemy_infantry",
+          "count": 4
+        }
+      ]
+    }
+  ]
 }
 ```
 
@@ -608,6 +635,54 @@ Angles in degrees, times in seconds. A weapon's `cooldown` is the length of one 
   "projectileGravity": 4,
   "projectileLifetimeSeconds": 4,
   "respawnSeconds": 5
+}
+```
+
+## ai.json
+Senses and timing shared by all enemies. Distances in metres, times in seconds; noise values are how far a sound carries.
+
+```json
+{
+  "suspiciousAt": 0.35,
+  "awarenessDecayPerSecond": 0.2,
+  "distanceFalloff": 0.6,
+  "closeSenseRadius": 2.0,
+  "hiddenSightMultiplier": 0.5,
+  "torchRadius": 8,
+  "eyeHeight": 1.6,
+  "noiseSprint": 11,
+  "noiseWalk": 4,
+  "noiseCrouch": 1,
+  "noiseAttack": 14,
+  "noiseImpact": 7,
+  "loseSightSeconds": 3,
+  "searchSeconds": 9,
+  "searchRadius": 5,
+  "callForHelpRadius": 25,
+  "callDelaySeconds": 1.5,
+  "flankMetres": 7,
+  "fireFearRadius": 10,
+  "fleeMetres": 18,
+  "rangedRangeFraction": 0.6,
+  "maxSpreadDegrees": 10,
+  "patrolSpeedFraction": 0.5,
+  "searchSpeedFraction": 0.75,
+  "arriveMetres": 1.5,
+  "attackPauseSeconds": 0.4
+}
+```
+
+## behaviors
+What a kind of enemy does once alarmed. Enemy units name one in `behaviorId`.
+
+```json
+{
+  "id": "flanker",
+  "fights": true,
+  "flanks": true,
+  "flees": false,
+  "fearsFire": false,
+  "callsForHelp": true
 }
 ```
 

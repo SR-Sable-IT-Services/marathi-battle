@@ -39,6 +39,7 @@ namespace GanimiKava.Content
                 PlayerAndControls();
                 AnimationAndAssets();
                 CombatRules();
+                AiRules();
                 foreach (var level in r.Levels.Values) LevelRules(level);
             }
 
@@ -147,6 +148,7 @@ namespace GanimiKava.Content
                         Range(at, "perception.visionAngle", u.perception.visionAngle, 10f, 360f);
                         Range(at, "perception.reactionSeconds", u.perception.reactionSeconds, 0.05f, 10f);
                         Range(at, "perception.accuracy", u.perception.accuracy, 0f, 1f);
+                        Ref(at, "behavior", u.behaviorId, r.Behaviors);
                         continue;
                     }
 
@@ -274,6 +276,40 @@ namespace GanimiKava.Content
                 Range("combat", "projectileGravity", c.projectileGravity, 0f, 30f);
                 Range("combat", "projectileLifetimeSeconds", c.projectileLifetimeSeconds, 0.5f, 20f);
                 Range("combat", "respawnSeconds", c.respawnSeconds, 1f, 60f);
+            }
+
+            private void AiRules()
+            {
+                foreach (var behavior in r.Behaviors.Values) Id("behavior", behavior.id);
+
+                var a = r.Ai;
+                if (a == null) { Fail("ai", "missing"); return; }
+                Range("ai", "suspiciousAt", a.suspiciousAt, 0.05f, 0.95f);
+                Range("ai", "awarenessDecayPerSecond", a.awarenessDecayPerSecond, 0.01f, 5f);
+                Range("ai", "distanceFalloff", a.distanceFalloff, 0f, 0.95f);
+                Range("ai", "closeSenseRadius", a.closeSenseRadius, 0f, 10f);
+                Range("ai", "hiddenSightMultiplier", a.hiddenSightMultiplier, 0f, 1f);
+                Range("ai", "torchRadius", a.torchRadius, 0f, 50f);
+                Range("ai", "eyeHeight", a.eyeHeight, 0.5f, 4f);
+                Range("ai", "noiseSprint", a.noiseSprint, 0f, 100f);
+                Range("ai", "noiseWalk", a.noiseWalk, 0f, 100f);
+                Range("ai", "noiseCrouch", a.noiseCrouch, 0f, 100f);
+                Range("ai", "noiseAttack", a.noiseAttack, 0f, 100f);
+                Range("ai", "noiseImpact", a.noiseImpact, 0f, 100f);
+                Range("ai", "loseSightSeconds", a.loseSightSeconds, 0.5f, 60f);
+                Range("ai", "searchSeconds", a.searchSeconds, 1f, 120f);
+                Range("ai", "searchRadius", a.searchRadius, 1f, 30f);
+                Range("ai", "callForHelpRadius", a.callForHelpRadius, 0f, 200f);
+                Range("ai", "callDelaySeconds", a.callDelaySeconds, 0f, 10f);
+                Range("ai", "flankMetres", a.flankMetres, 0f, 30f);
+                Range("ai", "fireFearRadius", a.fireFearRadius, 1f, 50f);
+                Range("ai", "fleeMetres", a.fleeMetres, 3f, 100f);
+                Range("ai", "rangedRangeFraction", a.rangedRangeFraction, 0.1f, 1f);
+                Range("ai", "maxSpreadDegrees", a.maxSpreadDegrees, 0f, 45f);
+                Range("ai", "patrolSpeedFraction", a.patrolSpeedFraction, 0.1f, 1f);
+                Range("ai", "searchSpeedFraction", a.searchSpeedFraction, 0.1f, 1.5f);
+                Range("ai", "arriveMetres", a.arriveMetres, 0.3f, 5f);
+                Range("ai", "attackPauseSeconds", a.attackPauseSeconds, 0f, 10f);
             }
 
             private void AnimationAndAssets()
@@ -426,7 +462,7 @@ namespace GanimiKava.Content
                     Range(at, "cover.concealment", spot.concealment, 0f, 1f);
                 }
 
-                foreach (var wave in level.waves)
+                foreach (var wave in level.waves.Concat(level.reinforcements))
                 {
                     Range(at, "wave.delaySeconds", wave.delaySeconds, 0f, 600f);
                     if (!pathIds.Contains(wave.pathId)) Fail(at, $"wave uses unknown path '{wave.pathId}'");

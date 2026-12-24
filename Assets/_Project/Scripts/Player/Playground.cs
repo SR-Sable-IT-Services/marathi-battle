@@ -35,7 +35,8 @@ namespace GanimiKava.Player
             shape.transform.position = position;
             shape.transform.localScale = scale;
             shape.GetComponent<Renderer>().material.color = color;
-            if (!solid) Object.Destroy(shape.GetComponent<Collider>());
+            // Immediate, because the NavMesh is built in this same frame.
+            if (!solid) Object.DestroyImmediate(shape.GetComponent<Collider>());
             return shape;
         }
 

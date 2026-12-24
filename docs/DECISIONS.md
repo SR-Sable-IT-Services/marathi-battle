@@ -21,5 +21,7 @@
 | One Animator controller rebuilt by script, one override per animation set | Same parameters for every character; blend points come from data. |
 | Combat rules are engine-free; `Scripts/Combat` only applies them in the scene | Timing and damage can be tested without Unity. |
 | Hit detection by reach and arc, arrows by sphere cast | Predictable on phones; no physics-driven melee. |
+| Enemy decisions live in `EnemyBrain` (engine-free); `Scripts/AI` supplies senses and moves | Stealth rules can be tested exactly. |
+| NavMesh is built at runtime from colliders | Levels come from data, so there is no baked scene. |
 | Newtonsoft JSON for content | JsonUtility cannot read dictionaries or report missing fields well. |
 | Unity `.meta` files are generated on the laptop and committed | GUIDs must come from the Editor that imports the assets. |
