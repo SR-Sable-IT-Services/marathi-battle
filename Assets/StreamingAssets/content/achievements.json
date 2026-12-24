@@ -1,5 +1,8 @@
 {"items": [
   {"id": "first_victory", "nameKey": "achievement.first_victory.name", "descriptionKey": "achievement.first_victory.desc", "stat": "levelsCleared", "target": 1, "rewardHons": 50},
   {"id": "silent_shadow", "nameKey": "achievement.silent_shadow.name", "descriptionKey": "achievement.silent_shadow.desc", "stat": "unspottedClears", "target": 5, "rewardHons": 200},
-  {"id": "trap_master", "nameKey": "achievement.trap_master.name", "descriptionKey": "achievement.trap_master.desc", "stat": "trapsUsed", "target": 20, "rewardHons": 150}
+  {"id": "trap_master", "nameKey": "achievement.trap_master.name", "descriptionKey": "achievement.trap_master.desc", "stat": "trapsUsed", "target": 20, "rewardHons": 150},
+  {"id": "campaigner", "nameKey": "achievement.campaigner.name", "descriptionKey": "achievement.campaigner.desc", "stat": "levelsCleared", "target": 10, "rewardHons": 300},
+  {"id": "warrior", "nameKey": "achievement.warrior.name", "descriptionKey": "achievement.warrior.desc", "stat": "enemiesDefeated", "target": 100, "rewardHons": 150},
+  {"id": "quartermaster", "nameKey": "achievement.quartermaster.name", "descriptionKey": "achievement.quartermaster.desc", "stat": "lootCollected", "target": 500, "rewardHons": 200}
 ]}

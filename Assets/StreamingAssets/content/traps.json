@@ -1,7 +1,7 @@
 {"items": [
-  {"id": "rockslide", "nameKey": "trap.rockslide.name", "type": "rockslide", "planCost": 40, "damage": 150, "radius": 6, "durationSeconds": 2, "assetKey": "traps/rockslide", "delaySeconds": 0.8, "knockbackMetres": 1.5},
-  {"id": "rolling_logs", "nameKey": "trap.rolling_logs.name", "type": "rollingLogs", "planCost": 30, "damage": 100, "radius": 4, "durationSeconds": 3, "assetKey": "traps/rolling_logs", "delaySeconds": 0.6, "knockbackMetres": 3},
-  {"id": "grass_fire", "nameKey": "trap.grass_fire.name", "type": "grassFire", "planCost": 25, "damage": 15, "radius": 7, "durationSeconds": 10, "assetKey": "traps/grass_fire", "delaySeconds": 0.3, "knockbackMetres": 0},
-  {"id": "rope_bridge", "nameKey": "trap.rope_bridge.name", "type": "bridgeCut", "planCost": 35, "damage": 200, "radius": 4, "durationSeconds": 0, "assetKey": "traps/rope_bridge", "delaySeconds": 0.5, "knockbackMetres": 0},
+  {"id": "rockslide", "nameKey": "trap.rockslide.name", "type": "rockslide", "planCost": 40, "damage": 150, "radius": 6, "durationSeconds": 2, "assetKey": "traps/rockslide", "delaySeconds": 0.8, "knockbackMetres": 1.5, "upgradeCurveId": "trap"},
+  {"id": "rolling_logs", "nameKey": "trap.rolling_logs.name", "type": "rollingLogs", "planCost": 30, "damage": 100, "radius": 4, "durationSeconds": 3, "assetKey": "traps/rolling_logs", "delaySeconds": 0.6, "knockbackMetres": 3, "upgradeCurveId": "trap"},
+  {"id": "grass_fire", "nameKey": "trap.grass_fire.name", "type": "grassFire", "planCost": 25, "damage": 15, "radius": 7, "durationSeconds": 10, "assetKey": "traps/grass_fire", "delaySeconds": 0.3, "knockbackMetres": 0, "upgradeCurveId": "trap"},
+  {"id": "rope_bridge", "nameKey": "trap.rope_bridge.name", "type": "bridgeCut", "planCost": 35, "damage": 200, "radius": 4, "durationSeconds": 0, "assetKey": "traps/rope_bridge", "delaySeconds": 0.5, "knockbackMetres": 0, "upgradeCurveId": "trap"},
   {"id": "smoke", "nameKey": "trap.smoke.name", "type": "smoke", "planCost": 15, "damage": 0, "radius": 8, "durationSeconds": 12, "assetKey": "traps/smoke", "delaySeconds": 0.3, "knockbackMetres": 0}
 ]}

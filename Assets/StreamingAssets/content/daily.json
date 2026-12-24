@@ -1,6 +1,21 @@
 {
   "levelPool": [
-    "tutorial_01"
+    "tutorial_01",
+    "torna_road",
+    "rajgad_supplies",
+    "belsar_camp",
+    "purandar_slope",
+    "javli_forest",
+    "javli_1659",
+    "panhala_siege",
+    "pavan_khind",
+    "umberkhind_scouts",
+    "umberkhind",
+    "pune_supplies",
+    "lal_mahal",
+    "katraj_torches",
+    "monsoon_convoy",
+    "kondhana_road"
   ],
   "rewardHons": 60,
   "streakBonusHons": [
@@ -9,5 +24,16 @@
     20,
     30,
     50
+  ],
+  "conditionIds": [
+    "day",
+    "night",
+    "fog",
+    "monsoon"
+  ],
+  "enemyMultipliers": [
+    1.0,
+    1.15,
+    1.3
   ]
 }

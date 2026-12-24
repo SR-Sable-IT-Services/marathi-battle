@@ -108,5 +108,22 @@
   {"id": "tutorial.horn", "mr": "शत्रू जवळ आल्यावर तुतारी वाजवा.", "en": "When they are close, sound the horn."},
   {"id": "tutorial.attack", "mr": "\"वार\" दाबून हल्ला करा.", "en": "Press Attack to fight."},
   {"id": "tutorial.retreat", "mr": "\"माघार\" आदेश द्या.", "en": "Order your men to Retreat."},
-  {"id": "tutorial.escape", "mr": "हिरव्या जागी निघून जा.", "en": "Get to the green ground."}
+  {"id": "tutorial.escape", "mr": "हिरव्या जागी निघून जा.", "en": "Get to the green ground."},
+  {"id": "menu.daily", "mr": "आजची मोहीम", "en": "Daily mission"},
+  {"id": "menu.upgrades", "mr": "सुधारणा", "en": "Upgrades"},
+  {"id": "menu.achievements", "mr": "पराक्रम", "en": "Achievements"},
+  {"id": "rank.label", "mr": "पद", "en": "Rank"},
+  {"id": "rank.next", "mr": "पुढील पद", "en": "Next rank"},
+  {"id": "upgrade.level", "mr": "स्तर", "en": "Level"},
+  {"id": "upgrade.max", "mr": "पूर्ण", "en": "Maxed"},
+  {"id": "unlock.rank", "mr": "पद हवे", "en": "Needs rank"},
+  {"id": "unlock.level", "mr": "आधी जिंका", "en": "First win"},
+  {"id": "unlock.buy", "mr": "विकत घ्या", "en": "Buy"},
+  {"id": "daily.done", "mr": "आजची मोहीम पूर्ण. उद्या पुन्हा या.", "en": "Done for today. Come back tomorrow."},
+  {"id": "daily.streak", "mr": "सलग दिवस", "en": "Day streak"},
+  {"id": "daily.enemies", "mr": "शत्रू", "en": "Enemies"},
+  {"id": "result.daily_bonus", "mr": "दैनिक बक्षीस", "en": "Daily bonus"},
+  {"id": "result.rank_up", "mr": "नवे पद", "en": "New rank"},
+  {"id": "result.achievement", "mr": "पराक्रम", "en": "Achievement"},
+  {"id": "story.hero", "mr": "नायक", "en": "Hero"}
 ]}

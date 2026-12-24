@@ -6,7 +6,8 @@
   "storyKey": "level.purandar_slope.story",
   "conditionId": "fog",
   "heroIds": [
-    "tanaji"
+    "tanaji",
+    "baji_prabhu"
   ],
   "squadIds": [
     "mavla_spearmen",

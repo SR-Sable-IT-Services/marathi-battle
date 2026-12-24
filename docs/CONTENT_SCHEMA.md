@@ -313,7 +313,22 @@ One rank must need 0 xp.
 ```json
 {
   "levelPool": [
-    "tutorial_01"
+    "tutorial_01",
+    "torna_road",
+    "rajgad_supplies",
+    "belsar_camp",
+    "purandar_slope",
+    "javli_forest",
+    "javli_1659",
+    "panhala_siege",
+    "pavan_khind",
+    "umberkhind_scouts",
+    "umberkhind",
+    "pune_supplies",
+    "lal_mahal",
+    "katraj_torches",
+    "monsoon_convoy",
+    "kondhana_road"
   ],
   "rewardHons": 60,
   "streakBonusHons": [
@@ -322,6 +337,17 @@ One rank must need 0 xp.
     20,
     30,
     50
+  ],
+  "conditionIds": [
+    "day",
+    "night",
+    "fog",
+    "monsoon"
+  ],
+  "enemyMultipliers": [
+    1.0,
+    1.15,
+    1.3
   ]
 }
 ```
@@ -834,6 +860,12 @@ The choices offered in Settings. `msaa` is 1, 2, 4 or 8.
   ]
 }
 ```
+
+## Meta rules
+- A unit's `unlock`: `default`, `rank` (targetId = rank), `levelClear` (targetId = level), `purchase` (costHons). A
+  level's first hero is always playable in that level; other heroes and all squads must be unlocked.
+- `upgradeCurveId` on a unit or a damaging trap names a curve in upgrades.json.
+- daily.json: the date picks a level (from those the player has opened), a condition and an enemy multiplier.
 
 ## Asset keys and art
 Keys look like `folder/name` and one key means one kind of asset. **Ganimi Kava > Content > Build Characters and

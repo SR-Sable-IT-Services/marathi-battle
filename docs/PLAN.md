@@ -28,7 +28,7 @@ A step is ticked only after it works in Unity. Checked against BRIEF.md on 2026-
       UI strings in JSON, mr default + en
 - [ ] 10. (written; checked by tests; not played; history not reviewed) Content: tutorial (tutorial_step events) + 15 levels x 3 difficulties, Chapters 1-3, bilingual story
       cards, history and Marathi review
-- [ ] 11. Meta: hons, XP + ranks, hero/unit/trap upgrades, achievements, daily challenge, day streak,
+- [ ] 11. (written; rules tested; not verified in Unity) Meta: hons, XP + ranks, hero/unit/trap upgrades, achievements, daily challenge, day streak,
       economy tests
 - [ ] 12. Juice + performance: VFX, sound, music, haptics, kill-cam, 60 fps pass, ARMv7 + ARM64 APK on a
       32-bit and a 64-bit phone

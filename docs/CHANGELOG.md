@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Meta: ranks, unlocks, hero/squad/trap upgrades, six achievements, daily mission with streak, hero choice on
+  some missions, rewards shown on the result screen.
 - Campaign: tutorial with on-screen hints and `tutorial_step` events, 15 levels in three chapters with Marathi and
   English story cards, looping camp patrols; a pass is also won when no enemy is left.
 - Menus: main menu, chapter map with stars, story card with difficulty choice, pause, settings with button layout

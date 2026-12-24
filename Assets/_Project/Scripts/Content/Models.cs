@@ -37,6 +37,14 @@ namespace GanimiKava.Content
         public float aimAssist;
         public float honsMultiplier;
         [JsonProperty(Required = Required.Default)] public string badgeId;
+
+        /// <summary>The same profile with more or fewer enemies, for the daily challenge.</summary>
+        public DifficultyProfile WithEnemies(float multiplier)
+        {
+            var copy = (DifficultyProfile)MemberwiseClone();
+            copy.enemyCountMultiplier *= multiplier;
+            return copy;
+        }
     }
 
     public enum WeaponType { Melee, Bow, Thrown }
@@ -127,6 +135,13 @@ namespace GanimiKava.Content
         [JsonProperty(Required = Required.Default)] public int squadSize;
         /// <summary>Loot points dropped by an enemy.</summary>
         [JsonProperty(Required = Required.Default)] public int loot;
+
+        public Unit WithStats(UnitStats upgraded)
+        {
+            var copy = (Unit)MemberwiseClone();
+            copy.stats = upgraded;
+            return copy;
+        }
     }
 
     public enum TrapType { Rockslide, RollingLogs, GrassFire, BridgeCut, Smoke }
@@ -143,6 +158,15 @@ namespace GanimiKava.Content
         public float delaySeconds;
         public float knockbackMetres;
         public string assetKey;
+        /// <summary>Absent for traps that cannot be upgraded.</summary>
+        [JsonProperty(Required = Required.Default)] public string upgradeCurveId;
+
+        public Trap WithDamage(float upgraded)
+        {
+            var copy = (Trap)MemberwiseClone();
+            copy.damage = upgraded;
+            return copy;
+        }
     }
 
     public sealed class Condition : ContentItem
@@ -204,6 +228,8 @@ namespace GanimiKava.Content
     public sealed class DailyChallenge
     {
         public List<string> levelPool;
+        public List<string> conditionIds;
+        public List<float> enemyMultipliers;
         public int rewardHons;
         /// <summary>Extra hons by streak day; the last entry repeats.</summary>
         public List<int> streakBonusHons;
@@ -343,6 +369,13 @@ namespace GanimiKava.Content
         public List<Zone> escapeZones;
         public List<StarGoal> starGoals;
         public Reward reward;
+
+        public Level WithCondition(string condition)
+        {
+            var copy = (Level)MemberwiseClone();
+            copy.conditionId = condition;
+            return copy;
+        }
     }
 
     [JsonObject(ItemRequired = Required.Always)]

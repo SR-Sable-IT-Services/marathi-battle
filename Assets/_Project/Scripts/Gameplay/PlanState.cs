@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using GanimiKava.Content;
 
@@ -8,6 +9,7 @@ namespace GanimiKava.Gameplay
     {
         private readonly Level level;
         private readonly ContentRegistry content;
+        private readonly Func<string, bool> unlocked;
         private readonly Dictionary<string, string> choices = new Dictionary<string, string>();
 
         public int Budget { get; }
@@ -16,8 +18,9 @@ namespace GanimiKava.Gameplay
         /// <summary>Spot id to squad unit id or trap id.</summary>
         public IReadOnlyDictionary<string, string> Choices => choices;
 
-        public PlanState(Level level, ContentRegistry content, DifficultyProfile difficulty)
+        public PlanState(Level level, ContentRegistry content, DifficultyProfile difficulty, Func<string, bool> unlocked = null)
         {
+            this.unlocked = unlocked;
             this.level = level;
             this.content = content;
             Budget = DifficultyScaler.PlanBudget(level.planBudget, difficulty);
@@ -32,7 +35,8 @@ namespace GanimiKava.Gameplay
         public List<string> Options(string spotId)
         {
             foreach (var spot in level.coverSpots)
-                if (spot.id == spotId) return new List<string>(level.squadIds);
+                if (spot.id == spotId)
+                    return unlocked == null ? new List<string>(level.squadIds) : level.squadIds.FindAll(id => unlocked(id));
 
             var options = new List<string>();
             foreach (var spot in level.trapSpots)

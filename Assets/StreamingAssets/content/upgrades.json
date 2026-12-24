@@ -1,4 +1,5 @@
 {"items": [
   {"id": "hero", "levels": [{"costHons": 200, "healthMultiplier": 1.1, "damageMultiplier": 1.08, "staminaMultiplier": 1.1}, {"costHons": 450, "healthMultiplier": 1.2, "damageMultiplier": 1.16, "staminaMultiplier": 1.2}, {"costHons": 900, "healthMultiplier": 1.3, "damageMultiplier": 1.25, "staminaMultiplier": 1.3}]},
-  {"id": "squad", "levels": [{"costHons": 150, "healthMultiplier": 1.1, "damageMultiplier": 1.1, "staminaMultiplier": 1}, {"costHons": 350, "healthMultiplier": 1.22, "damageMultiplier": 1.2, "staminaMultiplier": 1}, {"costHons": 700, "healthMultiplier": 1.35, "damageMultiplier": 1.3, "staminaMultiplier": 1}]}
+  {"id": "squad", "levels": [{"costHons": 150, "healthMultiplier": 1.1, "damageMultiplier": 1.1, "staminaMultiplier": 1}, {"costHons": 350, "healthMultiplier": 1.22, "damageMultiplier": 1.2, "staminaMultiplier": 1}, {"costHons": 700, "healthMultiplier": 1.35, "damageMultiplier": 1.3, "staminaMultiplier": 1}]},
+  {"id": "trap", "levels": [{"costHons": 120, "healthMultiplier": 1, "damageMultiplier": 1.15, "staminaMultiplier": 1}, {"costHons": 300, "healthMultiplier": 1, "damageMultiplier": 1.3, "staminaMultiplier": 1}, {"costHons": 600, "healthMultiplier": 1, "damageMultiplier": 1.5, "staminaMultiplier": 1}]}
 ]}

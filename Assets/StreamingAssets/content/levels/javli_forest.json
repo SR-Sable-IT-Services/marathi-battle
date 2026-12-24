@@ -6,7 +6,8 @@
   "storyKey": "level.javli_forest.story",
   "conditionId": "fog",
   "heroIds": [
-    "tanaji"
+    "tanaji",
+    "baji_prabhu"
   ],
   "squadIds": [
     "mavla_spearmen",

@@ -5,6 +5,7 @@ using GanimiKava.Combat;
 using GanimiKava.Content;
 using GanimiKava.Core;
 using GanimiKava.Gameplay;
+using GanimiKava.Meta;
 using GanimiKava.Services;
 using GanimiKava.UI;
 using UnityEngine;
@@ -41,18 +42,29 @@ namespace GanimiKava.Player
         private readonly List<GameObject> routes = new List<GameObject>();
         private float noiseTimer, started;
         private bool arrived, ended, alive, paused;
+        private PlayRequest request;
         private string levelId, difficultyId;
+        private Unit heroUnit;
+        private int trapsUsed;
         private Page pausePage;
         private TutorialGuide tutorial;
 
-        public void Build(GameServices ready, string playLevelId, string playDifficultyId)
+        public void Build(GameServices ready, PlayRequest asked)
         {
             services = ready;
             content = services.Content;
-            levelId = playLevelId;
-            difficultyId = playDifficultyId;
+            request = asked;
+            levelId = asked.levelId;
+            difficultyId = asked.difficultyId;
             level = content.Levels[levelId];
             difficulty = content.Difficulties[difficultyId];
+            if (asked.daily != null)
+            {
+                level = level.WithCondition(asked.daily.conditionId);
+                difficulty = difficulty.WithEnemies(asked.daily.enemyMultiplier);
+            }
+            var data = services.Save.Data;
+            heroUnit = Progression.Upgraded(content, data, content.Units[asked.heroId ?? level.heroIds[0]]);
             var settings = services.Save.Data.settings;
 
             LevelBuilder.Build(level, content.Conditions[level.conditionId]);
@@ -60,7 +72,8 @@ namespace GanimiKava.Player
             field.Init(content, difficulty, Listen());
             flow = new LevelFlow(level, content.Ambush);
             tutorial = new TutorialGuide(level.tutorial);
-            plan = new PlanState(level, content, difficulty);
+            plan = new PlanState(level, content, difficulty,
+                id => Progression.IsUnlocked(content, data, content.Units[id]));
             tally = LevelScore.Totals(level, content, difficulty);
             spawner = new CharacterSpawner(services.Assets, content.Animation);
 
@@ -101,7 +114,11 @@ namespace GanimiKava.Player
                 flow.Spring(e.Surprise);
                 Teach(TutorialTrigger.AmbushSprung);
             });
-            events.Subscribe<TrapSprung>(e => Log(AnalyticsEvents.TrapUsed, "trap", e.TrapId));
+            events.Subscribe<TrapSprung>(e =>
+            {
+                trapsUsed++;
+                Log(AnalyticsEvents.TrapUsed, "trap", e.TrapId);
+            });
             events.Subscribe<UnitFell>(e =>
             {
                 if (e.Friendly) Log(AnalyticsEvents.UnitLost, "unit", e.UnitId);
@@ -128,7 +145,7 @@ namespace GanimiKava.Player
 
         private void SpawnHero(Transform cameraPivot)
         {
-            var unit = content.Units[level.heroIds[0]];
+            var unit = heroUnit;
             var body = new GameObject(unit.id) { tag = "Player" };
             body.transform.SetPositionAndRotation(LevelBuilder.ToVector(level.heroSpawn.position),
                 Quaternion.Euler(0f, level.heroSpawn.rotationY, 0f));
@@ -160,7 +177,7 @@ namespace GanimiKava.Player
         {
             try
             {
-                var model = await spawner.SpawnAsync(content.Units[level.heroIds[0]], hero.transform);
+                var model = await spawner.SpawnAsync(heroUnit, hero.transform);
                 if (this == null || model == null) return;
                 Destroy(hero.transform.Find("Stand-in").gameObject);
                 hero.SetModel(model.transform, model);
@@ -264,7 +281,8 @@ namespace GanimiKava.Player
                 ambush = gameObject.AddComponent<AmbushDirector>();
                 ambush.Init(field, input, hero.transform, cameraRig, squads, enemies, PlaceTraps(), hud);
                 enemies.Init(field, spawner, level);
-                await squads.Init(field, spawner, level, ambush.Ambush, plan.Choices);
+                await squads.Init(field, spawner, level, ambush.Ambush, plan.Choices,
+                    id => Progression.Upgraded(content, services.Save.Data, content.Units[id]));
             }
             catch (System.Exception e)
             {
@@ -281,7 +299,7 @@ namespace GanimiKava.Player
                 if (id == null) continue;
                 var device = new GameObject(id).AddComponent<TrapDevice>();
                 device.transform.position = LevelBuilder.ToVector(spot.position);
-                device.Init(field, content.Traps[id]);
+                device.Init(field, Progression.Upgraded(content, services.Save.Data, content.Traps[id]));
                 LevelBuilder.Shape(PrimitiveType.Cube, "Marker", device.transform.position + Vector3.up * 0.15f,
                     new Vector3(0.8f, 0.3f, 0.8f), new Color(0.5f, 0.1f, 0.1f), false).transform.SetParent(device.transform);
                 placed.Add(device);
@@ -408,7 +426,7 @@ namespace GanimiKava.Player
             hero.enabled = false;
             combat.enabled = false;
             Time.timeScale = 1f;
-            Record(out var stars, out var reward);
+            var gains = Record(out var stars);
             if (flow.Won) Teach(TutorialTrigger.Won);
 
             yield return new WaitForSecondsRealtime(content.Combat.resultDelaySeconds);
@@ -419,19 +437,23 @@ namespace GanimiKava.Player
             var lines = new List<string>();
             if (flow.Won)
             {
-                lines.Add($"{Say("result.stars")}: {stars} / 3");
-                lines.Add($"{Say("result.hons")}: +{reward.hons}");
-                lines.Add($"{Say("result.xp")}: +{reward.xp}");
+                if (request.daily == null) lines.Add($"{Say("result.stars")}: {stars} / 3");
+                lines.Add($"{Say("result.hons")}: +{gains.hons}");
+                if (gains.dailyHons > 0) lines.Add($"{Say("result.daily_bonus")}: +{gains.dailyHons}");
+                lines.Add($"{Say("result.xp")}: +{gains.xp}");
             }
             else lines.Add(Say($"result.{flow.Reason.ToString().ToLowerInvariant()}"));
             lines.Add($"{Say("result.enemies")}: {tally.EnemiesDefeated} / {tally.EnemiesTotal}");
             lines.Add($"{Say("result.loot")}: {tally.Loot} / {tally.LootTotal}");
             lines.Add($"{Say("result.squad")}: {tally.SquadSurvived} / {tally.SquadStarted}");
+            if (gains.newRank != null) lines.Add($"{Say("result.rank_up")}: {Say(gains.newRank.nameKey)}");
+            foreach (var achievement in gains.achievements)
+                lines.Add($"{Say("result.achievement")}: {Say(achievement.nameKey)} (+{achievement.rewardHons})");
             screens.ShowResult(Say(flow.Won ? "result.victory" : "result.defeat"), lines,
-                Say("result.retry"), () => AppRunner.Play(levelId, difficultyId), Say("result.map"), AppRunner.OpenMap);
+                Say("result.retry"), () => AppRunner.Play(request), Say("result.map"), AppRunner.OpenMap);
         }
 
-        private void Record(out int stars, out Reward reward)
+        private Gains Record(out int stars)
         {
             tally.Loot = enemies.Loot;
             tally.EnemiesDefeated = enemies.Defeated;
@@ -439,26 +461,30 @@ namespace GanimiKava.Player
             // Whoever is not in an escape zone when the level ends is left behind.
             tally.SquadSurvived = squads.Survivors(level.mode == LevelMode.HoldPass ? null : (System.Predicate<Vector3>)InEscape);
 
-            stars = 0;
-            reward = null;
+            stars = flow.Won ? LevelScore.Stars(level.starGoals, tally) : 0;
+            var reward = flow.Won ? LevelScore.Rewards(level, content.Economy, difficulty, stars, tally.Loot) : null;
+            var gains = Rewards.Apply(content, services.Save.Data, new LevelReport
+            {
+                levelId = levelId, difficultyId = difficultyId, won = flow.Won, surprise = tally.Surprise,
+                stars = stars, hons = reward?.hons ?? 0, xp = reward?.xp ?? 0, enemiesDefeated = tally.EnemiesDefeated,
+                loot = tally.Loot, trapsUsed = trapsUsed, dailyDate = request.daily?.date
+            });
+            services.Save.Save();
+
+            if (gains.newRank != null) Log(AnalyticsEvents.RankUp, "rank", gains.newRank.id);
+            foreach (var achievement in gains.achievements)
+                Log(AnalyticsEvents.AchievementUnlocked, "achievement", achievement.id);
             if (!flow.Won)
             {
                 Log(AnalyticsEvents.LevelFail, "reason", flow.Reason.ToString());
-                return;
+                return gains;
             }
-
-            stars = LevelScore.Stars(level.starGoals, tally);
-            reward = LevelScore.Rewards(level, content.Economy, difficulty, stars, tally.Loot);
-            var data = services.Save.Data;
-            data.RecordClear(levelId, difficultyId, stars);
-            data.hons += reward.hons;
-            data.xp += reward.xp;
-            if (difficulty.badgeId != null && !data.badges.Contains(difficulty.badgeId)) data.badges.Add(difficulty.badgeId);
-            services.Save.Save();
 
             if (level.mode != LevelMode.HoldPass) Log(AnalyticsEvents.WithdrawSuccess, "survivors", tally.SquadSurvived);
             Log(AnalyticsEvents.LevelComplete, "stars", stars);
+            if (request.daily != null) Log(AnalyticsEvents.DailyComplete, "streak", services.Save.Data.daily.streak);
             Debug.Log($"[Ganimi Kava] {levelId} won in {Time.time - started:0}s");
+            return gains;
         }
 
         // Footsteps, a few times a second.
@@ -485,7 +511,7 @@ namespace GanimiKava.Player
         {
             pausePage = new Page(root, Say("pause.title"));
             pausePage.Add(Say("pause.resume"), Resume);
-            pausePage.Add(Say("pause.restart"), () => AppRunner.Play(levelId, difficultyId));
+            pausePage.Add(Say("pause.restart"), () => AppRunner.Play(request));
             pausePage.Add(Say("menu.settings"), () =>
             {
                 pausePage.Close();

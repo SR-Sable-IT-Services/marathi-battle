@@ -13,6 +13,7 @@
 7. Open `Assets/_Project/Scenes/Boot.unity` and press **Play**.
    - **Main menu:** Campaign > The First Ambush > pick difficulty > Start. **Settings** has language, camera, graphics,
      button layout and the text test. **Esc** pauses a level.
+   - **Daily mission**, **Upgrades** and **Achievements** are on the main menu; win a level and check they change.
    - **Scout:** drag to look; the red line is the enemy route. Press **Make the plan**.
    - **Plan:** tap the spots to cycle squads and traps within the budget, then **Begin**.
    - Move **WASD**, sprint **Shift**, crouch **C**, dodge **Space**, drag to look. On-screen controls also work.

@@ -25,7 +25,7 @@ namespace GanimiKava.AI
 
         /// <param name="choices">Cover spot id to the squad waiting there.</param>
         public async System.Threading.Tasks.Task Init(Battlefield battlefield, CharacterSpawner spawner, Level currentLevel,
-            Ambush ambush, IReadOnlyDictionary<string, string> choices)
+            Ambush ambush, IReadOnlyDictionary<string, string> choices, System.Func<string, Unit> unitFor)
         {
             field = battlefield;
             level = currentLevel;
@@ -35,7 +35,7 @@ namespace GanimiKava.AI
             foreach (var spot in level.coverSpots)
             {
                 if (!choices.TryGetValue(spot.id, out var id)) continue;
-                var unit = field.Content.Units[id];
+                var unit = unitFor(id);
                 placed.Add((unit, spot, placed.Count % 2 == 0 ? 1f : -1f));
                 Started += unit.squadSize;
             }

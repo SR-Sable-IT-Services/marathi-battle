@@ -34,5 +34,8 @@
 | A level opens when the previous one is cleared on any difficulty | Easy players can finish the story. |
 | 15 campaign levels plus a separate tutorial | The brief reads either way. |
 | Story cards say which part is history and that the mission is imagined | Careful wording about real people. |
+| A level's first hero is playable even while locked | Story missions keep their hero. |
+| Daily wins record no stars and open nothing | The daily is a variant, not the campaign level. |
+| Upgrades make copies of units and traps | Content stays as loaded. |
 | Newtonsoft JSON for content | JsonUtility cannot read dictionaries or report missing fields well. |
 | Unity `.meta` files are generated on the laptop and committed | GUIDs must come from the Editor that imports the assets. |

@@ -19,6 +19,7 @@ namespace GanimiKava.Player
         private static int screens;
         private static bool switching;
         private static string difficulty = "normal";
+        private static string hero;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
@@ -40,8 +41,8 @@ namespace GanimiKava.Player
 
         public static void OpenMap() => OpenMenu(Menu.Map);
 
-        public static void Play(string levelId, string difficultyId) => Switch(() =>
-            new GameObject("LevelRunner").AddComponent<LevelRunner>().Build(services, levelId, difficultyId));
+        public static void Play(PlayRequest request) => Switch(() =>
+            new GameObject("LevelRunner").AddComponent<LevelRunner>().Build(services, request));
 
         private static void OpenMenu(Menu menu) => Switch(() =>
         {
@@ -84,11 +85,30 @@ namespace GanimiKava.Player
         {
             var page = new Page(root, Say("menu.title"));
             var data = services.Save.Data;
-            page.Text($"{Say("result.hons")}: {data.hons}    {Say("result.xp")}: {data.xp}");
+            var content = services.Content;
+            var next = Progression.NextRank(content, data.xp);
+            var progress = next == null ? data.xp.ToString() : $"{data.xp} / {next.xpRequired}";
+            page.Text($"{Say("rank.label")}: {Say(Progression.RankFor(content, data.xp).nameKey)}    "
+                      + $"{Say("result.xp")}: {progress}    {Say("result.hons")}: {data.hons}");
             page.Add(Say("menu.campaign"), () =>
             {
                 page.Close();
                 ShowMap(root);
+            });
+            page.Add(Say("menu.daily"), () =>
+            {
+                page.Close();
+                MetaMenus.ShowDaily(root, services, () => ShowMain(root));
+            });
+            page.Add(Say("menu.upgrades"), () =>
+            {
+                page.Close();
+                MetaMenus.ShowUpgrades(root, services, () => ShowMain(root));
+            });
+            page.Add(Say("menu.achievements"), () =>
+            {
+                page.Close();
+                MetaMenus.ShowAchievements(root, services, () => ShowMain(root));
             });
             page.Add(Say("menu.settings"), () =>
             {
@@ -167,7 +187,29 @@ namespace GanimiKava.Player
                 }, 340, open, profile.id == difficulty, row);
             }
             if (locked) page.Text(Say("menu.hard_locked"), 26);
-            page.Add(Say("menu.start"), () => Play(levelId, difficulty)).style.backgroundColor = Page.Accent;
+
+            // A choice only where the level offers more than one hero.
+            if (!level.heroIds.Contains(hero) || !Progression.IsUnlocked(content, data, content.Units[hero]))
+                hero = level.heroIds[0];
+            if (level.heroIds.Count > 1)
+            {
+                page.Text(Say("story.hero"), 30);
+                var heroes = page.Row();
+                foreach (var id in level.heroIds)
+                {
+                    var unit = content.Units[id];
+                    var open = Progression.IsUnlocked(content, data, unit);
+                    var detail = open ? "" : $"\n{MetaMenus.Requirement(services, unit)}";
+                    page.Add(Say(unit.nameKey) + detail, () =>
+                    {
+                        hero = id;
+                        page.Close();
+                        ShowStory(root, levelId);
+                    }, 340, open, id == hero, heroes);
+                }
+            }
+            page.Add(Say("menu.start"), () =>
+                Play(new PlayRequest { levelId = levelId, difficultyId = difficulty, heroId = hero })).style.backgroundColor = Page.Accent;
         }
     }
 }

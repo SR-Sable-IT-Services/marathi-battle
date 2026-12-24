@@ -256,6 +256,15 @@ namespace GanimiKava.Content
                     foreach (var id in r.Daily.levelPool) Ref("daily", "level", id, r.Levels);
                     Range("daily", "rewardHons", r.Daily.rewardHons, 0, 1000000);
                     foreach (var bonus in r.Daily.streakBonusHons) Range("daily", "streakBonusHons", bonus, 0, 1000000);
+                    if (r.Daily.conditionIds.Count == 0) Fail("daily", "conditionIds is empty");
+                    foreach (var id in r.Daily.conditionIds) Ref("daily", "condition", id, r.Conditions);
+                    if (r.Daily.enemyMultipliers.Count == 0) Fail("daily", "enemyMultipliers is empty");
+                    foreach (var m in r.Daily.enemyMultipliers) Range("daily", "enemyMultipliers", m, 0.5f, 3f);
+                }
+
+                foreach (var trap in r.Traps.Values)
+                {
+                    if (trap.upgradeCurveId != null) Ref($"trap '{trap.id}'", "upgrade curve", trap.upgradeCurveId, r.UpgradeCurves);
                 }
             }
 

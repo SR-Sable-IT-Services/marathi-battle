@@ -6,7 +6,7 @@
   "storyKey": "level.monsoon_convoy.story",
   "conditionId": "monsoon",
   "heroIds": [
-    "baji_prabhu"
+    "tanaji"
   ],
   "squadIds": [
     "mavla_spearmen",
