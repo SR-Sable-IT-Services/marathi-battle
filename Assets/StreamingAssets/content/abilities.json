@@ -1,0 +1,4 @@
+{"items": [
+  {"id": "rally", "nameKey": "ability.rally.name", "descriptionKey": "ability.rally.desc", "effect": "rally", "cooldown": 45, "parameters": {"radius": 12, "damageMultiplier": 1.25, "durationSeconds": 8}},
+  {"id": "hold_the_pass", "nameKey": "ability.hold_the_pass.name", "descriptionKey": "ability.hold_the_pass.desc", "effect": "holdGround", "cooldown": 60, "parameters": {"damageTakenMultiplier": 0.5, "durationSeconds": 10}}
+]}

@@ -1,0 +1,7 @@
+{
+  "name": "GanimiKava.Meta",
+  "rootNamespace": "GanimiKava.Meta",
+  "references": ["GanimiKava.Core"],
+  "noEngineReferences": true,
+  "autoReferenced": true
+}

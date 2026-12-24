@@ -1,9 +1,499 @@
-# Content schema
+# Content schema (schemaVersion 1)
 
-Formats are defined, with examples, in step 2. Conventions agreed so far:
+All files live in `Assets/StreamingAssets/content/`. The code truth is `Scripts/Content/Models.cs` (shape) and
+`ContentValidator.cs` (references and ranges).
 
-- Location: `Assets/StreamingAssets/content/`, listed in `manifest.json` (`schemaVersion`, `contentVersion`, files).
-- Ids: lowercase snake_case, permanent (saves and analytics use them).
-- Player-facing text: text keys, each with `mr` and `en`. Marathi is the default.
-- Assets: referenced by Addressables key, never by file path.
-- All tuning numbers live in data and are range-checked.
+## Rules
+- Every field is required unless listed as optional. Unknown fields are errors.
+- Ids: lowercase snake_case, permanent. Text keys may also use dots.
+- `*Key` fields ending a name or story are text keys (need `mr` and `en`); `assetKey`, `animationSetKey`,
+  `environmentAssetKey` are Addressables keys (not checked against Addressables until step 4).
+- Positions are `[x, y, z]` in metres. Enum values are camelCase strings.
+- One error anywhere rejects all content; every error found is logged.
+- List files are `{"items": [...]}`; `level`, `economy`, `daily` hold a single object.
+- Check content: menu **Ganimi Kava > Content > Validate**.
+
+## manifest.json
+File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level. Bump `contentVersion` on every content release.
+
+```json
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "files": [
+    {
+      "type": "difficulty",
+      "path": "difficulty.json"
+    },
+    {
+      "type": "weapons",
+      "path": "weapons.json"
+    }
+  ]
+}
+```
+
+## strings
+Marathi is the default language.
+
+```json
+{
+  "items": [
+    {
+      "id": "difficulty.easy.name",
+      "mr": "सोपे",
+      "en": "Easy"
+    }
+  ]
+}
+```
+
+## difficulty
+Optional: `unlockAfter` (profile id), `badgeId`. `aimAssist` 0..1; the rest are multipliers.
+
+```json
+{
+  "id": "hard",
+  "nameKey": "difficulty.hard.name",
+  "order": 3,
+  "enemyCountMultiplier": 1.35,
+  "accuracyMultiplier": 1.25,
+  "reactionTimeMultiplier": 0.7,
+  "visionRangeMultiplier": 1.15,
+  "alertSpeedMultiplier": 1.4,
+  "reinforcementTimeMultiplier": 0.8,
+  "damageTakenMultiplier": 1.3,
+  "budgetMultiplier": 0.85,
+  "aimAssist": 0.2,
+  "honsMultiplier": 1.5,
+  "unlockAfter": "normal",
+  "badgeId": "hard_clear"
+}
+```
+
+## weapons
+`type`: melee, bow, thrown. `projectileSpeed` and `ammo` are required unless melee.
+
+```json
+{
+  "id": "bow",
+  "nameKey": "weapon.bow.name",
+  "type": "bow",
+  "damage": 18,
+  "range": 35,
+  "cooldown": 1.4,
+  "staminaCost": 8,
+  "comboHits": 1,
+  "assetKey": "weapons/bow",
+  "projectileSpeed": 40,
+  "ammo": 20
+}
+```
+
+## abilities
+`effect`: rally, holdGround (a new effect needs code). `parameters` are numbers.
+
+```json
+{
+  "id": "rally",
+  "nameKey": "ability.rally.name",
+  "descriptionKey": "ability.rally.desc",
+  "effect": "rally",
+  "cooldown": 45,
+  "parameters": {
+    "radius": 12,
+    "damageMultiplier": 1.25,
+    "durationSeconds": 8
+  }
+}
+```
+
+## units (hero)
+`role`: hero, squad, enemy. `category`: commander, spearman, archer, slinger, lightCavalry, infantry, heavyCavalry, elephant, artillery, scout, supplyCart. `stats.damage` and `stats.range` multiply the weapon's values.
+Optional: `abilityId`, `upgradeCurveId`, `loot`. Heroes and squads need `unlock` (`type`: default, levelClear or rank with `targetId`; purchase with `costHons`).
+
+```json
+{
+  "id": "tanaji",
+  "nameKey": "unit.tanaji.name",
+  "role": "hero",
+  "category": "commander",
+  "assetKey": "units/tanaji",
+  "animationSetKey": "anims/humanoid",
+  "weaponIds": [
+    "talwar",
+    "bow"
+  ],
+  "stats": {
+    "health": 220,
+    "speed": 5.0,
+    "damage": 1.0,
+    "range": 1.0,
+    "stamina": 100
+  },
+  "abilityId": "rally",
+  "unlock": {
+    "type": "default"
+  },
+  "upgradeCurveId": "hero"
+}
+```
+
+## units (squad)
+Squads also need `planCost` and `squadSize`.
+
+```json
+{
+  "id": "mavla_spearmen",
+  "nameKey": "unit.mavla_spearmen.name",
+  "role": "squad",
+  "category": "spearman",
+  "assetKey": "units/mavla_spearmen",
+  "animationSetKey": "anims/humanoid",
+  "weaponIds": [
+    "spear"
+  ],
+  "stats": {
+    "health": 100,
+    "speed": 4.2,
+    "damage": 1.0,
+    "range": 1.0,
+    "stamina": 60
+  },
+  "unlock": {
+    "type": "default"
+  },
+  "upgradeCurveId": "squad",
+  "planCost": 30,
+  "squadSize": 5
+}
+```
+
+## units (enemy)
+Enemies need `perception`; `loot` is loot points.
+
+```json
+{
+  "id": "enemy_scout",
+  "nameKey": "unit.enemy_scout.name",
+  "role": "enemy",
+  "category": "scout",
+  "assetKey": "units/enemy_scout",
+  "animationSetKey": "anims/humanoid",
+  "weaponIds": [
+    "bow"
+  ],
+  "stats": {
+    "health": 60,
+    "speed": 4.5,
+    "damage": 1.0,
+    "range": 1.0,
+    "stamina": 60
+  },
+  "perception": {
+    "visionRange": 28,
+    "visionAngle": 130,
+    "reactionSeconds": 0.6,
+    "accuracy": 0.55,
+    "detectsHidden": true
+  },
+  "loot": 2
+}
+```
+
+## traps
+`type`: rockslide, rollingLogs, grassFire, bridgeCut, smoke.
+
+```json
+{
+  "id": "rockslide",
+  "nameKey": "trap.rockslide.name",
+  "type": "rockslide",
+  "planCost": 40,
+  "damage": 150,
+  "radius": 6,
+  "durationSeconds": 2,
+  "assetKey": "traps/rockslide"
+}
+```
+
+## conditions
+
+
+```json
+{
+  "id": "night",
+  "nameKey": "condition.night.name",
+  "visionRangeMultiplier": 0.6,
+  "moveSpeedMultiplier": 1,
+  "torchesRevealUnits": true,
+  "environmentAssetKey": "environment/night"
+}
+```
+
+## upgradeCurves
+Multipliers are totals at that level, not added per level.
+
+```json
+{
+  "id": "hero",
+  "levels": [
+    {
+      "costHons": 200,
+      "healthMultiplier": 1.1,
+      "damageMultiplier": 1.08,
+      "staminaMultiplier": 1.1
+    },
+    {
+      "costHons": 450,
+      "healthMultiplier": 1.2,
+      "damageMultiplier": 1.16,
+      "staminaMultiplier": 1.2
+    },
+    {
+      "costHons": 900,
+      "healthMultiplier": 1.3,
+      "damageMultiplier": 1.25,
+      "staminaMultiplier": 1.3
+    }
+  ]
+}
+```
+
+## ranks
+One rank must need 0 xp.
+
+```json
+{
+  "id": "naik",
+  "nameKey": "rank.naik.name",
+  "xpRequired": 150
+}
+```
+
+## economy
+
+
+```json
+{
+  "startingHons": 100,
+  "honsPerStar": 40,
+  "honsPerLootPoint": 1,
+  "xpPerStar": 25
+}
+```
+
+## achievements
+`stat`: levelsCleared, enemiesDefeated, lootCollected, unspottedClears, trapsUsed.
+
+```json
+{
+  "id": "first_victory",
+  "nameKey": "achievement.first_victory.name",
+  "descriptionKey": "achievement.first_victory.desc",
+  "stat": "levelsCleared",
+  "target": 1,
+  "rewardHons": 50
+}
+```
+
+## daily
+`streakBonusHons` is indexed by streak day; the last value repeats.
+
+```json
+{
+  "levelPool": [
+    "tutorial_01"
+  ],
+  "rewardHons": 60,
+  "streakBonusHons": [
+    0,
+    10,
+    20,
+    30,
+    50
+  ]
+}
+```
+
+## chapters
+A level's `chapterId` and the chapter's `levelIds` must agree.
+
+```json
+{
+  "id": "tutorial",
+  "nameKey": "chapter.tutorial.name",
+  "order": 0,
+  "levelIds": [
+    "tutorial_01"
+  ]
+}
+```
+
+## level
+Exactly 3 `starGoals`, each a different type: lootCollected, enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock, ridge, treeLine, tallGrass; `concealment` 0..1.
+
+```json
+{
+  "id": "tutorial_01",
+  "chapterId": "tutorial",
+  "nameKey": "level.tutorial_01.name",
+  "storyKey": "level.tutorial_01.story",
+  "conditionId": "day",
+  "heroIds": [
+    "tanaji"
+  ],
+  "squadIds": [
+    "mavla_spearmen",
+    "mavla_archers"
+  ],
+  "trapIds": [
+    "rockslide"
+  ],
+  "planBudget": 110,
+  "reinforcementSeconds": 120,
+  "heroSpawn": {
+    "position": [
+      -18,
+      0,
+      -20
+    ],
+    "rotationY": 45
+  },
+  "terrain": [
+    {
+      "assetKey": "terrain/pass_straight",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "scale": 1
+    }
+  ],
+  "paths": [
+    {
+      "id": "pass_road",
+      "points": [
+        [
+          0,
+          0,
+          60
+        ],
+        [
+          2,
+          0,
+          20
+        ],
+        [
+          -2,
+          0,
+          -10
+        ],
+        [
+          0,
+          0,
+          -60
+        ]
+      ]
+    }
+  ],
+  "coverSpots": [
+    {
+      "id": "west_bushes",
+      "type": "bush",
+      "position": [
+        -10,
+        0,
+        0
+      ],
+      "radius": 3,
+      "concealment": 0.7
+    },
+    {
+      "id": "east_rocks",
+      "type": "rock",
+      "position": [
+        11,
+        0,
+        8
+      ],
+      "radius": 3,
+      "concealment": 0.8
+    },
+    {
+      "id": "west_ridge",
+      "type": "ridge",
+      "position": [
+        -16,
+        0,
+        18
+      ],
+      "radius": 5,
+      "concealment": 0.6
+    }
+  ],
+  "waves": [
+    {
+      "delaySeconds": 5,
+      "pathId": "pass_road",
+      "groups": [
+        {
+          "unitId": "enemy_scout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "delaySeconds": 20,
+      "pathId": "pass_road",
+      "groups": [
+        {
+          "unitId": "enemy_infantry",
+          "count": 8
+        },
+        {
+          "unitId": "supply_cart",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "escapeZones": [
+    {
+      "position": [
+        -30,
+        0,
+        -25
+      ],
+      "radius": 6
+    }
+  ],
+  "starGoals": [
+    {
+      "type": "lootCollected",
+      "threshold": 0.5
+    },
+    {
+      "type": "unitsSurvived",
+      "threshold": 0.7
+    },
+    {
+      "type": "stealth",
+      "threshold": 1
+    }
+  ],
+  "reward": {
+    "hons": 80,
+    "xp": 60
+  }
+}
+```
+
+## Save file
+`save.json` in `persistentDataPath`, with `save.json.bak`. Format: `Scripts/Meta/SaveData.cs`. To change it, raise
+`SaveData.CurrentVersion` and add the upgrade step to the `migrations` passed to `SaveManager`.
+
+## Not defined yet
+UI strings (step 9) and live events (backend phase).

@@ -1,0 +1,7 @@
+{"items": [
+  {"id": "talwar", "nameKey": "weapon.talwar.name", "type": "melee", "damage": 22, "range": 1.8, "cooldown": 0.6, "staminaCost": 10, "comboHits": 3, "assetKey": "weapons/talwar"},
+  {"id": "dandpatta", "nameKey": "weapon.dandpatta.name", "type": "melee", "damage": 28, "range": 2.2, "cooldown": 0.8, "staminaCost": 16, "comboHits": 4, "assetKey": "weapons/dandpatta"},
+  {"id": "spear", "nameKey": "weapon.spear.name", "type": "melee", "damage": 20, "range": 2.6, "cooldown": 1.0, "staminaCost": 10, "comboHits": 1, "assetKey": "weapons/spear"},
+  {"id": "bow", "nameKey": "weapon.bow.name", "type": "bow", "damage": 18, "range": 35, "cooldown": 1.4, "staminaCost": 8, "comboHits": 1, "assetKey": "weapons/bow", "projectileSpeed": 40, "ammo": 20},
+  {"id": "gofan", "nameKey": "weapon.gofan.name", "type": "thrown", "damage": 12, "range": 28, "cooldown": 1.6, "staminaCost": 6, "comboHits": 1, "assetKey": "weapons/gofan", "projectileSpeed": 25, "ammo": 30}
+]}

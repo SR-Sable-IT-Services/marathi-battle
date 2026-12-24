@@ -1,0 +1,6 @@
+{"items": [
+  {"id": "day", "nameKey": "condition.day.name", "visionRangeMultiplier": 1, "moveSpeedMultiplier": 1, "torchesRevealUnits": false, "environmentAssetKey": "environment/day"},
+  {"id": "night", "nameKey": "condition.night.name", "visionRangeMultiplier": 0.6, "moveSpeedMultiplier": 1, "torchesRevealUnits": true, "environmentAssetKey": "environment/night"},
+  {"id": "fog", "nameKey": "condition.fog.name", "visionRangeMultiplier": 0.5, "moveSpeedMultiplier": 1, "torchesRevealUnits": false, "environmentAssetKey": "environment/fog"},
+  {"id": "monsoon", "nameKey": "condition.monsoon.name", "visionRangeMultiplier": 0.7, "moveSpeedMultiplier": 0.85, "torchesRevealUnits": false, "environmentAssetKey": "environment/monsoon"}
+]}

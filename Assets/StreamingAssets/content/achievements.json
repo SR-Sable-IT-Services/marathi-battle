@@ -1,0 +1,5 @@
+{"items": [
+  {"id": "first_victory", "nameKey": "achievement.first_victory.name", "descriptionKey": "achievement.first_victory.desc", "stat": "levelsCleared", "target": 1, "rewardHons": 50},
+  {"id": "silent_shadow", "nameKey": "achievement.silent_shadow.name", "descriptionKey": "achievement.silent_shadow.desc", "stat": "unspottedClears", "target": 5, "rewardHons": 200},
+  {"id": "trap_master", "nameKey": "achievement.trap_master.name", "descriptionKey": "achievement.trap_master.desc", "stat": "trapsUsed", "target": 20, "rewardHons": 150}
+]}

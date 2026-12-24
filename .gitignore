@@ -40,3 +40,8 @@ crashlytics-build.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# Command-line test harness
+!/tools/**/*.csproj
+/tools/**/bin/
+/tools/**/obj/

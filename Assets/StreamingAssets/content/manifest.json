@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "files": [
+    {
+      "type": "difficulty",
+      "path": "difficulty.json"
+    },
+    {
+      "type": "weapons",
+      "path": "weapons.json"
+    },
+    {
+      "type": "abilities",
+      "path": "abilities.json"
+    },
+    {
+      "type": "units",
+      "path": "units.json"
+    },
+    {
+      "type": "traps",
+      "path": "traps.json"
+    },
+    {
+      "type": "conditions",
+      "path": "conditions.json"
+    },
+    {
+      "type": "upgradeCurves",
+      "path": "upgrades.json"
+    },
+    {
+      "type": "ranks",
+      "path": "ranks.json"
+    },
+    {
+      "type": "economy",
+      "path": "economy.json"
+    },
+    {
+      "type": "achievements",
+      "path": "achievements.json"
+    },
+    {
+      "type": "daily",
+      "path": "daily.json"
+    },
+    {
+      "type": "chapters",
+      "path": "chapters.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/tutorial_01.json"
+    },
+    {
+      "type": "strings",
+      "path": "strings/content.json"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "tutorial_01",
+  "chapterId": "tutorial",
+  "nameKey": "level.tutorial_01.name",
+  "storyKey": "level.tutorial_01.story",
+  "conditionId": "day",
+  "heroIds": [
+    "tanaji"
+  ],
+  "squadIds": [
+    "mavla_spearmen",
+    "mavla_archers"
+  ],
+  "trapIds": [
+    "rockslide"
+  ],
+  "planBudget": 110,
+  "reinforcementSeconds": 120,
+  "heroSpawn": {
+    "position": [
+      -18,
+      0,
+      -20
+    ],
+    "rotationY": 45
+  },
+  "terrain": [
+    {
+      "assetKey": "terrain/pass_straight",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "scale": 1
+    }
+  ],
+  "paths": [
+    {
+      "id": "pass_road",
+      "points": [
+        [
+          0,
+          0,
+          60
+        ],
+        [
+          2,
+          0,
+          20
+        ],
+        [
+          -2,
+          0,
+          -10
+        ],
+        [
+          0,
+          0,
+          -60
+        ]
+      ]
+    }
+  ],
+  "coverSpots": [
+    {
+      "id": "west_bushes",
+      "type": "bush",
+      "position": [
+        -10,
+        0,
+        0
+      ],
+      "radius": 3,
+      "concealment": 0.7
+    },
+    {
+      "id": "east_rocks",
+      "type": "rock",
+      "position": [
+        11,
+        0,
+        8
+      ],
+      "radius": 3,
+      "concealment": 0.8
+    },
+    {
+      "id": "west_ridge",
+      "type": "ridge",
+      "position": [
+        -16,
+        0,
+        18
+      ],
+      "radius": 5,
+      "concealment": 0.6
+    }
+  ],
+  "waves": [
+    {
+      "delaySeconds": 5,
+      "pathId": "pass_road",
+      "groups": [
+        {
+          "unitId": "enemy_scout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "delaySeconds": 20,
+      "pathId": "pass_road",
+      "groups": [
+        {
+          "unitId": "enemy_infantry",
+          "count": 8
+        },
+        {
+          "unitId": "supply_cart",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "escapeZones": [
+    {
+      "position": [
+        -30,
+        0,
+        -25
+      ],
+      "radius": 6
+    }
+  ],
+  "starGoals": [
+    {
+      "type": "lootCollected",
+      "threshold": 0.5
+    },
+    {
+      "type": "unitsSurvived",
+      "threshold": 0.7
+    },
+    {
+      "type": "stealth",
+      "threshold": 1
+    }
+  ],
+  "reward": {
+    "hons": 80,
+    "xp": 60
+  }
+}

@@ -1,0 +1,5 @@
+<linker>
+  <!-- Newtonsoft creates these by reflection; keep IL2CPP from stripping them. -->
+  <assembly fullname="GanimiKava.Content" preserve="all"/>
+  <assembly fullname="GanimiKava.Meta" preserve="all"/>
+</linker>

@@ -9,9 +9,13 @@
    If asked to enable the new Input System, choose **Yes**.
 4. Menu **Ganimi Kava > Setup > Run Project Setup**, then restart Unity.
 5. **Window > General > Test Runner > EditMode > Run All**. All tests should pass.
-6. Open `Assets/_Project/Scenes/Boot.unity` and press **Play** (you should see a flat ground).
+6. Open `Assets/_Project/Scenes/Boot.unity` and press **Play**. You should see a flat ground and
+   "Ganimi Kava content v1 OK" with counts.
 7. Phone build: **File > Build Profiles > Android > Switch Platform**, then **Ganimi Kava > Build > Android APK**.
    Output: `Builds/GanimiKava.apk`.
 8. Commit what Unity generated (`git add -A`) and push.
+
+## Tests without Unity
+`dotnet test tools/dotnet-tests/Tests/Tests.csproj`
 
 Docs are in `docs/`.

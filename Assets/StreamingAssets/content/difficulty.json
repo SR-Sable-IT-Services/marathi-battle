@@ -1,0 +1,5 @@
+{"items": [
+  {"id": "easy", "nameKey": "difficulty.easy.name", "order": 1, "enemyCountMultiplier": 0.75, "accuracyMultiplier": 0.7, "reactionTimeMultiplier": 1.4, "visionRangeMultiplier": 0.85, "alertSpeedMultiplier": 0.7, "reinforcementTimeMultiplier": 1.3, "damageTakenMultiplier": 0.7, "budgetMultiplier": 1.25, "aimAssist": 0.8, "honsMultiplier": 0.8},
+  {"id": "normal", "nameKey": "difficulty.normal.name", "order": 2, "enemyCountMultiplier": 1, "accuracyMultiplier": 1, "reactionTimeMultiplier": 1, "visionRangeMultiplier": 1, "alertSpeedMultiplier": 1, "reinforcementTimeMultiplier": 1, "damageTakenMultiplier": 1, "budgetMultiplier": 1, "aimAssist": 0.5, "honsMultiplier": 1},
+  {"id": "hard", "nameKey": "difficulty.hard.name", "order": 3, "enemyCountMultiplier": 1.35, "accuracyMultiplier": 1.25, "reactionTimeMultiplier": 0.7, "visionRangeMultiplier": 1.15, "alertSpeedMultiplier": 1.4, "reinforcementTimeMultiplier": 0.8, "damageTakenMultiplier": 1.3, "budgetMultiplier": 0.85, "aimAssist": 0.2, "honsMultiplier": 1.5, "unlockAfter": "normal", "badgeId": "hard_clear"}
+]}

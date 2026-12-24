@@ -2,9 +2,13 @@
   "name": "GanimiKava.Editor",
   "rootNamespace": "GanimiKava.EditorTools",
   "references": [
+    "GanimiKava.Core",
+    "GanimiKava.Content",
     "Unity.RenderPipelines.Core.Runtime",
     "Unity.RenderPipelines.Universal.Runtime"
   ],
-  "includePlatforms": ["Editor"],
+  "includePlatforms": [
+    "Editor"
+  ],
   "autoReferenced": true
 }

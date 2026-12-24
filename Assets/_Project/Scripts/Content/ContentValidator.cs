@@ -1,0 +1,369 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+namespace GanimiKava.Content
+{
+    /// <summary>References, text keys and value ranges. Shape and types are checked by the loader.</summary>
+    public static class ContentValidator
+    {
+        private static readonly Regex ContentId = new Regex("^[a-z0-9]+(_[a-z0-9]+)*$");
+        private static readonly Regex TextKey = new Regex("^[a-z0-9_]+(\\.[a-z0-9_]+)*$");
+
+        public static List<string> Validate(ContentRegistry registry)
+        {
+            var check = new Check(registry);
+            check.Run();
+            return check.Errors;
+        }
+
+        private sealed class Check
+        {
+            public readonly List<string> Errors = new List<string>();
+            private readonly ContentRegistry r;
+
+            public Check(ContentRegistry registry) { r = registry; }
+
+            public void Run()
+            {
+                Texts();
+                Difficulties();
+                Weapons();
+                Abilities();
+                Units();
+                TrapsAndConditions();
+                Progression();
+                Chapters();
+                foreach (var level in r.Levels.Values) LevelRules(level);
+            }
+
+            private void Texts()
+            {
+                foreach (var t in r.Texts.Values)
+                {
+                    if (!TextKey.IsMatch(t.id)) Fail($"text '{t.id}'", "id must be lowercase words joined by . or _");
+                    if (string.IsNullOrWhiteSpace(t.mr)) Fail($"text '{t.id}'", "mr is empty");
+                    if (string.IsNullOrWhiteSpace(t.en)) Fail($"text '{t.id}'", "en is empty");
+                }
+            }
+
+            private void Difficulties()
+            {
+                if (r.Difficulties.Count == 0) Fail("difficulty", "no profiles");
+
+                foreach (var d in r.Difficulties.Values)
+                {
+                    var at = Id("difficulty", d.id);
+                    Text(at, d.nameKey);
+                    Range(at, "enemyCountMultiplier", d.enemyCountMultiplier, 0.1f, 5f);
+                    Range(at, "accuracyMultiplier", d.accuracyMultiplier, 0.1f, 3f);
+                    Range(at, "reactionTimeMultiplier", d.reactionTimeMultiplier, 0.1f, 5f);
+                    Range(at, "visionRangeMultiplier", d.visionRangeMultiplier, 0.1f, 3f);
+                    Range(at, "alertSpeedMultiplier", d.alertSpeedMultiplier, 0.1f, 5f);
+                    Range(at, "reinforcementTimeMultiplier", d.reinforcementTimeMultiplier, 0.1f, 5f);
+                    Range(at, "damageTakenMultiplier", d.damageTakenMultiplier, 0.1f, 5f);
+                    Range(at, "budgetMultiplier", d.budgetMultiplier, 0.1f, 5f);
+                    Range(at, "aimAssist", d.aimAssist, 0f, 1f);
+                    Range(at, "honsMultiplier", d.honsMultiplier, 0.1f, 10f);
+
+                    var seen = new HashSet<string> { d.id };
+                    for (var next = d.unlockAfter; next != null;)
+                    {
+                        if (!r.Difficulties.TryGetValue(next, out var previous)) { Fail(at, $"unknown unlockAfter '{next}'"); break; }
+                        if (!seen.Add(next)) { Fail(at, "unlockAfter forms a loop"); break; }
+                        next = previous.unlockAfter;
+                    }
+                }
+            }
+
+            private void Weapons()
+            {
+                foreach (var w in r.Weapons.Values)
+                {
+                    var at = Id("weapon", w.id);
+                    Text(at, w.nameKey);
+                    Asset(at, w.assetKey);
+                    Range(at, "damage", w.damage, 0f, 1000f);
+                    Range(at, "range", w.range, 0.5f, 100f);
+                    Range(at, "cooldown", w.cooldown, 0.05f, 30f);
+                    Range(at, "staminaCost", w.staminaCost, 0f, 100f);
+                    Range(at, "comboHits", w.comboHits, 1, 6);
+                    if (w.type != WeaponType.Melee)
+                    {
+                        Range(at, "projectileSpeed", w.projectileSpeed, 1f, 200f);
+                        Range(at, "ammo", w.ammo, 1, 999);
+                    }
+                }
+            }
+
+            private void Abilities()
+            {
+                foreach (var a in r.Abilities.Values)
+                {
+                    var at = Id("ability", a.id);
+                    Text(at, a.nameKey);
+                    Text(at, a.descriptionKey);
+                    Range(at, "cooldown", a.cooldown, 1f, 600f);
+                }
+            }
+
+            private void Units()
+            {
+                foreach (var u in r.Units.Values)
+                {
+                    var at = Id("unit", u.id);
+                    Text(at, u.nameKey);
+                    Asset(at, u.assetKey);
+                    Asset(at, u.animationSetKey);
+                    foreach (var weaponId in u.weaponIds) Ref(at, "weapon", weaponId, r.Weapons);
+                    Range(at, "stats.health", u.stats.health, 1f, 100000f);
+                    Range(at, "stats.speed", u.stats.speed, 0f, 20f);
+                    Range(at, "stats.damage", u.stats.damage, 0f, 10f);
+                    Range(at, "stats.range", u.stats.range, 0.1f, 10f);
+                    Range(at, "stats.stamina", u.stats.stamina, 0f, 1000f);
+                    Range(at, "loot", u.loot, 0, 10000);
+                    if (u.abilityId != null) Ref(at, "ability", u.abilityId, r.Abilities);
+                    if (u.upgradeCurveId != null) Ref(at, "upgrade curve", u.upgradeCurveId, r.UpgradeCurves);
+
+                    if (u.role == UnitRole.Enemy)
+                    {
+                        if (u.perception == null) { Fail(at, "enemies need perception"); continue; }
+                        Range(at, "perception.visionRange", u.perception.visionRange, 1f, 100f);
+                        Range(at, "perception.visionAngle", u.perception.visionAngle, 10f, 360f);
+                        Range(at, "perception.reactionSeconds", u.perception.reactionSeconds, 0.05f, 10f);
+                        Range(at, "perception.accuracy", u.perception.accuracy, 0f, 1f);
+                        continue;
+                    }
+
+                    if (u.unlock == null) Fail(at, "heroes and squads need an unlock rule");
+                    else Unlock(at, u.unlock);
+
+                    if (u.role == UnitRole.Squad)
+                    {
+                        Range(at, "planCost", u.planCost, 1, 10000);
+                        Range(at, "squadSize", u.squadSize, 1, 20);
+                    }
+                }
+            }
+
+            private void Unlock(string at, UnlockRule rule)
+            {
+                switch (rule.type)
+                {
+                    case UnlockType.LevelClear: Ref(at, "unlock level", rule.targetId, r.Levels); break;
+                    case UnlockType.Rank: Ref(at, "unlock rank", rule.targetId, r.Ranks); break;
+                    case UnlockType.Purchase: Range(at, "unlock.costHons", rule.costHons, 1, 1000000); break;
+                }
+            }
+
+            private void TrapsAndConditions()
+            {
+                foreach (var t in r.Traps.Values)
+                {
+                    var at = Id("trap", t.id);
+                    Text(at, t.nameKey);
+                    Asset(at, t.assetKey);
+                    Range(at, "planCost", t.planCost, 1, 10000);
+                    Range(at, "damage", t.damage, 0f, 10000f);
+                    Range(at, "radius", t.radius, 0.5f, 50f);
+                    Range(at, "durationSeconds", t.durationSeconds, 0f, 120f);
+                }
+
+                foreach (var c in r.Conditions.Values)
+                {
+                    var at = Id("condition", c.id);
+                    Text(at, c.nameKey);
+                    Asset(at, c.environmentAssetKey);
+                    Range(at, "visionRangeMultiplier", c.visionRangeMultiplier, 0.1f, 2f);
+                    Range(at, "moveSpeedMultiplier", c.moveSpeedMultiplier, 0.1f, 2f);
+                }
+            }
+
+            private void Progression()
+            {
+                foreach (var curve in r.UpgradeCurves.Values)
+                {
+                    var at = Id("upgrade curve", curve.id);
+                    if (curve.levels.Count == 0) Fail(at, "no levels");
+                    foreach (var level in curve.levels)
+                    {
+                        Range(at, "costHons", level.costHons, 1, 1000000);
+                        Range(at, "healthMultiplier", level.healthMultiplier, 1f, 5f);
+                        Range(at, "damageMultiplier", level.damageMultiplier, 1f, 5f);
+                        Range(at, "staminaMultiplier", level.staminaMultiplier, 1f, 5f);
+                    }
+                }
+
+                foreach (var rank in r.Ranks.Values)
+                {
+                    var at = Id("rank", rank.id);
+                    Text(at, rank.nameKey);
+                    Range(at, "xpRequired", rank.xpRequired, 0, 10000000);
+                }
+
+                if (r.Ranks.Count > 0 && r.Ranks.Values.All(x => x.xpRequired != 0)) Fail("ranks", "one rank must need 0 xp");
+                if (r.Ranks.Values.Select(x => x.xpRequired).Distinct().Count() != r.Ranks.Count) Fail("ranks", "two ranks need the same xp");
+
+                foreach (var a in r.Achievements.Values)
+                {
+                    var at = Id("achievement", a.id);
+                    Text(at, a.nameKey);
+                    Text(at, a.descriptionKey);
+                    Range(at, "target", a.target, 1, 1000000);
+                    Range(at, "rewardHons", a.rewardHons, 0, 1000000);
+                }
+
+                if (r.Economy == null) Fail("economy", "missing");
+                else
+                {
+                    Range("economy", "startingHons", r.Economy.startingHons, 0, 1000000);
+                    Range("economy", "honsPerStar", r.Economy.honsPerStar, 0, 100000);
+                    Range("economy", "honsPerLootPoint", r.Economy.honsPerLootPoint, 0f, 1000f);
+                    Range("economy", "xpPerStar", r.Economy.xpPerStar, 0, 100000);
+                }
+
+                if (r.Daily == null) Fail("daily", "missing");
+                else
+                {
+                    if (r.Daily.levelPool.Count == 0) Fail("daily", "levelPool is empty");
+                    foreach (var id in r.Daily.levelPool) Ref("daily", "level", id, r.Levels);
+                    Range("daily", "rewardHons", r.Daily.rewardHons, 0, 1000000);
+                    foreach (var bonus in r.Daily.streakBonusHons) Range("daily", "streakBonusHons", bonus, 0, 1000000);
+                }
+            }
+
+            private void Chapters()
+            {
+                foreach (var chapter in r.Chapters.Values)
+                {
+                    var at = Id("chapter", chapter.id);
+                    Text(at, chapter.nameKey);
+                    foreach (var levelId in chapter.levelIds)
+                    {
+                        Ref(at, "level", levelId, r.Levels);
+                        if (r.Levels.TryGetValue(levelId, out var level) && level.chapterId != chapter.id)
+                            Fail(at, $"level '{levelId}' says it belongs to '{level.chapterId}'");
+                    }
+                }
+            }
+
+            private void LevelRules(Level level)
+            {
+                var at = Id("level", level.id);
+                Ref(at, "chapter", level.chapterId, r.Chapters);
+                if (r.Chapters.TryGetValue(level.chapterId, out var chapter) && !chapter.levelIds.Contains(level.id))
+                    Fail(at, $"not listed in chapter '{chapter.id}'");
+                Text(at, level.nameKey);
+                Text(at, level.storyKey);
+                Ref(at, "condition", level.conditionId, r.Conditions);
+                foreach (var id in level.heroIds) UnitOfRole(at, id, UnitRole.Hero);
+                foreach (var id in level.squadIds) UnitOfRole(at, id, UnitRole.Squad);
+                foreach (var id in level.trapIds) Ref(at, "trap", id, r.Traps);
+                Range(at, "planBudget", level.planBudget, 0, 100000);
+                Range(at, "reinforcementSeconds", level.reinforcementSeconds, 10f, 1800f);
+                Position(at, "heroSpawn", level.heroSpawn.position);
+                Range(at, "reward.hons", level.reward.hons, 0, 1000000);
+                Range(at, "reward.xp", level.reward.xp, 0, 1000000);
+
+                NotEmpty(at, "heroIds", level.heroIds);
+                NotEmpty(at, "paths", level.paths);
+                NotEmpty(at, "waves", level.waves);
+                NotEmpty(at, "escapeZones", level.escapeZones);
+
+                foreach (var piece in level.terrain)
+                {
+                    Asset(at, piece.assetKey);
+                    Position(at, "terrain", piece.position);
+                    Range(at, "terrain.scale", piece.scale, 0.01f, 1000f);
+                }
+
+                var pathIds = new HashSet<string>();
+                foreach (var path in level.paths)
+                {
+                    if (!pathIds.Add(path.id)) Fail(at, $"duplicate path '{path.id}'");
+                    if (path.points.Count < 2) Fail(at, $"path '{path.id}' needs at least 2 points");
+                    foreach (var point in path.points) Position(at, $"path '{path.id}'", point);
+                }
+
+                var coverIds = new HashSet<string>();
+                foreach (var spot in level.coverSpots)
+                {
+                    if (!coverIds.Add(spot.id)) Fail(at, $"duplicate cover spot '{spot.id}'");
+                    Position(at, $"cover '{spot.id}'", spot.position);
+                    Range(at, "cover.radius", spot.radius, 0.5f, 30f);
+                    Range(at, "cover.concealment", spot.concealment, 0f, 1f);
+                }
+
+                foreach (var wave in level.waves)
+                {
+                    Range(at, "wave.delaySeconds", wave.delaySeconds, 0f, 600f);
+                    if (!pathIds.Contains(wave.pathId)) Fail(at, $"wave uses unknown path '{wave.pathId}'");
+                    NotEmpty(at, "wave.groups", wave.groups);
+                    foreach (var group in wave.groups)
+                    {
+                        UnitOfRole(at, group.unitId, UnitRole.Enemy);
+                        Range(at, "wave count", group.count, 1, 100);
+                    }
+                }
+
+                foreach (var zone in level.escapeZones)
+                {
+                    Position(at, "escape zone", zone.position);
+                    Range(at, "escape.radius", zone.radius, 1f, 100f);
+                }
+
+                if (level.starGoals.Count != 3) Fail(at, "needs exactly 3 starGoals");
+                if (level.starGoals.Select(g => g.type).Distinct().Count() != level.starGoals.Count) Fail(at, "starGoals repeat a type");
+                foreach (var goal in level.starGoals) Range(at, "starGoal.threshold", goal.threshold, 0f, 1f);
+            }
+
+            private void UnitOfRole(string at, string id, UnitRole role)
+            {
+                Ref(at, "unit", id, r.Units);
+                if (id != null && r.Units.TryGetValue(id, out var unit) && unit.role != role)
+                    Fail(at, $"unit '{id}' is not a {role}");
+            }
+
+            private string Id(string kind, string id)
+            {
+                var at = $"{kind} '{id}'";
+                if (!ContentId.IsMatch(id)) Fail(at, "id must be lowercase snake_case");
+                return at;
+            }
+
+            private void Text(string at, string key)
+            {
+                if (key == null || !r.Texts.ContainsKey(key)) Fail(at, $"missing text '{key}'");
+            }
+
+            private void Asset(string at, string key)
+            {
+                if (string.IsNullOrWhiteSpace(key)) Fail(at, "empty asset key");
+            }
+
+            private void Ref<T>(string at, string kind, string id, Dictionary<string, T> target)
+            {
+                if (id == null || !target.ContainsKey(id)) Fail(at, $"unknown {kind} '{id}'");
+            }
+
+            private void Range(string at, string field, float value, float min, float max)
+            {
+                // Written this way so NaN fails too.
+                if (!(value >= min && value <= max)) Fail(at, $"{field} = {value} is outside {min}..{max}");
+            }
+
+            private void Position(string at, string field, float[] value)
+            {
+                if (value == null || value.Length != 3) { Fail(at, $"{field} position must be [x, y, z]"); return; }
+                foreach (var v in value) Range(at, field, v, -10000f, 10000f);
+            }
+
+            private void NotEmpty<T>(string at, string field, List<T> list)
+            {
+                if (list.Count == 0) Fail(at, $"{field} is empty");
+            }
+
+            private void Fail(string at, string message) => Errors.Add($"{at}: {message}");
+        }
+    }
+}

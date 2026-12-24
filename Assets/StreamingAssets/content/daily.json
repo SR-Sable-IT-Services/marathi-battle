@@ -1,0 +1,13 @@
+{
+  "levelPool": [
+    "tutorial_01"
+  ],
+  "rewardHons": 60,
+  "streakBonusHons": [
+    0,
+    10,
+    20,
+    30,
+    50
+  ]
+}

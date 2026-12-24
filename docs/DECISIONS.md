@@ -8,5 +8,10 @@
 | Min Android API 25 | Lowest level Unity 6.3 supports. |
 | IL2CPP, ARMv7 + ARM64 | arm64-only crashed on 32-bit phones in the last project. |
 | Package versions pinned from packages.unity.com (2026-12-24); URP, uGUI, Test Framework follow the editor | URP/uGUI/Test Framework numbers not confirmed against Unity docs. |
+| Core, Content, Meta have no UnityEngine references | They compile and test without the Editor. |
+| Content is accepted whole or not at all; unknown fields are errors | Catches typos; no half-loaded game. |
+| 3 stars per level, chosen from 4 goal types | Keeps the usual 3-star map while covering loot, losses and stealth. |
+| Own JSON text table, mr default; Unity Localization wired in step 9 | Text must come from the same data/backend as everything else. |
+| `stats.damage`/`range` are multipliers on weapon values | One place holds weapon numbers. |
 | Newtonsoft JSON for content | JsonUtility cannot read dictionaries or report missing fields well. |
 | Unity `.meta` files are generated on the laptop and committed | GUIDs must come from the Editor that imports the assets. |

@@ -3,7 +3,7 @@
 One module at a time, commit after each. Mobile app first, backend later.
 
 - [ ] 1. Project setup: Unity 6 URP, packages, folders, .gitignore, Git LFS, docs (written; not yet verified in the Editor)
-- [ ] 2. Content system: JSON schemas, manifest, loaders, validation, registry, service interfaces, save system, tests
+- [ ] 2. Content system: JSON schemas, manifest, loaders, validation, registry, service interfaces, save system, tests (written; tests pass with dotnet; not yet verified in Unity)
 - [ ] 3. Player controller: third-person movement, mobile controls, camera, stamina, crouch/hide
 - [ ] 4. Characters and animation: Humanoid + Mixamo pipeline, data-driven spawning via Addressables
 - [ ] 5. Combat: melee + ranged, hit reactions, health

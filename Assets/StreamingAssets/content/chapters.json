@@ -1,0 +1,6 @@
+{"items": [
+  {"id": "tutorial", "nameKey": "chapter.tutorial.name", "order": 0, "levelIds": ["tutorial_01"]},
+  {"id": "maval", "nameKey": "chapter.maval.name", "order": 1, "levelIds": []},
+  {"id": "khind", "nameKey": "chapter.khind.name", "order": 2, "levelIds": []},
+  {"id": "night_raids", "nameKey": "chapter.night_raids.name", "order": 3, "levelIds": []}
+]}

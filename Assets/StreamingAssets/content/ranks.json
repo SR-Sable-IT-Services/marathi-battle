@@ -1,0 +1,8 @@
+{"items": [
+  {"id": "mavla", "nameKey": "rank.mavla.name", "xpRequired": 0},
+  {"id": "naik", "nameKey": "rank.naik.name", "xpRequired": 150},
+  {"id": "hawaldar", "nameKey": "rank.hawaldar.name", "xpRequired": 450},
+  {"id": "jumledar", "nameKey": "rank.jumledar.name", "xpRequired": 1000},
+  {"id": "hazari", "nameKey": "rank.hazari.name", "xpRequired": 2000},
+  {"id": "sarnobat", "nameKey": "rank.sarnobat.name", "xpRequired": 4000}
+]}

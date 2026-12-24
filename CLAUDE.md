@@ -8,4 +8,5 @@ Continue from PROGRESS.md.
 - Nothing hardcoded: all content and tuning is JSON data.
 - Unity cannot run here: provide scripts + Editor menu generators, short numbered Editor steps, and always say
   what is untested.
+- Test engine-free code with `dotnet test tools/dotnet-tests/Tests/Tests.csproj` (install `dotnet-sdk-8.0` with apt).
 - Keep explanations short.

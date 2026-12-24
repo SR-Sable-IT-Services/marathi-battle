@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- ProjectSettingsTests needs the Unity Editor, so it is left out. -->
+    <Compile Include="../../../Assets/_Project/Tests/EditMode/**/*.cs" Exclude="../../../Assets/_Project/Tests/EditMode/ProjectSettingsTests.cs" />
+    <ProjectReference Include="../Game/Game.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>
