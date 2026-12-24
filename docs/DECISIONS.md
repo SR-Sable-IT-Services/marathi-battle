@@ -26,5 +26,8 @@
 | Orders apply to all squads together | Quick to use on a phone; per-squad selection can be added later. |
 | Traps hurt enemies only | Keeps the first version forgiving. |
 | Being spotted springs the ambush without the surprise bonus | Rewards waiting for the right moment. |
+| Each level plays in its own runtime scene | Replaying just unloads it. |
+| An escape wins only if `winEnemyLosses` of the convoy fell | Stops winning by running away. |
+| Escape closes `escapeGraceSeconds` after reinforcements arrive | The new arrivals get a chance to matter. |
 | Newtonsoft JSON for content | JsonUtility cannot read dictionaries or report missing fields well. |
 | Unity `.meta` files are generated on the laptop and committed | GUIDs must come from the Editor that imports the assets. |

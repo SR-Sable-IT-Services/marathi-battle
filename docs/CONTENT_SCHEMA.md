@@ -227,12 +227,17 @@ second for grassFire. grassFire and smoke last `durationSeconds`; `delaySeconds`
 
 ```json
 {
-  "id": "night",
-  "nameKey": "condition.night.name",
-  "visionRangeMultiplier": 0.6,
+  "id": "day",
+  "nameKey": "condition.day.name",
+  "visionRangeMultiplier": 1,
   "moveSpeedMultiplier": 1,
-  "torchesRevealUnits": true,
-  "environmentAssetKey": "environment/night"
+  "torchesRevealUnits": false,
+  "environmentAssetKey": "environment/day",
+  "sunColor": "#fff4d6",
+  "sunIntensity": 1.1,
+  "ambientColor": "#8a8578",
+  "fogColor": "#c9bfa8",
+  "fogDensity": 0.004
 }
 ```
 
@@ -337,7 +342,8 @@ A level's `chapterId` and the chapter's `levelIds` must agree.
 
 ## level
 `mode`: ambush, holdPass, raid. `holdSeconds` is required for holdPass. Every trap in `trapIds` needs a `trapSpots`
-entry whose `allowedTypes` includes its type. `reinforcements` are waves (may be empty) that arrive when the alarm timer runs out. Exactly 3 `starGoals`, each a different type: lootCollected,
+entry whose `allowedTypes` includes its type. `reinforcements` are waves (may be empty) that arrive when the alarm timer runs out. `winEnemyLosses` is the share of the convoy that must fall for an escape to win. Cover and trap spot ids must
+be unique within a level. Exactly 3 `starGoals`, each a different type: lootCollected,
 enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock, ridge, treeLine, tallGrass;
 `concealment` 0..1.
 
@@ -561,7 +567,8 @@ enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock,
         }
       ]
     }
-  ]
+  ],
+  "winEnemyLosses": 0.3
 }
 ```
 
@@ -606,7 +613,10 @@ Over-the-shoulder camera. Angles in degrees; look speed is per screen unit dragg
   "minPitch": -30,
   "maxPitch": 60,
   "damping": 0.1,
-  "collisionRadius": 0.2
+  "collisionRadius": 0.2,
+  "overheadHeight": 48,
+  "overheadPitch": 65,
+  "panMetresPerPixel": 0.08
 }
 ```
 
@@ -661,7 +671,7 @@ Angles in degrees, times in seconds. A weapon's `cooldown` is the length of one 
   "projectileRadius": 0.12,
   "projectileGravity": 4,
   "projectileLifetimeSeconds": 4,
-  "respawnSeconds": 5
+  "resultDelaySeconds": 3
 }
 ```
 
@@ -728,7 +738,9 @@ Slow-motion and camera kick after a surprise ambush (`slowSeconds` is real time)
   "squadEngageRadius": 35,
   "squadDefendRadius": 5,
   "squadFlankMetres": 10,
-  "squadSpacing": 1.2
+  "squadSpacing": 1.2,
+  "escapeWaitSeconds": 8,
+  "escapeGraceSeconds": 30
 }
 ```
 

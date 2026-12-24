@@ -198,6 +198,10 @@ namespace GanimiKava.Content
                     Asset(at, c.environmentAssetKey);
                     Range(at, "visionRangeMultiplier", c.visionRangeMultiplier, 0.1f, 2f);
                     Range(at, "moveSpeedMultiplier", c.moveSpeedMultiplier, 0.1f, 2f);
+                    Range(at, "sunIntensity", c.sunIntensity, 0f, 8f);
+                    Range(at, "fogDensity", c.fogDensity, 0f, 0.5f);
+                    foreach (var colour in new[] { c.sunColor, c.ambientColor, c.fogColor })
+                        if (!IsColour(colour)) Fail(at, $"'{colour}' is not a #rrggbb colour");
                 }
             }
 
@@ -280,7 +284,7 @@ namespace GanimiKava.Content
                 Range("combat", "projectileRadius", c.projectileRadius, 0.01f, 1f);
                 Range("combat", "projectileGravity", c.projectileGravity, 0f, 30f);
                 Range("combat", "projectileLifetimeSeconds", c.projectileLifetimeSeconds, 0.5f, 20f);
-                Range("combat", "respawnSeconds", c.respawnSeconds, 1f, 60f);
+                Range("combat", "resultDelaySeconds", c.resultDelaySeconds, 0f, 15f);
             }
 
             private void AiRules()
@@ -332,7 +336,12 @@ namespace GanimiKava.Content
                 Range("ambush", "squadDefendRadius", a.squadDefendRadius, 1f, 30f);
                 Range("ambush", "squadFlankMetres", a.squadFlankMetres, 2f, 40f);
                 Range("ambush", "squadSpacing", a.squadSpacing, 0.6f, 5f);
+                Range("ambush", "escapeWaitSeconds", a.escapeWaitSeconds, 0f, 120f);
+                Range("ambush", "escapeGraceSeconds", a.escapeGraceSeconds, 0f, 600f);
             }
+
+            private static bool IsColour(string value) =>
+                value != null && value.Length == 7 && value[0] == '#' && value.Skip(1).All(System.Uri.IsHexDigit);
 
             private void AnimationAndAssets()
             {
@@ -382,6 +391,9 @@ namespace GanimiKava.Content
                 else
                 {
                     Range("camera", "distance", c.distance, 1f, 20f);
+                    Range("camera", "overheadHeight", c.overheadHeight, 10f, 200f);
+                    Range("camera", "overheadPitch", c.overheadPitch, 30f, 90f);
+                    Range("camera", "panMetresPerPixel", c.panMetresPerPixel, 0.01f, 1f);
                     Range("camera", "shoulderOffset", c.shoulderOffset, -3f, 3f);
                     Range("camera", "armLength", c.armLength, 0f, 3f);
                     Range("camera", "pivotHeight", c.pivotHeight, 0.3f, 4f);
@@ -437,6 +449,7 @@ namespace GanimiKava.Content
                 foreach (var id in level.squadIds) UnitOfRole(at, id, UnitRole.Squad);
                 foreach (var id in level.trapIds) Ref(at, "trap", id, r.Traps);
                 Range(at, "planBudget", level.planBudget, 0, 100000);
+                Range(at, "winEnemyLosses", level.winEnemyLosses, 0f, 1f);
                 Range(at, "reinforcementSeconds", level.reinforcementSeconds, 10f, 1800f);
                 Position(at, "heroSpawn", level.heroSpawn.position);
                 Range(at, "reward.hons", level.reward.hons, 0, 1000000);

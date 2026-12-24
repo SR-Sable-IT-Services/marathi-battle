@@ -151,6 +151,12 @@ namespace GanimiKava.Content
         public float visionRangeMultiplier;
         public float moveSpeedMultiplier;
         public bool torchesRevealUnits;
+        /// <summary>Colours are #rrggbb.</summary>
+        public string sunColor;
+        public float sunIntensity;
+        public string ambientColor;
+        public string fogColor;
+        public float fogDensity;
         public string environmentAssetKey;
     }
 
@@ -310,6 +316,8 @@ namespace GanimiKava.Content
         public List<string> trapIds;
         public int planBudget;
         public float reinforcementSeconds;
+        /// <summary>Fraction of the convoy that must fall for an escape to count as victory.</summary>
+        public float winEnemyLosses;
         public Pose heroSpawn;
         public List<TerrainPiece> terrain;
         public List<EnemyPath> paths;
@@ -359,6 +367,9 @@ namespace GanimiKava.Content
         public float maxPitch;
         public float damping;
         public float collisionRadius;
+        public float overheadHeight;
+        public float overheadPitch;
+        public float panMetresPerPixel;
     }
 
     /// <summary>Blend points are movement speed divided by the unit's base speed.</summary>
@@ -395,7 +406,7 @@ namespace GanimiKava.Content
         public float projectileRadius;
         public float projectileGravity;
         public float projectileLifetimeSeconds;
-        public float respawnSeconds;
+        public float resultDelaySeconds;
     }
 
     [JsonObject(ItemRequired = Required.Always)]
@@ -455,6 +466,10 @@ namespace GanimiKava.Content
         public float squadDefendRadius;
         public float squadFlankMetres;
         public float squadSpacing;
+        /// <summary>How long the hero waits in an escape zone for stragglers.</summary>
+        public float escapeWaitSeconds;
+        /// <summary>Time left to escape after reinforcements arrive.</summary>
+        public float escapeGraceSeconds;
     }
 
     public enum ControlAction

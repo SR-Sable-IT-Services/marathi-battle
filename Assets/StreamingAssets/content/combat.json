@@ -15,5 +15,5 @@
   "projectileRadius": 0.12,
   "projectileGravity": 4,
   "projectileLifetimeSeconds": 4,
-  "respawnSeconds": 5
+  "resultDelaySeconds": 3
 }

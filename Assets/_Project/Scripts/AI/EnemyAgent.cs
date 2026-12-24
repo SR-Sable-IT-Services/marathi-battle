@@ -21,13 +21,16 @@ namespace GanimiKava.AI
         private IReadOnlyList<Vector3> route;
         private LineRenderer cone;
         private Renderer marker;
-        private int waypoint, direction = 1;
+        private int waypoint;
         private float pause, range;
         private bool heard;
         private Vector3 heardAt;
 
         public EnemyBrain Brain { get; private set; }
         public bool Alive => self.Fighter.Alive;
+        /// <summary>Part of the level's convoy rather than a reinforcement.</summary>
+        internal bool Convoy;
+        internal int LootCarried => self.Unit.loot;
 
         internal void Init(EnemyDirector owner, Battlefield battlefield, Condition levelCondition,
             IReadOnlyList<Vector3> path, float side)
@@ -174,14 +177,17 @@ namespace GanimiKava.AI
                 return;
             }
 
-            var target = route[waypoint];
-            var to = target - transform.position;
+            var to = route[waypoint] - transform.position;
             to.y = 0f;
-            if (to.magnitude <= field.Content.Ai.arriveMetres && route.Count > 1)
+            if (to.magnitude <= field.Content.Ai.arriveMetres)
             {
-                // Walk the path back and forth. Level flow (step 8) lets a convoy leave instead.
-                if (waypoint + direction < 0 || waypoint + direction >= route.Count) direction = -direction;
-                waypoint += direction;
+                // The end of the path leads out of the valley.
+                if (waypoint == route.Count - 1)
+                {
+                    director.Left(this);
+                    return;
+                }
+                waypoint++;
             }
             Go(route[waypoint], speed);
         }
@@ -226,6 +232,7 @@ namespace GanimiKava.AI
         private void Fall()
         {
             if (!agent.enabled) return;
+            director.Fell(this);
             agent.enabled = false;
             GetComponent<Collider>().enabled = false;
             cone.enabled = false;

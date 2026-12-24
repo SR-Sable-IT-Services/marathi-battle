@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Level flow: scout view with route and composition, budgeted planning by tapping spots, stealth, strike,
+  withdraw and result with stars, rewards, saving and replay; hold-the-pass and raid rules; lighting and fog per
+  condition; night torches.
 - Ambush: horn with slow-motion, camera punch and surprise stun; squad orders hold/attack/flank/retreat; five
   one-use traps including fire that frightens elephants and blinding smoke.
 - Enemy AI: vision cones with cover and night torches, hearing, suspicious/alarmed/searching states, calls for

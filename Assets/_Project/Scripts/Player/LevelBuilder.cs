@@ -1,12 +1,16 @@
 using GanimiKava.Content;
+using Unity.AI.Navigation;
 using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.Rendering;
 
 namespace GanimiKava.Player
 {
-    /// <summary>Placeholder shapes for a level's cover spots. LevelBuilder (step 8) replaces this.</summary>
-    public static class Playground
+    /// <summary>Builds any level from its data: ground, cover, escape zones, light and weather, then the NavMesh.
+    /// Shapes are placeholders until real terrain art exists.</summary>
+    public static class LevelBuilder
     {
-        public static void Build(Level level)
+        public static void Build(Level level, Condition condition)
         {
             var ground = Shape(PrimitiveType.Plane, "Ground", Vector3.zero, new Vector3(20f, 1f, 20f), new Color(0.45f, 0.36f, 0.22f), true);
             ground.isStatic = true;
@@ -24,7 +28,40 @@ namespace GanimiKava.Player
                     case CoverType.Ridge: Scatter(PrimitiveType.Cube, spot, centre, 4, new Vector3(2.4f, 0.8f, 1.2f), new Color(0.35f, 0.28f, 0.2f), true, random); break;
                 }
             }
+
+            var surface = new GameObject("NavMesh").AddComponent<NavMeshSurface>();
+            surface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
+            surface.BuildNavMesh();
+
+            // After the NavMesh, so the markers are not walked on.
+            foreach (var zone in level.escapeZones)
+                Shape(PrimitiveType.Cylinder, "Escape", ToVector(zone.position) + Vector3.up * 0.02f,
+                    new Vector3(zone.radius * 2f, 0.02f, zone.radius * 2f), new Color(0.2f, 0.7f, 0.25f), false);
+
+            Weather(condition);
         }
+
+        private static void Weather(Condition condition)
+        {
+            var sun = Object.FindFirstObjectByType<Light>();
+            if (sun == null || sun.type != LightType.Directional)
+            {
+                sun = new GameObject("Sun").AddComponent<Light>();
+                sun.type = LightType.Directional;
+                sun.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+            }
+            sun.color = Colour(condition.sunColor);
+            sun.intensity = condition.sunIntensity;
+
+            RenderSettings.ambientMode = AmbientMode.Flat;
+            RenderSettings.ambientLight = Colour(condition.ambientColor);
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.ExponentialSquared;
+            RenderSettings.fogColor = Colour(condition.fogColor);
+            RenderSettings.fogDensity = condition.fogDensity;
+        }
+
+        private static Color Colour(string hex) => ColorUtility.TryParseHtmlString(hex, out var colour) ? colour : Color.white;
 
         public static Vector3 ToVector(float[] p) => new Vector3(p[0], p[1], p[2]);
 

@@ -10,5 +10,8 @@
   "minPitch": -30,
   "maxPitch": 60,
   "damping": 0.1,
-  "collisionRadius": 0.2
+  "collisionRadius": 0.2,
+  "overheadHeight": 48,
+  "overheadPitch": 65,
+  "panMetresPerPixel": 0.08
 }

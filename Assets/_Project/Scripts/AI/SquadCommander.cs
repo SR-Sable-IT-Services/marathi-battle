@@ -13,30 +13,58 @@ namespace GanimiKava.AI
     {
         private Battlefield field;
         private Level level;
+        private readonly List<Combatant> members = new List<Combatant>();
+
+        /// <summary>Squad fighters placed in the plan.</summary>
+        public int Started { get; private set; }
 
         public Ambush Ambush { get; private set; }
         public SquadOrder Order;
         /// <summary>A hidden fighter was hit before the horn.</summary>
         public System.Action Discovered;
 
+        /// <param name="choices">Cover spot id to the squad waiting there.</param>
         public async System.Threading.Tasks.Task Init(Battlefield battlefield, CharacterSpawner spawner, Level currentLevel,
-            Ambush ambush)
+            Ambush ambush, IReadOnlyDictionary<string, string> choices)
         {
             field = battlefield;
             level = currentLevel;
             Ambush = ambush;
 
-            // One squad to each cover spot, in order. Choosing the spots is the Plan phase (step 8).
-            for (var i = 0; i < level.squadIds.Count && i < level.coverSpots.Count; i++)
+            var placed = new List<(Unit unit, CoverSpot spot, float side)>();
+            foreach (var spot in level.coverSpots)
             {
-                var unit = field.Content.Units[level.squadIds[i]];
-                var spot = level.coverSpots[i];
+                if (!choices.TryGetValue(spot.id, out var id)) continue;
+                var unit = field.Content.Units[id];
+                placed.Add((unit, spot, placed.Count % 2 == 0 ? 1f : -1f));
+                Started += unit.squadSize;
+            }
+
+            foreach (var (unit, spot, side) in placed)
                 for (var n = 0; n < unit.squadSize; n++)
                 {
                     if (this == null) return;
-                    await Spawn(spawner, unit, spot, n, i % 2 == 0 ? 1f : -1f);
+                    await Spawn(spawner, unit, spot, n, side);
                 }
-            }
+        }
+
+        /// <summary>True when no living fighter is still outside an escape zone.</summary>
+        public bool AllOut(System.Predicate<Vector3> inZone)
+        {
+            foreach (var member in members)
+                if (member != null && member.Fighter.Alive && !inZone(member.transform.position))
+                    return false;
+            return true;
+        }
+
+        /// <param name="inZone">Null counts everyone still standing.</param>
+        public int Survivors(System.Predicate<Vector3> inZone)
+        {
+            var count = 0;
+            foreach (var member in members)
+                if (member != null && member.Fighter.Alive && (inZone == null || inZone(member.transform.position)))
+                    count++;
+            return count;
         }
 
         public Vector3 EscapeFor(Vector3 from)
@@ -75,6 +103,7 @@ namespace GanimiKava.AI
 
             var combatant = body.AddComponent<Combatant>();
             combatant.Init(field, unit, true);
+            members.Add(combatant);
             var weapons = body.AddComponent<WeaponUser>();
             weapons.Init(field, _ => true);
             var member = body.AddComponent<SquadAgent>();

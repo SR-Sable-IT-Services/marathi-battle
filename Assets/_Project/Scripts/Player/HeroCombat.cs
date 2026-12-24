@@ -18,15 +18,12 @@ namespace GanimiKava.Player
         private Cooldown special;
         private TouchControls controls;
         private Hud hud;
-        private Vector3 spawn;
-        private float down;
 
-        public void Init(Battlefield battlefield, HeroController controller, PlayerInputState inputState, Vector3 spawnPoint)
+        public void Init(Battlefield battlefield, HeroController controller, PlayerInputState inputState)
         {
             field = battlefield;
             hero = controller;
             input = inputState;
-            spawn = spawnPoint;
             self = GetComponent<Combatant>();
             weapons = GetComponent<WeaponUser>();
             if (self.Unit.abilityId != null)
@@ -47,9 +44,10 @@ namespace GanimiKava.Player
         private void Update()
         {
             special?.Tick(Time.deltaTime);
+            // Falling ends the level.
             if (!self.Fighter.Alive)
             {
-                Fallen();
+                hero.Movement.SpeedScale = 0f;
                 return;
             }
 
@@ -109,21 +107,6 @@ namespace GanimiKava.Player
                     self.Fighter.Guard(p["damageTakenMultiplier"], p["durationSeconds"]);
                     break;
             }
-        }
-
-        private void Fallen()
-        {
-            hero.Movement.SpeedScale = 0f;
-            down += Time.deltaTime;
-            if (down < field.Tuning.respawnSeconds) return;
-
-            down = 0f;
-            self.Revive();
-            weapons.Refill();
-            var body = GetComponent<CharacterController>();
-            body.enabled = false;
-            transform.position = spawn;
-            body.enabled = true;
         }
 
         private void LateUpdate()

@@ -9,5 +9,7 @@
   "squadEngageRadius": 35,
   "squadDefendRadius": 5,
   "squadFlankMetres": 10,
-  "squadSpacing": 1.2
+  "squadSpacing": 1.2,
+  "escapeWaitSeconds": 8,
+  "escapeGraceSeconds": 30
 }

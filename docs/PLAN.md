@@ -18,7 +18,7 @@ A step is ticked only after it works in Unity. Checked against BRIEF.md on 2026-
       reinforcements; infantry, scouts, cavalry, elephants (fear fire), artillery, supply carts
 - [ ] 7. (written; rules tested; not verified in Unity) Squad orders (hold, attack, flank, retreat, trigger trap), tutari ambush trigger, 5 traps, slow-mo,
       camera punch
-- [ ] 8. LevelBuilder + flow from JSON
+- [ ] 8. (written; rules tested; not verified in Unity) LevelBuilder + flow from JSON
   - state machine Scout > Plan > Stealth > Strike > Withdraw > Result, with tests
   - scout camera, budget placement, cover/detection meter, loot, escape zones, units left behind are lost
   - level modes (ambush, hold the pass, raid); day, night torches, fog, monsoon

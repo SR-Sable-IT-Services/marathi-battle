@@ -16,7 +16,14 @@ namespace GanimiKava.AI
         private Battlefield field;
         private CharacterSpawner spawner;
         private Level level;
-        private int spawned;
+        private int spawned, pending, standing;
+
+        /// <summary>Convoy enemies beaten, and the loot they carried.</summary>
+        public int Defeated { get; private set; }
+        public int Loot { get; private set; }
+        /// <summary>Convoy enemies that walked out of the valley.</summary>
+        public int Leaked { get; private set; }
+        public bool ConvoyGone => pending == 0 && standing == 0;
 
         public AlarmClock Reinforcements { get; private set; }
 
@@ -26,7 +33,12 @@ namespace GanimiKava.AI
             spawner = characterSpawner;
             level = currentLevel;
             Reinforcements = new AlarmClock(DifficultyScaler.ReinforcementSeconds(level.reinforcementSeconds, field.Difficulty));
-            foreach (var wave in level.waves) Schedule(wave);
+            foreach (var wave in level.waves)
+            {
+                foreach (var group in wave.groups)
+                    pending += DifficultyScaler.EnemyCount(group.count, field.Difficulty);
+                Schedule(wave, true);
+            }
         }
 
         /// <summary>True once any enemy has raised the alarm.</summary>
@@ -61,11 +73,30 @@ namespace GanimiKava.AI
         private void Update()
         {
             if (Reinforcements == null || !Reinforcements.Tick(Time.deltaTime)) return;
-            foreach (var wave in level.reinforcements) Schedule(wave);
+            foreach (var wave in level.reinforcements) Schedule(wave, false);
             field.Events.Publish(new ReinforcementsArrived());
         }
 
-        private async void Schedule(Wave wave)
+        internal void Fell(EnemyAgent enemy)
+        {
+            if (!enemy.Convoy) return;
+            standing--;
+            Defeated++;
+            Loot += enemy.LootCarried;
+        }
+
+        internal void Left(EnemyAgent enemy)
+        {
+            agents.Remove(enemy);
+            if (enemy.Convoy)
+            {
+                standing--;
+                Leaked++;
+            }
+            Destroy(enemy.gameObject);
+        }
+
+        private async void Schedule(Wave wave, bool convoy)
         {
             try
             {
@@ -84,7 +115,7 @@ namespace GanimiKava.AI
                     for (var i = 0; i < count; i++, row++)
                     {
                         if (this == null) return;
-                        await Spawn(field.Content.Units[group.unitId], path, row);
+                        await Spawn(field.Content.Units[group.unitId], path, row, convoy);
                     }
                 }
             }
@@ -92,6 +123,17 @@ namespace GanimiKava.AI
             {
                 Debug.LogException(e);
             }
+        }
+
+        private void Torch(Transform bearer)
+        {
+            var light = new GameObject("Torch").AddComponent<Light>();
+            light.transform.SetParent(bearer, false);
+            light.transform.localPosition = new Vector3(0.4f, 2f, 0.2f);
+            light.type = LightType.Point;
+            light.color = new Color(1f, 0.6f, 0.2f);
+            light.range = field.Content.Ai.torchRadius;
+            light.intensity = 3f;
         }
 
         private List<Vector3> Path(string id)
@@ -105,7 +147,7 @@ namespace GanimiKava.AI
             return points;
         }
 
-        private async System.Threading.Tasks.Task Spawn(Unit unit, List<Vector3> path, int row)
+        private async System.Threading.Tasks.Task Spawn(Unit unit, List<Vector3> path, int row, bool convoy)
         {
             // Two abreast, strung out along the start of the path.
             var forward = (path[1] - path[0]).normalized;
@@ -132,8 +174,15 @@ namespace GanimiKava.AI
             weapons.Init(field, _ => true);
             var enemy = body.AddComponent<EnemyAgent>();
             enemy.Init(this, field, field.Content.Conditions[level.conditionId], path, spawned % 2 == 0 ? 1f : -1f);
+            enemy.Convoy = convoy;
             agents.Add(enemy);
             spawned++;
+            if (convoy)
+            {
+                pending--;
+                standing++;
+            }
+            if (field.Content.Conditions[level.conditionId].torchesRevealUnits) Torch(body.transform);
 
             var model = await spawner.SpawnAsync(unit, body.transform);
             if (model == null) return;

@@ -54,6 +54,11 @@ namespace GanimiKava.Player
             Place();
         }
 
+        public void SetView(bool active)
+        {
+            if (lens != null) lens.gameObject.SetActive(active);
+        }
+
         /// <summary>A momentary change of zoom and position, for impact.</summary>
         public void Kick(float fieldOfView, Vector3 offset)
         {
