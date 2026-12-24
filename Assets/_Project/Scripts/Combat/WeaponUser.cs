@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using GanimiKava.Content;
+using GanimiKava.Core;
 using GanimiKava.Gameplay;
 using GanimiKava.Services;
 using UnityEngine;
@@ -80,6 +81,7 @@ namespace GanimiKava.Combat
             Ammo--;
             if (self.Friendly) field.MakeNoise(transform.position, field.Content.Ai.noiseImpact);
             animator?.PlayShoot();
+            field.Events.Publish(new Shot(from.x, from.y, from.z));
             field.Fire(self, Ranged, from, aim);
             return true;
         }
@@ -98,6 +100,7 @@ namespace GanimiKava.Combat
             if (swing.Started)
             {
                 animator?.PlayAttack(swing.Step);
+                field.Events.Publish(new Swung(transform.position.x, transform.position.y, transform.position.z));
                 if (self.Friendly) field.MakeNoise(transform.position, field.Content.Ai.noiseAttack);
             }
             if (!swing.Hit) return;

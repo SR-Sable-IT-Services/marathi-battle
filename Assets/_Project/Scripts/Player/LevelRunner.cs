@@ -46,6 +46,10 @@ namespace GanimiKava.Player
         private string levelId, difficultyId;
         private Unit heroUnit;
         private int trapsUsed;
+        private KillCam killCam;
+        private Transform rain;
+        private Label frameRate;
+        private float frameTime = 1f / 60f;
         private Page pausePage;
         private TutorialGuide tutorial;
 
@@ -93,6 +97,21 @@ namespace GanimiKava.Player
             hud = new Hud(play, content, Pause);
             combat.Attach(controls, hud);
             screens = new FlowScreens(root) { Dragged = overhead.Pan };
+
+            killCam = gameObject.AddComponent<KillCam>();
+            killCam.Init(content.Feedback.killCam, cameraRig, content.Camera.fieldOfView);
+            LevelFeedback.Listen(field.Events, field, hero.transform, settings, killCam);
+            AudioDirector.Instance.Music(SoundId.MusicCalm);
+            if (content.Conditions[level.conditionId].rain)
+                rain = Effects.Area(content.Feedback, EffectId.Rain, Vector3.up * 14f, 30f, 0f).transform;
+            // Development builds only, for checking performance on a phone.
+            if (Debug.isDebugBuild)
+            {
+                frameRate = GameUI.Label(root, 26);
+                frameRate.style.position = Position.Absolute;
+                frameRate.style.bottom = 4;
+                frameRate.style.left = Length.Percent(48);
+            }
 
             ActionView(false);
             DrawRoutes();
@@ -280,6 +299,7 @@ namespace GanimiKava.Player
                 squads = new GameObject("SquadCommander").AddComponent<SquadCommander>();
                 ambush = gameObject.AddComponent<AmbushDirector>();
                 ambush.Init(field, input, hero.transform, cameraRig, squads, enemies, PlaceTraps(), hud);
+                ambush.ExtraSlow = () => killCam.TimeScale;
                 enemies.Init(field, spawner, level);
                 await squads.Init(field, spawner, level, ambush.Ambush, plan.Choices,
                     id => Progression.Upgraded(content, services.Save.Data, content.Units[id]));
@@ -374,6 +394,18 @@ namespace GanimiKava.Player
 
         private void LateUpdate()
         {
+            // Rain falls around wherever the player is looking from.
+            if (rain != null && Camera.main != null)
+            {
+                var eye = Camera.main.transform;
+                var centre = eye.position + eye.forward * 15f;
+                rain.position = new Vector3(centre.x, 14f, centre.z);
+            }
+            if (frameRate != null)
+            {
+                frameTime = Mathf.Lerp(frameTime, Time.unscaledDeltaTime, 0.05f);
+                frameRate.text = $"{1f / Mathf.Max(0.0001f, frameTime):0} fps";
+            }
             if (!alive || ended || paused) return;
             if (flow.Phase == LevelPhase.Plan) PlaceSpotButtons();
             if (flow.Phase == LevelPhase.Scout || flow.Phase == LevelPhase.Plan) return;
@@ -422,6 +454,8 @@ namespace GanimiKava.Player
         private IEnumerator Finish()
         {
             ended = true;
+            AudioDirector.Instance.Music(SoundId.MusicCalm);
+            AudioDirector.Instance.Play(flow.Won ? SoundId.Victory : SoundId.Defeat);
             ambush.enabled = false;
             hero.enabled = false;
             combat.enabled = false;
@@ -429,7 +463,13 @@ namespace GanimiKava.Player
             var gains = Record(out var stars);
             if (flow.Won) Teach(TutorialTrigger.Won);
 
-            yield return new WaitForSecondsRealtime(content.Combat.resultDelaySeconds);
+            // A kill-cam on the last enemy plays out during this wait.
+            for (var waited = 0f; waited < content.Combat.resultDelaySeconds; waited += Time.unscaledDeltaTime)
+            {
+                Time.timeScale = killCam.TimeScale;
+                yield return null;
+            }
+            killCam.Stop();
             Time.timeScale = 0f;
             play.style.display = DisplayStyle.None;
             screens.Objective("");
@@ -502,6 +542,7 @@ namespace GanimiKava.Player
         {
             if (paused || ended) return;
             paused = true;
+            killCam.Stop();
             Time.timeScale = 0f;
             Freeze(true);
             ShowPauseMenu();

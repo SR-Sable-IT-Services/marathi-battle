@@ -28,6 +28,7 @@ namespace GanimiKava.Content
         public AiTuning Ai;
         public AmbushTuning Ambush;
         public OptionsTuning Options;
+        public FeedbackTuning Feedback;
         public readonly Dictionary<string, Behavior> Behaviors = new Dictionary<string, Behavior>();
         public Economy Economy;
         public DailyChallenge Daily;

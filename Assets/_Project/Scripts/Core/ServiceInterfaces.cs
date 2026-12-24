@@ -40,6 +40,8 @@ namespace GanimiKava.Core
     public interface IAssetProvider
     {
         Task<T> LoadAsync<T>(string key) where T : class;
+        /// <summary>Whether a key has been registered, for assets that are optional.</summary>
+        Task<bool> ExistsAsync(string key);
         void Release(object asset);
     }
 }

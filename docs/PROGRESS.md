@@ -1,10 +1,10 @@
 # Progress
 
 ## Done
-- Engine-free logic of steps 2-11: 107 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
+- Engine-free logic of steps 2-12: 110 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
 
 ## In progress
-- Steps 1-11 wait for the first open on the laptop.
+- Steps 1-12 wait for the first open on the laptop.
 - Step 4: spawning, Animator, Addressables generator and Mixamo import rules written. No art yet (placeholders).
 
 ## Next
@@ -12,22 +12,22 @@
 - Commit the files Unity generates (`.meta`, `ProjectSettings/`, `Packages/`, `Assets/AddressableAssetsData`,
   `Assets/_Project/Data`, `Prefabs`, `Scenes`).
 - Add Mixamo characters (docs/MIXAMO.md) and CC0 art once LFS budget allows.
-- Step 12: VFX, sound, music, haptics, kill-cam, performance, APK.
+- Step 12 on the laptop and a phone: listen, watch, build the development APK, note the fps.
+- Step 13: release prep.
 
 ## Open issues
+- Sounds are made in code and effects are plain particles: stand-ins until recordings and art exist.
+- Performance is not measured. Sensing interval, shared materials and batching are untested guesses.
 - None of the 16 levels has been played. Enemy numbers, budgets, timers and positions are first guesses.
 - Story cards were written from memory and not checked against sources; dates, wording and Marathi need review.
 - Hons, XP, prices and streak bonuses are untuned. The daily date is the phone's clock.
 - The damaged-content test now takes about 2 minutes.
-- Music, sound and vibration settings are saved but do nothing until step 12.
 - Graphics presets change the URP asset at runtime; in the Editor that change stays after Play.
 - Orders go to all squads at once. 
-- Loot counts when an enemy falls. Monsoon changes light, fog and speed; rain effects are step 12.
+- Loot counts when an enemy falls. Monsoon changes light, fog and speed.
 - Terrain art keys in levels are not loaded yet; levels are built from placeholder shapes.
-- No horn sound or effects yet (step 12); traps and smoke are flat placeholder shapes.
 - AI numbers (sight, hearing, timers) are untuned.
 - Step 5 numbers (damage, timing, assist) are untuned. Feel can only be judged in Unity.
-- No kill-cam or hit effects yet (step 12). Squads stand still until step 7.
 - BLOCKER for art/audio: the repository's Git LFS budget is exceeded, so LFS files cannot be pushed. Raise the
   budget on GitHub before step 4. Fonts are in plain Git meanwhile.
 - RISK: TextMeshPro (named in the brief) has no Devanagari shaping in Unity 6.3 as far as we could find, so

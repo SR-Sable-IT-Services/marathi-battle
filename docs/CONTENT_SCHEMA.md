@@ -867,6 +867,16 @@ The choices offered in Settings. `msaa` is 1, 2, 4 or 8.
 - `upgradeCurveId` on a unit or a damaging trap names a curve in upgrades.json.
 - daily.json: the date picks a level (from those the player has opened), a condition and an enemy multiplier.
 
+## feedback.json
+- `sounds`: one per id (horn, swing, hit, arrow, rockfall, fire, alarm, victory, defeat, tap, music_calm,
+  music_battle): seconds, startHz, endHz, noise 0-1, attackSeconds, decay, volume, loop, optional `beats`.
+- `effects`: one per id (hit, rock, dust, fire, smoke, rain): color, count, size, speed, lifeSeconds, gravity.
+- `hearingMetres`, `haptics` (milliseconds), `killCam` (slowScale, seconds, distance, height, cooldownSeconds,
+  categories).
+- A recording at `Assets/_Project/Audio/{id}.wav|ogg|mp3` replaces a sound after **Build Characters and
+  Addressables**.
+- conditions.json `rain` turns on rain; ai.json `senseSeconds` is how often enemies look.
+
 ## Asset keys and art
 Keys look like `folder/name` and one key means one kind of asset. **Ganimi Kava > Content > Build Characters and
 Addressables** (also part of Project Setup) registers every key, using:

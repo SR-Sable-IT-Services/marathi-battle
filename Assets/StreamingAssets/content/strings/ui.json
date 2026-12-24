@@ -125,5 +125,6 @@
   {"id": "result.daily_bonus", "mr": "दैनिक बक्षीस", "en": "Daily bonus"},
   {"id": "result.rank_up", "mr": "नवे पद", "en": "New rank"},
   {"id": "result.achievement", "mr": "पराक्रम", "en": "Achievement"},
-  {"id": "story.hero", "mr": "नायक", "en": "Hero"}
+  {"id": "story.hero", "mr": "नायक", "en": "Hero"},
+  {"id": "settings.kill_cam", "mr": "निर्णायक क्षण (kill-cam)", "en": "Kill-cam"}
 ]}

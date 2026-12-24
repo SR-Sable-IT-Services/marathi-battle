@@ -46,6 +46,8 @@ namespace GanimiKava.Combat
         private void Strike()
         {
             field.MakeNoise(transform.position, field.Content.Ai.noiseAttack * 2f);
+            var at = transform.position;
+            field.Events.Publish(new TrapStruck(Trap.id, at.x, at.y, at.z));
             switch (Trap.type)
             {
                 case TrapType.GrassFire:

@@ -17,6 +17,15 @@ namespace GanimiKava.Services
             throw new InvalidOperationException($"No addressable asset for key '{key}'.");
         }
 
+        public async Task<bool> ExistsAsync(string key)
+        {
+            var handle = Addressables.LoadResourceLocationsAsync(key);
+            var found = await handle.Task;
+            var any = found != null && found.Count > 0;
+            Addressables.Release(handle);
+            return any;
+        }
+
         public void Release(object asset) => Addressables.Release(asset);
     }
 }

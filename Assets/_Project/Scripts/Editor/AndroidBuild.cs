@@ -12,7 +12,13 @@ namespace GanimiKava.EditorTools
         private const string OutputPath = "Builds/GanimiKava.apk";
 
         [MenuItem("Ganimi Kava/Build/Android APK")]
-        public static void BuildApk()
+        public static void BuildApk() => Build(BuildOptions.None);
+
+        /// <summary>Shows the frame rate on screen and allows the Profiler to connect.</summary>
+        [MenuItem("Ganimi Kava/Build/Android APK (development)")]
+        public static void BuildDevelopmentApk() => Build(BuildOptions.Development);
+
+        private static void Build(BuildOptions options)
         {
             ProjectSetup.Run();
             Directory.CreateDirectory(Path.GetDirectoryName(OutputPath));
@@ -29,6 +35,7 @@ namespace GanimiKava.EditorTools
             {
                 scenes = new[] { ProjectSetup.BootScenePath },
                 locationPathName = OutputPath,
+                options = options,
                 target = BuildTarget.Android,
                 targetGroup = BuildTargetGroup.Android
             });

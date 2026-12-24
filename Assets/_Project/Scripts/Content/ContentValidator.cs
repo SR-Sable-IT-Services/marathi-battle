@@ -42,6 +42,7 @@ namespace GanimiKava.Content
                 AiRules();
                 AmbushRules();
                 OptionRules();
+                FeedbackRules();
                 foreach (var level in r.Levels.Values) LevelRules(level);
             }
 
@@ -329,6 +330,7 @@ namespace GanimiKava.Content
                 Range("ai", "searchSpeedFraction", a.searchSpeedFraction, 0.1f, 1.5f);
                 Range("ai", "arriveMetres", a.arriveMetres, 0.3f, 5f);
                 Range("ai", "attackPauseSeconds", a.attackPauseSeconds, 0f, 10f);
+                Range("ai", "senseSeconds", a.senseSeconds, 0f, 1f);
             }
 
             private void AmbushRules()
@@ -373,6 +375,55 @@ namespace GanimiKava.Content
                     Range(at, "shadowDistance", g.shadowDistance, 0f, 200f);
                     if (g.msaa != 1 && g.msaa != 2 && g.msaa != 4 && g.msaa != 8) Fail(at, "msaa must be 1, 2, 4 or 8");
                 }
+            }
+
+            public static string SnakeCase(string name) =>
+                Regex.Replace(name, "(?<=[a-z])(?=[A-Z])", "_").ToLowerInvariant();
+
+            private void FeedbackRules()
+            {
+                var f = r.Feedback;
+                if (f == null) { Fail("feedback", "missing"); return; }
+                Range("feedback", "sampleRate", f.sampleRate, 8000, 48000);
+                Range("feedback", "hearingMetres", f.hearingMetres, 5f, 500f);
+
+                foreach (SoundId id in System.Enum.GetValues(typeof(SoundId)))
+                    if (f.sounds.Count(s => s.id == SnakeCase(id.ToString())) != 1) Fail("feedback", $"need exactly one '{SnakeCase(id.ToString())}' sound");
+                foreach (var s in f.sounds)
+                {
+                    var at = Id("sound", s.id);
+                    Range(at, "seconds", s.seconds, 0.02f, 30f);
+                    Range(at, "startHz", s.startHz, 20f, 4000f);
+                    Range(at, "endHz", s.endHz, 20f, 4000f);
+                    Range(at, "noise", s.noise, 0f, 1f);
+                    Range(at, "attackSeconds", s.attackSeconds, 0f, 5f);
+                    Range(at, "decay", s.decay, 0f, 100f);
+                    Range(at, "volume", s.volume, 0f, 1f);
+                    foreach (var beat in s.beats) Range(at, "beat", beat, 0f, s.seconds);
+                }
+
+                foreach (EffectId id in System.Enum.GetValues(typeof(EffectId)))
+                    if (f.effects.Count(e => e.id == id) != 1) Fail("feedback", $"need exactly one '{id}' effect");
+                foreach (var e in f.effects)
+                {
+                    var at = $"effect '{e.id}'";
+                    if (!IsColour(e.color)) Fail(at, $"'{e.color}' is not a #rrggbb colour");
+                    Range(at, "count", e.count, 1, 2000);
+                    Range(at, "size", e.size, 0.01f, 10f);
+                    Range(at, "speed", e.speed, 0f, 50f);
+                    Range(at, "lifeSeconds", e.lifeSeconds, 0.05f, 10f);
+                    Range(at, "gravity", e.gravity, -5f, 5f);
+                }
+
+                Range("feedback", "hornMs", f.haptics.hornMs, 0, 2000);
+                Range("feedback", "hurtMs", f.haptics.hurtMs, 0, 2000);
+                Range("feedback", "trapMs", f.haptics.trapMs, 0, 2000);
+                var k = f.killCam;
+                Range("killCam", "slowScale", k.slowScale, 0.05f, 1f);
+                Range("killCam", "seconds", k.seconds, 0.2f, 10f);
+                Range("killCam", "distance", k.distance, 1f, 30f);
+                Range("killCam", "height", k.height, 0.5f, 20f);
+                Range("killCam", "cooldownSeconds", k.cooldownSeconds, 0f, 600f);
             }
 
             private static bool IsColour(string value) =>

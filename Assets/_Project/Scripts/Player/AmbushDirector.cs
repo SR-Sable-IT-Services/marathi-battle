@@ -23,6 +23,8 @@ namespace GanimiKava.Player
         private Punch punch;
 
         public Ambush Ambush { get; } = new Ambush();
+        /// <summary>Set by the kill-cam, so that only this script writes the game speed.</summary>
+        public System.Func<float> ExtraSlow;
 
         public void Init(Battlefield battlefield, PlayerInputState inputState, Transform heroTransform, HeroCamera camera,
             SquadCommander squadCommander, EnemyDirector enemyDirector, IReadOnlyList<TrapDevice> placedTraps, Hud display)
@@ -81,7 +83,7 @@ namespace GanimiKava.Player
             if (input.Order.HasValue) squads.Order = input.Order.Value;
             if (input.TrapPressed) PullTrap();
 
-            Time.timeScale = slow.Tick(Time.unscaledDeltaTime);
+            Time.timeScale = Mathf.Min(slow.Tick(Time.unscaledDeltaTime), ExtraSlow?.Invoke() ?? 1f);
             var kick = punch.Tick(Time.unscaledDeltaTime);
             var tuning = field.Content.Ambush;
             view.Kick(tuning.punchFieldOfView * kick, Random.insideUnitSphere * (tuning.shakeMetres * kick));

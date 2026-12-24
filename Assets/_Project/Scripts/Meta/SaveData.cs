@@ -64,6 +64,7 @@ namespace GanimiKava.Meta
         public float musicVolume = 0.8f;
         public float sfxVolume = 1f;
         public bool haptics = true;
+        public bool killCam = true;
         public Dictionary<string, ControlPlacement> controlLayout = new Dictionary<string, ControlPlacement>();
     }
 

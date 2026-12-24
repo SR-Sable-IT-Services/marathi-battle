@@ -34,6 +34,8 @@ namespace GanimiKava.Player
         {
             services = ready;
             SettingsMenu.Apply(services);
+            AudioDirector.Create(services);
+            Page.Clicked = () => AudioDirector.Instance.Play(SoundId.Tap);
             OpenMenu(Menu.Main);
         }
 
@@ -52,6 +54,7 @@ namespace GanimiKava.Player
                 camera.clearFlags = CameraClearFlags.SolidColor;
                 camera.backgroundColor = Color.black;
             }
+            AudioDirector.Instance.Music(SoundId.MusicCalm);
             var root = GameUI.CreateRoot(new GameObject("Menu"));
             if (menu == Menu.Map) ShowMap(root);
             else ShowMain(root);

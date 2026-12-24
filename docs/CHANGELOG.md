@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Juice: horn, combat and trap sounds, two music loops, hit, rockfall, fire, smoke and rain effects, vibration,
+  kill-cam (can be turned off), development APK with a frame-rate readout.
+- Performance: enemies look a few times a second; level scenery shares materials and is batched.
 - Meta: ranks, unlocks, hero/squad/trap upgrades, six achievements, daily mission with streak, hero choice on
   some missions, rewards shown on the result screen.
 - Campaign: tutorial with on-screen hints and `tutorial_step` events, 15 levels in three chapters with Marathi and

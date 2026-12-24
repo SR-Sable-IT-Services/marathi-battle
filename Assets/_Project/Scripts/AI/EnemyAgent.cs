@@ -23,7 +23,8 @@ namespace GanimiKava.AI
         private Renderer marker;
         private int waypoint;
         private bool loops;
-        private float pause, range;
+        private float pause, range, lookTimer, seen;
+        private Vec3 seenAt;
         private bool heard;
         private Vector3 heardAt;
 
@@ -92,7 +93,19 @@ namespace GanimiKava.AI
 
             var senses = new Senses { Position = transform.position.ToVec3(), Heard = heard, HeardAt = heardAt.ToVec3() };
             heard = false;
-            Look(ref senses);
+            lookTimer -= Time.deltaTime;
+            if (lookTimer <= 0f)
+            {
+                var interval = field.Content.Ai.senseSeconds;
+                // The first wait is random so a column does not all look in the same frame.
+                lookTimer = lookTimer < -1f ? Random.value * interval : interval;
+                var fresh = new Senses();
+                Look(ref fresh);
+                seen = fresh.Seen;
+                seenAt = fresh.SeenAt;
+            }
+            senses.Seen = seen;
+            senses.SeenAt = seenAt;
             SenseFire(ref senses);
 
             var intent = Brain.Tick(Time.deltaTime, senses);

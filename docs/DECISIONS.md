@@ -37,5 +37,7 @@
 | A level's first hero is playable even while locked | Story missions keep their hero. |
 | Daily wins record no stars and open nothing | The daily is a variant, not the campaign level. |
 | Upgrades make copies of units and traps | Content stays as loaded. |
+| Placeholder sounds are synthesised from feedback.json | No audio files needed (LFS budget); a recording with the same id replaces one. |
+| Effects use Unity's particle system, built in code | No effect art yet. |
 | Newtonsoft JSON for content | JsonUtility cannot read dictionaries or report missing fields well. |
 | Unity `.meta` files are generated on the laptop and committed | GUIDs must come from the Editor that imports the assets. |

@@ -24,5 +24,6 @@
   "patrolSpeedFraction": 0.5,
   "searchSpeedFraction": 0.75,
   "arriveMetres": 1.5,
-  "attackPauseSeconds": 0.4
+  "attackPauseSeconds": 0.4,
+  "senseSeconds": 0.15
 }

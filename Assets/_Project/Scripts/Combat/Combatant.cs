@@ -58,12 +58,14 @@ namespace GanimiKava.Combat
             push = away.normalized * (knockbackMetres / pushLeft);
 
             Struck?.Invoke(attacker);
-            field.Events.Publish(new HitLanded(attacker != null ? attacker.Unit.id : null, Unit.id, taken));
+            field.Events.Publish(new HitLanded(attacker != null ? attacker.Unit.id : null, Unit.id, taken,
+                transform.position.x, transform.position.y, transform.position.z));
             if (Fighter.Alive) animator?.PlayHit();
             else
             {
                 animator?.SetFallen(true);
-                field.Events.Publish(new UnitFell(Unit.id, Friendly));
+                field.Events.Publish(new UnitFell(Unit.id, Friendly,
+                    transform.position.x, transform.position.y, transform.position.z));
             }
         }
 

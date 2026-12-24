@@ -12,6 +12,9 @@ namespace GanimiKava.UI
         private static readonly Color Idle = new Color(0.25f, 0.18f, 0.12f, 1f);
         public static readonly Color Accent = new Color(1f, 0.55f, 0.1f, 1f);
 
+        /// <summary>Raised when any menu button is chosen, for the tap sound.</summary>
+        public static Action Clicked;
+
         private readonly VisualElement screen;
         public VisualElement Body { get; }
 
@@ -83,7 +86,11 @@ namespace GanimiKava.UI
             var box = GameUI.Box(parent, width, 90, 18, Idle);
             box.style.flexShrink = 0;
             // A click rather than a press, so dragging the list does not choose things.
-            if (pressed != null) box.RegisterCallback<ClickEvent>(_ => pressed());
+            if (pressed != null) box.RegisterCallback<ClickEvent>(_ =>
+            {
+                Clicked?.Invoke();
+                pressed();
+            });
             var label = GameUI.Label(box, 34);
             label.text = text;
             label.style.unityTextAlign = TextAnchor.MiddleCenter;

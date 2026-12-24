@@ -57,6 +57,7 @@ namespace GanimiKava.Player
                 settings.musicVolume = SettingsRules.Step(settings.musicVolume, 0f, 1f, options.volumeStep));
             Choice($"{Say("settings.sfx")}: {Percent(settings.sfxVolume)}", () =>
                 settings.sfxVolume = SettingsRules.Step(settings.sfxVolume, 0f, 1f, options.volumeStep));
+            Choice($"{Say("settings.kill_cam")}: {Switch(settings.killCam)}", () => settings.killCam = !settings.killCam);
             Choice($"{Say("settings.haptics")}: {Switch(settings.haptics)}", () => settings.haptics = !settings.haptics);
 
             if (layoutEditor)

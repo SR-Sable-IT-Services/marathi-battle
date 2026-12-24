@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 10,
+  "contentVersion": 11,
   "files": [
     {
       "type": "difficulty",
@@ -157,6 +157,10 @@
     {
       "type": "level",
       "path": "levels/kondhana_road.json"
+    },
+    {
+      "type": "feedback",
+      "path": "feedback.json"
     }
   ]
 }

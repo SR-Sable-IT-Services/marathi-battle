@@ -13,6 +13,7 @@
 7. Open `Assets/_Project/Scenes/Boot.unity` and press **Play**.
    - **Main menu:** Campaign > The First Ambush > pick difficulty > Start. **Settings** has language, camera, graphics,
      button layout and the text test. **Esc** pauses a level.
+   - Turn sound on: menu music, a tap on buttons, the horn and battle music at the ambush, rockfall, victory.
    - **Daily mission**, **Upgrades** and **Achievements** are on the main menu; win a level and check they change.
    - **Scout:** drag to look; the red line is the enemy route. Press **Make the plan**.
    - **Plan:** tap the spots to cycle squads and traps within the budget, then **Begin**.
@@ -26,6 +27,8 @@
    - In Settings, **अक्षर चाचणी** (Text test): see which column shows Marathi correctly.
 8. Phone: **File > Build Profiles > Android > Switch Platform**, then **Ganimi Kava > Build > Android APK**
    (`Builds/GanimiKava.apk`). Repeat the text test there, and try moving and looking with two fingers.
+   - For performance, use **Ganimi Kava > Build > Android APK (development)**: the frame rate shows at the bottom.
+     Play a night, a monsoon and an elephant level and note the lowest number.
 9. Commit what Unity generated (`git add -A`) and push.
 
 ## Tests without Unity

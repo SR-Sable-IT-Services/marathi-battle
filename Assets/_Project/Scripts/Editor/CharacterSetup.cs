@@ -20,6 +20,7 @@ namespace GanimiKava.EditorTools
     /// Real art, by convention:
     ///   Art/Keys/{assetKey}.prefab or .fbx        replaces that key's placeholder
     ///   Art/Animations/{set name}/{slot}.fbx      fills one animation of anims/{set name}
+    ///   Audio/{sound id}.wav, .ogg or .mp3        replaces that sound of feedback.json
     /// </summary>
     public static class CharacterSetup
     {
@@ -52,6 +53,13 @@ namespace GanimiKava.EditorTools
                     : RealAsset(reference.Key) ?? Placeholder(reference, content);
                 Register(settings, path, reference.Key, reference.Kind.ToString());
             }
+
+            foreach (var sound in content.Feedback.sounds)
+                foreach (var extension in new[] { ".wav", ".ogg", ".mp3" })
+                {
+                    var file = Root + "/Audio/" + sound.id + extension;
+                    if (File.Exists(file)) Register(settings, file, "audio/" + sound.id, "Audio");
+                }
 
             settings.SetDirty(AddressableAssetSettings.ModificationEvent.BatchModification, null, true);
             AssetDatabase.SaveAssets();

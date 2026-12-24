@@ -1,0 +1,233 @@
+{
+  "sampleRate": 22050,
+  "sounds": [
+    {
+      "id": "horn",
+      "seconds": 1.6,
+      "startHz": 196,
+      "endHz": 294,
+      "noise": 0.02,
+      "attackSeconds": 0.15,
+      "decay": 0.6,
+      "volume": 0.9,
+      "loop": false
+    },
+    {
+      "id": "swing",
+      "seconds": 0.18,
+      "startHz": 500,
+      "endHz": 160,
+      "noise": 0.8,
+      "attackSeconds": 0.02,
+      "decay": 14,
+      "volume": 0.35,
+      "loop": false
+    },
+    {
+      "id": "hit",
+      "seconds": 0.2,
+      "startHz": 160,
+      "endHz": 60,
+      "noise": 0.5,
+      "attackSeconds": 0.002,
+      "decay": 18,
+      "volume": 0.6,
+      "loop": false
+    },
+    {
+      "id": "arrow",
+      "seconds": 0.25,
+      "startHz": 900,
+      "endHz": 300,
+      "noise": 0.6,
+      "attackSeconds": 0.01,
+      "decay": 12,
+      "volume": 0.3,
+      "loop": false
+    },
+    {
+      "id": "rockfall",
+      "seconds": 1.4,
+      "startHz": 70,
+      "endHz": 35,
+      "noise": 0.85,
+      "attackSeconds": 0.05,
+      "decay": 2.2,
+      "volume": 0.9,
+      "loop": false
+    },
+    {
+      "id": "fire",
+      "seconds": 1.2,
+      "startHz": 90,
+      "endHz": 70,
+      "noise": 0.95,
+      "attackSeconds": 0.2,
+      "decay": 1.5,
+      "volume": 0.5,
+      "loop": false
+    },
+    {
+      "id": "alarm",
+      "seconds": 0.9,
+      "startHz": 110,
+      "endHz": 95,
+      "noise": 0.25,
+      "attackSeconds": 0.005,
+      "decay": 5,
+      "volume": 0.8,
+      "loop": false,
+      "beats": [
+        0,
+        0.3,
+        0.6
+      ]
+    },
+    {
+      "id": "victory",
+      "seconds": 1.2,
+      "startHz": 392,
+      "endHz": 392,
+      "noise": 0,
+      "attackSeconds": 0.03,
+      "decay": 3,
+      "volume": 0.6,
+      "loop": false,
+      "beats": [
+        0,
+        0.25,
+        0.5
+      ]
+    },
+    {
+      "id": "defeat",
+      "seconds": 1.4,
+      "startHz": 196,
+      "endHz": 98,
+      "noise": 0.05,
+      "attackSeconds": 0.05,
+      "decay": 1.8,
+      "volume": 0.6,
+      "loop": false
+    },
+    {
+      "id": "tap",
+      "seconds": 0.06,
+      "startHz": 700,
+      "endHz": 700,
+      "noise": 0,
+      "attackSeconds": 0.002,
+      "decay": 40,
+      "volume": 0.3,
+      "loop": false
+    },
+    {
+      "id": "music_calm",
+      "seconds": 8,
+      "startHz": 73,
+      "endHz": 73,
+      "noise": 0.02,
+      "attackSeconds": 0.4,
+      "decay": 0.9,
+      "volume": 0.25,
+      "loop": true,
+      "beats": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "music_battle",
+      "seconds": 2.4,
+      "startHz": 105,
+      "endHz": 70,
+      "noise": 0.3,
+      "attackSeconds": 0.004,
+      "decay": 12,
+      "volume": 0.4,
+      "loop": true,
+      "beats": [
+        0,
+        0.6,
+        0.9,
+        1.2,
+        1.8,
+        2.1
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "hit",
+      "color": "#b02a1a",
+      "count": 10,
+      "size": 0.12,
+      "speed": 3,
+      "lifeSeconds": 0.35,
+      "gravity": 1
+    },
+    {
+      "id": "rock",
+      "color": "#8a7a66",
+      "count": 60,
+      "size": 0.6,
+      "speed": 7,
+      "lifeSeconds": 1.2,
+      "gravity": 1.5
+    },
+    {
+      "id": "dust",
+      "color": "#b59b72",
+      "count": 40,
+      "size": 0.5,
+      "speed": 3,
+      "lifeSeconds": 1.5,
+      "gravity": 0
+    },
+    {
+      "id": "fire",
+      "color": "#ff7a12",
+      "count": 45,
+      "size": 0.45,
+      "speed": 2.5,
+      "lifeSeconds": 0.9,
+      "gravity": -0.4
+    },
+    {
+      "id": "smoke",
+      "color": "#9a9a9a",
+      "count": 18,
+      "size": 1.8,
+      "speed": 0.8,
+      "lifeSeconds": 3,
+      "gravity": -0.05
+    },
+    {
+      "id": "rain",
+      "color": "#9fb4c8",
+      "count": 500,
+      "size": 0.06,
+      "speed": 18,
+      "lifeSeconds": 0.9,
+      "gravity": 1
+    }
+  ],
+  "hearingMetres": 45,
+  "haptics": {
+    "hornMs": 250,
+    "hurtMs": 60,
+    "trapMs": 180
+  },
+  "killCam": {
+    "slowScale": 0.3,
+    "seconds": 1.6,
+    "distance": 5,
+    "height": 2.5,
+    "cooldownSeconds": 20,
+    "categories": [
+      "heavyCavalry",
+      "elephant",
+      "artillery"
+    ]
+  }
+}

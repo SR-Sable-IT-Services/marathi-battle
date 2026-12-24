@@ -175,6 +175,7 @@ namespace GanimiKava.Content
         public float visionRangeMultiplier;
         public float moveSpeedMultiplier;
         public bool torchesRevealUnits;
+        public bool rain;
         /// <summary>Colours are #rrggbb.</summary>
         public string sunColor;
         public float sunIntensity;
@@ -488,6 +489,8 @@ namespace GanimiKava.Content
         public float searchSpeedFraction;
         public float arriveMetres;
         public float attackPauseSeconds;
+        /// <summary>How often each enemy looks around.</summary>
+        public float senseSeconds;
     }
 
     public sealed class Behavior : ContentItem
@@ -543,6 +546,75 @@ namespace GanimiKava.Content
         public float controlScaleMax;
         public float controlScaleStep;
         public List<GraphicsPreset> graphics;
+    }
+
+    public enum SoundId { Horn, Swing, Hit, Arrow, Rockfall, Fire, Alarm, Victory, Defeat, Tap, MusicCalm, MusicBattle }
+
+    public enum EffectId { Hit, Rock, Dust, Fire, Smoke, Rain }
+
+    /// <summary>A sound, described so it can be made in code until a recording replaces it.</summary>
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class Sound
+    {
+        /// <summary>snake_case form of a <see cref="SoundId"/>; also the name of the recording that replaces it.</summary>
+        public string id;
+        public float seconds;
+        public float startHz;
+        public float endHz;
+        /// <summary>0 = pure tone, 1 = pure noise.</summary>
+        public float noise;
+        public float attackSeconds;
+        public float decay;
+        public float volume;
+        public bool loop;
+        /// <summary>Times the voice restarts; once at 0 when absent.</summary>
+        [JsonProperty(Required = Required.Default, NullValueHandling = NullValueHandling.Ignore)]
+        public List<float> beats = new List<float>();
+    }
+
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class Effect
+    {
+        public EffectId id;
+        public string color;
+        /// <summary>Particles per burst, or per second for lasting effects.</summary>
+        public int count;
+        public float size;
+        public float speed;
+        public float lifeSeconds;
+        public float gravity;
+    }
+
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class Haptics
+    {
+        public int hornMs;
+        public int hurtMs;
+        public int trapMs;
+    }
+
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class KillCamTuning
+    {
+        public float slowScale;
+        public float seconds;
+        public float distance;
+        public float height;
+        public float cooldownSeconds;
+        /// <summary>Enemies important enough to show; the last one of a fight always is.</summary>
+        public List<UnitCategory> categories;
+    }
+
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class FeedbackTuning
+    {
+        public int sampleRate;
+        public List<Sound> sounds;
+        public List<Effect> effects;
+        /// <summary>Sounds fade out to nothing at this distance from the hero.</summary>
+        public float hearingMetres;
+        public Haptics haptics;
+        public KillCamTuning killCam;
     }
 
     public enum ControlAction
