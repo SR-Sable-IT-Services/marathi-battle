@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 12,
+  "contentVersion": 13,
   "files": [
     {
       "type": "difficulty",
@@ -161,6 +161,10 @@
     {
       "type": "feedback",
       "path": "feedback.json"
+    },
+    {
+      "type": "scenery",
+      "path": "scenery.json"
     }
   ]
 }

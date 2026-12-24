@@ -71,7 +71,7 @@ namespace GanimiKava.Player
             heroUnit = Progression.Upgraded(content, data, content.Units[asked.heroId ?? level.heroIds[0]]);
             var settings = services.Save.Data.settings;
 
-            LevelBuilder.Build(level, content.Conditions[level.conditionId]);
+            LevelBuilder.Build(level, content.Conditions[level.conditionId], content.Scenery);
             field = new GameObject("Battlefield").AddComponent<Battlefield>();
             field.Init(content, difficulty, Listen());
             flow = new LevelFlow(level, content.Ambush);

@@ -631,6 +631,18 @@ namespace GanimiKava.Content
         public KillCamTuning killCam;
     }
 
+    /// <summary>The valley that rises around every level.</summary>
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class SceneryTuning
+    {
+        /// <summary>Flat ground between the outermost thing in a level and the hillside.</summary>
+        public float valleyMarginMetres;
+        public float hillHeightMetres;
+        public float hillSpacingMetres;
+        public int treesPerHill;
+        public string rockColor, earthColor, leafColor;
+    }
+
     public enum ControlAction
     {
         Move, Sprint, Crouch, Dodge, Attack, Shoot, Special,

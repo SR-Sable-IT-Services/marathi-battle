@@ -51,3 +51,24 @@ namespace GanimiKava.Tests
         public void FallingLaysTheFigureDown() => Assert.AreEqual(90f, Pose(fallen: 1f).Fall);
     }
 }
+
+namespace GanimiKava.Tests
+{
+    public class ValleyTests
+    {
+        [Test]
+        public void HillsStayClearOfEverythingInEveryLevel()
+        {
+            var content = new TestContent().Load().Registry;
+            foreach (var level in content.Levels.Values)
+            {
+                var valley = Valley.Around(level, content.Scenery.valleyMarginMetres);
+                foreach (var path in level.paths)
+                foreach (var point in path.points)
+                    Assert.IsTrue(point[0] > valley.West && point[0] < valley.East && point[2] > valley.South && point[2] < valley.North, level.id);
+                Assert.Less(Math.Max(valley.East, -valley.West), 95f, level.id);
+                Assert.Less(Math.Max(valley.North, -valley.South), 95f, level.id);
+            }
+        }
+    }
+}

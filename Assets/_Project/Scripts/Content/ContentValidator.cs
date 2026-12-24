@@ -43,6 +43,7 @@ namespace GanimiKava.Content
                 AmbushRules();
                 OptionRules();
                 FeedbackRules();
+                SceneryRules();
                 foreach (var level in r.Levels.Values) LevelRules(level);
             }
 
@@ -424,6 +425,18 @@ namespace GanimiKava.Content
                 Range("killCam", "distance", k.distance, 1f, 30f);
                 Range("killCam", "height", k.height, 0.5f, 20f);
                 Range("killCam", "cooldownSeconds", k.cooldownSeconds, 0f, 600f);
+            }
+
+            private void SceneryRules()
+            {
+                var s = r.Scenery;
+                if (s == null) { Fail("scenery", "missing"); return; }
+                Range("scenery", "valleyMarginMetres", s.valleyMarginMetres, 2f, 60f);
+                Range("scenery", "hillHeightMetres", s.hillHeightMetres, 1f, 40f);
+                Range("scenery", "hillSpacingMetres", s.hillSpacingMetres, 3f, 30f);
+                Range("scenery", "treesPerHill", s.treesPerHill, 0, 10);
+                foreach (var colour in new[] { s.rockColor, s.earthColor, s.leafColor })
+                    if (!IsColour(colour)) Fail("scenery", $"'{colour}' is not a #rrggbb colour");
             }
 
             private static bool IsColour(string value) =>

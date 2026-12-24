@@ -98,6 +98,7 @@ namespace GanimiKava.Content
                 case "behaviors": AddItems(r.Behaviors, json, path, errors); break;
                 case "ambush": SetSingle(ref r.Ambush, Convert<AmbushTuning>(json, path, errors), path, errors); break;
                 case "options": SetSingle(ref r.Options, Convert<OptionsTuning>(json, path, errors), path, errors); break;
+                case "scenery": SetSingle(ref r.Scenery, Convert<SceneryTuning>(json, path, errors), path, errors); break;
                 case "feedback": SetSingle(ref r.Feedback, Convert<FeedbackTuning>(json, path, errors), path, errors); break;
                 case "economy": SetSingle(ref r.Economy, Convert<Economy>(json, path, errors), path, errors); break;
                 case "daily": SetSingle(ref r.Daily, Convert<DailyChallenge>(json, path, errors), path, errors); break;

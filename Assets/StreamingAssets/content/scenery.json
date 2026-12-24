@@ -1,0 +1,9 @@
+{
+  "valleyMarginMetres": 10,
+  "hillHeightMetres": 11,
+  "hillSpacingMetres": 6,
+  "treesPerHill": 2,
+  "rockColor": "#6e6257",
+  "earthColor": "#57492f",
+  "leafColor": "#35502a"
+}

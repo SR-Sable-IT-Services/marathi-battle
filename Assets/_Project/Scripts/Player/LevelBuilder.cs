@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using GanimiKava.Content;
+using GanimiKava.Gameplay;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
@@ -14,7 +15,7 @@ namespace GanimiKava.Player
         // One material per colour, so the hundreds of scenery pieces can be drawn together.
         private static readonly Dictionary<Color, Material> materials = new Dictionary<Color, Material>();
 
-        public static void Build(Level level, Condition condition)
+        public static void Build(Level level, Condition condition, SceneryTuning tuning)
         {
             var ground = Shape(PrimitiveType.Plane, "Ground", Vector3.zero, new Vector3(20f, 1f, 20f), new Color(0.45f, 0.36f, 0.22f), true);
             ground.isStatic = true;
@@ -34,6 +35,7 @@ namespace GanimiKava.Player
                 }
             }
 
+            Hills(level, tuning, random, scenery.transform);
             StaticBatchingUtility.Combine(scenery);
 
             var surface = new GameObject("NavMesh").AddComponent<NavMeshSurface>();
@@ -46,6 +48,55 @@ namespace GanimiKava.Player
                     new Vector3(zone.radius * 2f, 0.02f, zone.radius * 2f), new Color(0.2f, 0.7f, 0.25f), false);
 
             Weather(condition);
+        }
+
+        // Steep sides of the pass, with invisible walls so nobody leaves it.
+        private static void Hills(Level level, SceneryTuning tuning, System.Random random, Transform parent)
+        {
+            var valley = Valley.Around(level, tuning.valleyMarginMetres);
+            var rock = Colour(tuning.rockColor);
+            var earth = Colour(tuning.earthColor);
+            var leaf = Colour(tuning.leafColor);
+            var height = tuning.hillHeightMetres;
+            var spacing = tuning.hillSpacingMetres;
+            float Vary(float from, float to) => from + (float)random.NextDouble() * (to - from);
+
+            foreach (var side in new[] { -1f, 1f })
+            {
+                var edge = side < 0f ? valley.West : valley.East;
+                for (var z = valley.South - spacing; z <= valley.North + spacing; z += spacing)
+                {
+                    var tall = height * Vary(0.6f, 1.25f);
+                    var foot = Shape(PrimitiveType.Cube, "Cliff", new Vector3(edge + side * spacing * 0.6f, tall * 0.25f, z),
+                        new Vector3(spacing * Vary(1f, 1.5f), tall * 0.6f, spacing * 1.3f), rock, false);
+                    foot.transform.rotation = Quaternion.Euler(Vary(-8f, 8f), Vary(-25f, 25f), side * Vary(5f, 18f));
+                    foot.transform.SetParent(parent);
+
+                    var top = new Vector3(edge + side * spacing * 1.7f, tall * 0.55f, z + Vary(-2f, 2f));
+                    var shoulder = Shape(PrimitiveType.Sphere, "Hill", top,
+                        new Vector3(spacing * 2.4f, tall * 1.1f, spacing * 2.1f), earth, false);
+                    shoulder.transform.SetParent(parent);
+
+                    for (var i = 0; i < tuning.treesPerHill; i++)
+                    {
+                        var at = top + new Vector3(Vary(-spacing, 0.3f * spacing) * side, tall * 0.5f, Vary(-spacing, spacing) * 0.5f);
+                        var tree = Shape(PrimitiveType.Sphere, "Crown", at, Vector3.one * Vary(1.4f, 2.6f), leaf, false);
+                        tree.transform.SetParent(parent);
+                    }
+                }
+                Barrier(new Vector3(edge, 3f, (valley.South + valley.North) / 2f),
+                    new Vector3(1f, 6f, valley.North - valley.South));
+            }
+            // The road runs on beyond both ends; only the walls stop the hero there.
+            foreach (var z in new[] { valley.South, valley.North })
+                Barrier(new Vector3((valley.West + valley.East) / 2f, 3f, z), new Vector3(valley.East - valley.West, 6f, 1f));
+        }
+
+        private static void Barrier(Vector3 position, Vector3 size)
+        {
+            var wall = new GameObject("Boundary");
+            wall.transform.position = position;
+            wall.AddComponent<BoxCollider>().size = size;
         }
 
         private static void Weather(Condition condition)
