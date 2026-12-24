@@ -32,6 +32,9 @@ namespace GanimiKava.AI
             self.Struck = _ => commander.Discovered();
         }
 
+        /// <summary>Index into the commander's orders.</summary>
+        public int Squad;
+
         public void SetAnimator(CharacterAnimator driver) => animator = driver;
 
         private void Update()
@@ -49,7 +52,8 @@ namespace GanimiKava.AI
             }
 
             var sprung = commander.Ambush.Sprung;
-            var holding = commander.Order == SquadOrder.Hold;
+            var order = commander.Orders.Of(Squad);
+            var holding = order == SquadOrder.Hold;
             self.Concealment = !sprung && holding ? cover : 0f;
 
             var enemy = Nearest();
@@ -67,7 +71,7 @@ namespace GanimiKava.AI
                 HasEnemy = enemy != null && reach > 0f,
                 Enemy = enemy != null ? enemy.transform.position.ToVec3() : default
             };
-            var intent = SquadBrain.Decide(commander.Order, sprung, senses, reach, ranged, side, field.Content.Ambush,
+            var intent = SquadBrain.Decide(order, sprung, senses, reach, ranged, side, field.Content.Ambush,
                 field.Content.Ai.arriveMetres);
 
             pause -= Time.deltaTime;

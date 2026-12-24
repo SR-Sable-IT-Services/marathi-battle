@@ -11,5 +11,6 @@
   {"id": "assault", "action": "orderAttack", "textKey": "control.assault", "corner": "topCentre", "x": -150, "y": 40, "size": 130},
   {"id": "flank", "action": "orderFlank", "textKey": "control.flank", "corner": "topCentre", "x": 0, "y": 40, "size": 130},
   {"id": "retreat", "action": "orderRetreat", "textKey": "control.retreat", "corner": "topCentre", "x": 150, "y": 40, "size": 130},
-  {"id": "trap", "action": "trap", "textKey": "control.trap", "corner": "topCentre", "x": 300, "y": 40, "size": 130}
+  {"id": "trap", "action": "trap", "textKey": "control.trap", "corner": "topCentre", "x": 300, "y": 40, "size": 130},
+  {"id": "order_squad", "action": "orderSquad", "textKey": "control.squad", "corner": "topCentre", "x": -450, "y": 40, "size": 130}
 ]}

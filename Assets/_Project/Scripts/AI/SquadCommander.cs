@@ -19,7 +19,11 @@ namespace GanimiKava.AI
         public int Started { get; private set; }
 
         public Ambush Ambush { get; private set; }
-        public SquadOrder Order;
+        public SquadOrders Orders { get; } = new SquadOrders();
+        private readonly List<string> names = new List<string>();
+
+        /// <summary>Name key of the chosen squad with its number, or null for all.</summary>
+        public string SelectedName => Orders.Selected < 0 ? null : names[Orders.Selected];
         /// <summary>A hidden fighter was hit before the horn.</summary>
         public System.Action Discovered;
 
@@ -38,14 +42,19 @@ namespace GanimiKava.AI
                 var unit = unitFor(id);
                 placed.Add((unit, spot, placed.Count % 2 == 0 ? 1f : -1f));
                 Started += unit.squadSize;
+                Orders.Add();
+                names.Add(unit.nameKey);
             }
 
-            foreach (var (unit, spot, side) in placed)
+            for (var group = 0; group < placed.Count; group++)
+            {
+                var (unit, spot, side) = placed[group];
                 for (var n = 0; n < unit.squadSize; n++)
                 {
                     if (this == null) return;
-                    await Spawn(spawner, unit, spot, n, side);
+                    await Spawn(spawner, unit, spot, n, side, group);
                 }
+            }
         }
 
         /// <summary>True when no living fighter is still outside an escape zone.</summary>
@@ -82,7 +91,7 @@ namespace GanimiKava.AI
             return best;
         }
 
-        private async System.Threading.Tasks.Task Spawn(CharacterSpawner spawner, Unit unit, CoverSpot spot, int n, float side)
+        private async System.Threading.Tasks.Task Spawn(CharacterSpawner spawner, Unit unit, CoverSpot spot, int n, float side, int group)
         {
             var offset = (n - (unit.squadSize - 1) / 2f) * field.Content.Ambush.squadSpacing;
             var position = new Vector3(spot.position[0], spot.position[1], spot.position[2] + offset);
@@ -108,6 +117,7 @@ namespace GanimiKava.AI
             weapons.Init(field, _ => true);
             var member = body.AddComponent<SquadAgent>();
             member.Init(this, field, position, spot.concealment, side);
+            member.Squad = group;
 
             var model = await spawner.SpawnAsync(unit, body.transform);
             if (model == null) return;

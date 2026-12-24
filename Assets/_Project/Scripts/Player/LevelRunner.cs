@@ -303,6 +303,10 @@ namespace GanimiKava.Player
                 ambush = gameObject.AddComponent<AmbushDirector>();
                 ambush.Init(field, input, hero.transform, cameraRig, squads, enemies, PlaceTraps(), hud);
                 ambush.ExtraSlow = () => killCam.TimeScale;
+                ambush.ShowSelection = (index, nameKey) =>
+                    controls.Rename(ControlAction.OrderSquad, nameKey == null ? null : $"{index + 1}\n{Say(nameKey)}");
+                // Only worth a button when there is more than one squad to choose between.
+                if (plan.Choices.Count < 2) controls.Hide(ControlAction.OrderSquad);
                 enemies.Init(field, spawner, level);
                 await squads.Init(field, spawner, level, ambush.Ambush, plan.Choices,
                     id => Progression.Upgraded(content, services.Save.Data, content.Units[id]));
@@ -364,7 +368,7 @@ namespace GanimiKava.Player
             ReadKeyboard();
             if (flow.Phase == LevelPhase.Scout || flow.Phase == LevelPhase.Plan) return;
 
-            if (squads.Order == SquadOrder.Retreat) flow.Withdraw();
+            if (squads.Orders.AllRetreating) flow.Withdraw();
             if (hero.Moving) Teach(TutorialTrigger.Moved);
             if (hero.Movement.Crouching) Teach(TutorialTrigger.Crouched);
             if (input.AttackPressed) Teach(TutorialTrigger.Attacked);
@@ -628,6 +632,7 @@ namespace GanimiKava.Player
             if (keys.qKey.wasPressedThisFrame) input.SpecialPressed = true;
             if (keys.hKey.wasPressedThisFrame) input.HornPressed = true;
             if (keys.tKey.wasPressedThisFrame) input.TrapPressed = true;
+            if (keys.tabKey.wasPressedThisFrame) input.SquadPressed = true;
             if (keys.digit1Key.wasPressedThisFrame) input.Order = SquadOrder.Hold;
             if (keys.digit2Key.wasPressedThisFrame) input.Order = SquadOrder.Attack;
             if (keys.digit3Key.wasPressedThisFrame) input.Order = SquadOrder.Flank;

@@ -646,7 +646,7 @@ namespace GanimiKava.Content
     public enum ControlAction
     {
         Move, Sprint, Crouch, Dodge, Attack, Shoot, Special,
-        Horn, OrderHold, OrderAttack, OrderFlank, OrderRetreat, Trap
+        Horn, OrderHold, OrderAttack, OrderFlank, OrderRetreat, Trap, OrderSquad
     }
 
     /// <summary>For TopCentre, x is the offset from the middle and y the distance from the top.</summary>

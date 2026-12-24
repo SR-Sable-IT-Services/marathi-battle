@@ -8,7 +8,7 @@ namespace GanimiKava.Gameplay
         public bool CrouchPressed, DodgePressed, AttackPressed, SpecialPressed;
         /// <summary>Held while aiming; the shot goes on release.</summary>
         public bool Aiming, ShootReleased;
-        public bool HornPressed, TrapPressed;
+        public bool HornPressed, TrapPressed, SquadPressed;
         public SquadOrder? Order;
         /// <summary>Drag since last frame, in screen units.</summary>
         public float LookX, LookY;
@@ -20,7 +20,7 @@ namespace GanimiKava.Gameplay
         /// <summary>Call once at the end of each frame.</summary>
         public void ClearFrame()
         {
-            CrouchPressed = DodgePressed = AttackPressed = SpecialPressed = ShootReleased = HornPressed = TrapPressed = false;
+            CrouchPressed = DodgePressed = AttackPressed = SpecialPressed = ShootReleased = HornPressed = TrapPressed = SquadPressed = false;
             Order = null;
             LookX = LookY = 0f;
         }

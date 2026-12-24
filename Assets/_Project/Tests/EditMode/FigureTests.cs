@@ -72,3 +72,48 @@ namespace GanimiKava.Tests
         }
     }
 }
+
+namespace GanimiKava.Tests
+{
+    public class SquadOrderTests
+    {
+        [Test]
+        public void AnOrderGoesToTheChosenSquadOnly()
+        {
+            var orders = new SquadOrders();
+            orders.Add();
+            orders.Add();
+            orders.SelectNext();
+            orders.Give(SquadOrder.Flank);
+            Assert.AreEqual(SquadOrder.Flank, orders.Of(0));
+            Assert.AreEqual(SquadOrder.Hold, orders.Of(1));
+            orders.SelectNext();
+            orders.SelectNext();
+            Assert.AreEqual(-1, orders.Selected);
+            orders.Give(SquadOrder.Retreat);
+            Assert.IsTrue(orders.AllRetreating);
+        }
+
+        [Test]
+        public void OneSquadLeavingDoesNotEndTheFight()
+        {
+            var orders = new SquadOrders();
+            orders.Add();
+            orders.Add();
+            orders.SelectNext();
+            orders.Give(SquadOrder.Retreat);
+            Assert.IsFalse(orders.AllRetreating);
+            orders.Replace(SquadOrder.Hold, SquadOrder.Attack);
+            Assert.AreEqual(SquadOrder.Retreat, orders.Of(0));
+            Assert.AreEqual(SquadOrder.Attack, orders.Of(1));
+        }
+
+        [Test]
+        public void WithoutSquadsTheHeroCanStillWithdraw()
+        {
+            var orders = new SquadOrders();
+            orders.Give(SquadOrder.Retreat);
+            Assert.IsTrue(orders.AllRetreating);
+        }
+    }
+}

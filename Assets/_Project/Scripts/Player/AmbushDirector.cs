@@ -69,7 +69,7 @@ namespace GanimiKava.Player
             }
             else hud.Shout("hud.ambush");
 
-            if (squads.Order == SquadOrder.Hold) squads.Order = SquadOrder.Attack;
+            squads.Orders.Replace(SquadOrder.Hold, SquadOrder.Attack);
             field.Events.Publish(new AmbushSprung(Ambush.Surprise));
         }
 
@@ -77,10 +77,15 @@ namespace GanimiKava.Player
         {
             if (input.HornPressed)
             {
-                if (squads.Order == SquadOrder.Retreat) squads.Order = SquadOrder.Attack;
+                squads.Orders.Replace(SquadOrder.Retreat, SquadOrder.Attack);
                 Spring();
             }
-            if (input.Order.HasValue) squads.Order = input.Order.Value;
+            if (input.SquadPressed)
+            {
+                squads.Orders.SelectNext();
+                ShowSelection?.Invoke(squads.Orders.Selected, squads.SelectedName);
+            }
+            if (input.Order.HasValue) squads.Orders.Give(input.Order.Value);
             if (input.TrapPressed) PullTrap();
 
             Time.timeScale = Mathf.Min(slow.Tick(Time.unscaledDeltaTime), ExtraSlow?.Invoke() ?? 1f);
@@ -88,6 +93,9 @@ namespace GanimiKava.Player
             var tuning = field.Content.Ambush;
             view.Kick(tuning.punchFieldOfView * kick, Random.insideUnitSphere * (tuning.shakeMetres * kick));
         }
+
+        /// <summary>Shows on the squad button who the next order goes to.</summary>
+        public System.Action<int, string> ShowSelection;
 
         private void PullTrap()
         {

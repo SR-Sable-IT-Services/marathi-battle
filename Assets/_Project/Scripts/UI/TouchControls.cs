@@ -54,6 +54,7 @@ namespace GanimiKava.UI
                         case ControlAction.Shoot: ShootButton(box); break;
                         case ControlAction.Horn: Press(box, () => input.HornPressed = true, null); break;
                         case ControlAction.Trap: Press(box, () => input.TrapPressed = true, null); break;
+                        case ControlAction.OrderSquad: Press(box, () => input.SquadPressed = true, null); break;
                         case ControlAction.OrderHold: Press(box, () => input.Order = SquadOrder.Hold, null); break;
                         case ControlAction.OrderAttack: Press(box, () => input.Order = SquadOrder.Attack, null); break;
                         case ControlAction.OrderFlank: Press(box, () => input.Order = SquadOrder.Flank, null); break;
@@ -75,6 +76,12 @@ namespace GanimiKava.UI
             if (!labels.TryGetValue(action, out var entry)) return;
             var name = content.Text(entry.key, language);
             entry.label.text = string.IsNullOrEmpty(note) ? name : $"{name}\n{note}";
+        }
+
+        /// <summary>Replaces a button's text; null restores its name.</summary>
+        public void Rename(ControlAction action, string text)
+        {
+            if (labels.TryGetValue(action, out var entry)) entry.label.text = text ?? content.Text(entry.key, language);
         }
 
         public void Hide(ControlAction action)
