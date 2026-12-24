@@ -1,7 +1,7 @@
 {
   "name": "GanimiKava.Services",
   "rootNamespace": "GanimiKava.Services",
-  "references": ["GanimiKava.Core", "GanimiKava.Content", "GanimiKava.Meta", "Unity.Addressables", "Unity.ResourceManager"],
+  "references": ["GanimiKava.Core", "GanimiKava.Content", "GanimiKava.Meta", "GanimiKava.Gameplay", "Unity.Addressables", "Unity.ResourceManager"],
   "noEngineReferences": false,
   "autoReferenced": true
 }
