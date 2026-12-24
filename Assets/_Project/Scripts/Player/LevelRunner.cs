@@ -79,7 +79,7 @@ namespace GanimiKava.Player
             plan = new PlanState(level, content, difficulty,
                 id => Progression.IsUnlocked(content, data, content.Units[id]));
             tally = LevelScore.Totals(level, content, difficulty);
-            spawner = new CharacterSpawner(services.Assets, content.Animation);
+            spawner = new CharacterSpawner(services.Assets, content.Animation, content);
 
             cameraRig = new GameObject("CameraPivot").AddComponent<HeroCamera>();
             cameraRig.Init(content.Camera, input, settings.sensitivity, level.heroSpawn.rotationY);
@@ -172,15 +172,16 @@ namespace GanimiKava.Player
             // Shown until the real model arrives, and kept if it cannot be loaded.
             var visual = new GameObject("Stand-in");
             visual.transform.SetParent(body.transform, false);
-            visual.AddComponent<PlaceholderBody>();
-            var capsule = LevelBuilder.Shape(PrimitiveType.Capsule, "Body", Vector3.zero, new Vector3(0.7f, 0.9f, 0.7f), new Color(0.85f, 0.35f, 0.08f), false);
-            capsule.transform.SetParent(visual.transform, false);
-            capsule.transform.localPosition = new Vector3(0f, 0.9f, 0f);
+            var figure = visual.AddComponent<FigureBody>();
+            figure.Build(unit, CharacterSpawner.FirstWeapon(content, unit), content.Animation.figure);
+            var standIn = visual.AddComponent<CharacterAnimator>();
+            standIn.Init(figure);
 
             hero = body.AddComponent<HeroController>();
             var speed = content.Conditions[level.conditionId].moveSpeedMultiplier;
             var movement = new HeroMovement(content.Player, unit.stats, speed);
             hero.Init(content.Player, movement, input, visual.transform, cameraPivot);
+            hero.SetModel(visual.transform, standIn);
 
             var combatant = body.AddComponent<Combatant>();
             combatant.Init(field, unit, false);
@@ -190,6 +191,8 @@ namespace GanimiKava.Player
             weapons.AssistStrength = services.Save.Data.settings.aimAssist ? difficulty.aimAssist : 0f;
             combat = body.AddComponent<HeroCombat>();
             combat.Init(field, hero, input);
+            combatant.SetAnimator(standIn);
+            weapons.SetAnimator(standIn);
         }
 
         private async void LoadHeroModel()

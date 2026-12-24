@@ -211,7 +211,8 @@ namespace GanimiKava.EditorTools
             switch (reference.Kind)
             {
                 case AssetKind.Character:
-                    Character(root, content.Units.Values.First(u => u.assetKey == reference.Key));
+                    // The figure itself is built in play, from the unit's data.
+                    root.AddComponent<FigureBody>();
                     break;
                 case AssetKind.Weapon:
                     Part(root, PrimitiveType.Cube, new Vector3(0f, 0.5f, 0f), new Vector3(0.06f, 1f, 0.06f), "metal", Color.gray);
@@ -227,29 +228,6 @@ namespace GanimiKava.EditorTools
             PrefabUtility.SaveAsPrefabAsset(root, path);
             UnityEngine.Object.DestroyImmediate(root);
             return path;
-        }
-
-        private static void Character(GameObject root, Unit unit)
-        {
-            root.AddComponent<PlaceholderBody>();
-
-            var size = new Vector3(0.7f, 0.9f, 0.7f);
-            if (unit.category == UnitCategory.Elephant) size = new Vector3(2.4f, 1.6f, 2.4f);
-            else if (unit.category == UnitCategory.SupplyCart) size = new Vector3(1.6f, 0.7f, 1.6f);
-            else if (unit.category == UnitCategory.LightCavalry || unit.category == UnitCategory.HeavyCavalry)
-                size = new Vector3(1f, 1.2f, 1f);
-
-            var color = unit.role == UnitRole.Hero ? new Color(0.85f, 0.35f, 0.08f)
-                : unit.role == UnitRole.Squad ? new Color(0.9f, 0.65f, 0.2f)
-                : new Color(0.2f, 0.3f, 0.55f);
-            var material = unit.role.ToString().ToLowerInvariant();
-
-            var body = Part(root, PrimitiveType.Capsule, new Vector3(0f, size.y, 0f), size, material, color);
-            // A nose, so the facing direction is visible.
-            var nose = Part(root, PrimitiveType.Cube, new Vector3(0f, size.y * 1.5f, size.z * 0.5f),
-                new Vector3(size.x * 0.3f, 0.1f, size.z * 0.4f), "nose", Color.white);
-            nose.name = "Nose";
-            body.name = "Body";
         }
 
         private static GameObject Part(GameObject root, PrimitiveType type, Vector3 position, Vector3 scale,

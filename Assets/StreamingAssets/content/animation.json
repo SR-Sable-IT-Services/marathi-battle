@@ -4,5 +4,24 @@
   "sprintBlend": 1.6,
   "crouchWalkBlend": 0.5,
   "transitionSeconds": 0.15,
-  "dampSeconds": 0.1
+  "dampSeconds": 0.1,
+  "figure": {
+    "heroColor": "#d9591a",
+    "squadColor": "#e0a032",
+    "enemyColor": "#33508c",
+    "skinColor": "#a86f47",
+    "metalColor": "#b8bcc2",
+    "woodColor": "#6b4a2b",
+    "mountColor": "#4a3326",
+    "elephantColor": "#77757a",
+    "strideMetres": 1.5,
+    "legSwingDegrees": 35,
+    "armSwingDegrees": 30,
+    "crouchDrop": 0.3,
+    "attackSeconds": 0.4,
+    "shootSeconds": 0.45,
+    "hitSeconds": 0.25,
+    "dodgeSeconds": 0.45,
+    "fallSeconds": 0.4
+  }
 }

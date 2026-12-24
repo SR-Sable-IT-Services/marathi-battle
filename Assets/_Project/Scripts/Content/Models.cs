@@ -431,6 +431,20 @@ namespace GanimiKava.Content
         public float crouchWalkBlend;
         public float transitionSeconds;
         public float dampSeconds;
+        public FigureTuning figure;
+    }
+
+    /// <summary>Colours and motion of the code-built figures used until real models exist.</summary>
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class FigureTuning
+    {
+        public string heroColor, squadColor, enemyColor, skinColor, metalColor, woodColor, mountColor, elephantColor;
+        /// <summary>Ground covered by two steps.</summary>
+        public float strideMetres;
+        public float legSwingDegrees;
+        public float armSwingDegrees;
+        public float crouchDrop;
+        public float attackSeconds, shootSeconds, hitSeconds, dodgeSeconds, fallSeconds;
     }
 
     [JsonObject(ItemRequired = Required.Always)]

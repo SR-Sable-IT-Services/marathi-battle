@@ -11,12 +11,12 @@ namespace GanimiKava.Player
     public sealed class HeroController : MonoBehaviour
     {
         private CharacterController body;
-        private Transform visual, view;
+        private Transform view;
         private PlayerTuning tuning;
         private PlayerInputState input;
         private CharacterAnimator animator;
         private float fallSpeed;
-        private bool squash, wasDodging;
+        private bool wasDodging;
 
         public HeroMovement Movement { get; private set; }
         public Combatant Combatant;
@@ -31,7 +31,6 @@ namespace GanimiKava.Player
             tuning = playerTuning;
             Movement = movement;
             input = inputState;
-            visual = heroVisual;
             view = cameraPivot;
             body = GetComponent<CharacterController>();
             SetModel(heroVisual, null);
@@ -41,9 +40,7 @@ namespace GanimiKava.Player
         /// <summary>The model's pivot is at its feet.</summary>
         public void SetModel(Transform model, CharacterAnimator driver)
         {
-            visual = model;
             animator = driver;
-            squash = model.GetComponent<PlaceholderBody>() != null;
         }
 
         private void Update()
@@ -80,8 +77,6 @@ namespace GanimiKava.Player
             body.radius = tuning.bodyRadius;
             body.height = height;
             body.center = new Vector3(0f, height / 2f, 0f);
-            // Real models crouch through their animation.
-            if (squash) visual.localScale = new Vector3(1f, height / tuning.standingHeight, 1f);
         }
     }
 }

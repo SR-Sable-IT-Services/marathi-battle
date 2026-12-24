@@ -441,6 +441,16 @@ namespace GanimiKava.Content
                     Range("animation", "crouchWalkBlend", a.crouchWalkBlend, 0.05f, 2f);
                     Range("animation", "transitionSeconds", a.transitionSeconds, 0f, 1f);
                     Range("animation", "dampSeconds", a.dampSeconds, 0f, 1f);
+                    var f = a.figure;
+                    foreach (var colour in new[] { f.heroColor, f.squadColor, f.enemyColor, f.skinColor, f.metalColor,
+                                 f.woodColor, f.mountColor, f.elephantColor })
+                        if (!IsColour(colour)) Fail("animation", $"'{colour}' is not a #rrggbb colour");
+                    Range("figure", "strideMetres", f.strideMetres, 0.2f, 10f);
+                    Range("figure", "legSwingDegrees", f.legSwingDegrees, 0f, 80f);
+                    Range("figure", "armSwingDegrees", f.armSwingDegrees, 0f, 80f);
+                    Range("figure", "crouchDrop", f.crouchDrop, 0f, 0.6f);
+                    foreach (var seconds in new[] { f.attackSeconds, f.shootSeconds, f.hitSeconds, f.dodgeSeconds, f.fallSeconds })
+                        Range("figure", "seconds", seconds, 0.05f, 5f);
                 }
 
                 foreach (var group in AssetKeys.Collect(r).GroupBy(x => x.Key))

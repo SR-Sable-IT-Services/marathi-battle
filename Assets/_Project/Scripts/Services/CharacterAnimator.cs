@@ -1,4 +1,5 @@
 using GanimiKava.Content;
+using GanimiKava.Gameplay;
 using UnityEngine;
 
 namespace GanimiKava.Services
@@ -17,6 +18,7 @@ namespace GanimiKava.Services
 
         private Animator animator;
         private AnimationTuning tuning;
+        private FigureBody figure;
 
         public void Init(Animator target, AnimationTuning animationTuning)
         {
@@ -24,22 +26,41 @@ namespace GanimiKava.Services
             tuning = animationTuning;
         }
 
+        /// <summary>For code-built figures, which have no Animator.</summary>
+        public void Init(FigureBody body) => figure = body;
+
         private bool Ready => animator != null && animator.runtimeAnimatorController != null;
 
         /// <param name="speedRatio">Movement speed divided by the unit's base speed.</param>
         public void Move(float speedRatio, bool crouching)
         {
+            if (figure != null) figure.Crouching = crouching;
             if (!Ready) return;
             animator.SetFloat(Speed, speedRatio, tuning.dampSeconds, Time.deltaTime);
             animator.SetBool(Crouch, crouching);
         }
 
-        public void PlayDodge() => Trigger(Dodge);
-        public void PlayShoot() => Trigger(Shoot);
-        public void PlayHit() => Trigger(Hit);
+        public void PlayDodge()
+        {
+            Figure(FigureAction.Dodge);
+            Trigger(Dodge);
+        }
+
+        public void PlayShoot()
+        {
+            Figure(FigureAction.Shoot);
+            Trigger(Shoot);
+        }
+
+        public void PlayHit()
+        {
+            Figure(FigureAction.Hit);
+            Trigger(Hit);
+        }
 
         public void PlayAttack(int step)
         {
+            Figure(FigureAction.Slash + Mathf.Clamp(step, 0, 3));
             if (!Ready) return;
             animator.SetInteger(ComboStep, step);
             animator.SetTrigger(Attack);
@@ -47,10 +68,13 @@ namespace GanimiKava.Services
 
         public void SetFallen(bool fallen)
         {
+            if (figure != null) figure.Fallen = fallen;
             if (Ready) animator.SetBool(Fallen, fallen);
-            // Stand-ins have no animations, so lay them down.
-            if (GetComponent<PlaceholderBody>() != null)
-                transform.localRotation = Quaternion.Euler(fallen ? -90f : 0f, 0f, 0f);
+        }
+
+        private void Figure(FigureAction action)
+        {
+            if (figure != null) figure.Play(action);
         }
 
         private void Trigger(string name)

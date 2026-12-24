@@ -11,8 +11,11 @@ namespace GanimiKava.Services
         private readonly IAssetProvider assets;
         private readonly AnimationTuning tuning;
 
-        public CharacterSpawner(IAssetProvider assets, AnimationTuning tuning)
+        private readonly ContentRegistry content;
+
+        public CharacterSpawner(IAssetProvider assets, AnimationTuning tuning, ContentRegistry content)
         {
+            this.content = content;
             this.assets = assets;
             this.tuning = tuning;
         }
@@ -27,6 +30,15 @@ namespace GanimiKava.Services
             var model = Object.Instantiate(prefab, parent, false);
             model.name = "Model";
 
+            var figure = model.GetComponent<FigureBody>();
+            if (figure != null)
+            {
+                figure.Build(unit, FirstWeapon(content, unit), tuning.figure);
+                var posed = model.AddComponent<CharacterAnimator>();
+                posed.Init(figure);
+                return posed;
+            }
+
             var animator = model.GetComponentInChildren<Animator>();
             if (animator == null) animator = model.AddComponent<Animator>();
             animator.runtimeAnimatorController = controller;
@@ -36,5 +48,8 @@ namespace GanimiKava.Services
             driver.Init(animator, tuning);
             return driver;
         }
+
+        public static Weapon FirstWeapon(ContentRegistry content, Unit unit) =>
+            unit.weaponIds.Count > 0 ? content.Weapons[unit.weaponIds[0]] : null;
     }
 }
