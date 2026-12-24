@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 3,
+  "contentVersion": 4,
   "files": [
     {
       "type": "difficulty",
@@ -77,6 +77,10 @@
     {
       "type": "animation",
       "path": "animation.json"
+    },
+    {
+      "type": "combat",
+      "path": "combat.json"
     }
   ]
 }

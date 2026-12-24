@@ -19,5 +19,7 @@
 | Step 3 playground uses placeholder shapes from the tutorial level | Feel can be tested before art and LevelBuilder. |
 | Every asset key gets a generated placeholder unless real art sits at `Art/Keys/<key>` | Game runs with no art; adding art needs no code. |
 | One Animator controller rebuilt by script, one override per animation set | Same parameters for every character; blend points come from data. |
+| Combat rules are engine-free; `Scripts/Combat` only applies them in the scene | Timing and damage can be tested without Unity. |
+| Hit detection by reach and arc, arrows by sphere cast | Predictable on phones; no physics-driven melee. |
 | Newtonsoft JSON for content | JsonUtility cannot read dictionaries or report missing fields well. |
 | Unity `.meta` files are generated on the laptop and committed | GUIDs must come from the Editor that imports the assets. |

@@ -13,6 +13,7 @@
 7. Open `Assets/_Project/Scenes/Boot.unity` and press **Play**.
    - Move **WASD**, sprint **Shift**, crouch **C**, dodge **Space**, drag to look. The on-screen controls also work.
    - Squads (placeholder figures) should be standing in the cover spots.
+   - Attack **J**, aim/shoot **K** (hold, then release), special **Q**. Practise on the blue enemy figures.
    - Crouch in the yellow grass: the top left should show "hidden".
    - **अक्षर चाचणी** (Text test): see which column shows Marathi correctly.
 8. Phone: **File > Build Profiles > Android > Switch Platform**, then **Ganimi Kava > Build > Android APK**

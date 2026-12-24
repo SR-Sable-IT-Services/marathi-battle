@@ -23,6 +23,9 @@ namespace GanimiKava.Gameplay
         public float BaseSpeed => baseSpeed;
         public Stamina Stamina { get; }
         public bool Crouching { get; private set; }
+        public bool IsDodging => dodgeLeft > 0f;
+        /// <summary>Set by combat: slows the hero while swinging, zero while stunned. Dodging ignores it.</summary>
+        public float SpeedScale = 1f;
 
         public HeroMovement(PlayerTuning tuning, UnitStats stats, float conditionSpeedMultiplier = 1f)
         {
@@ -81,7 +84,7 @@ namespace GanimiKava.Gameplay
             return new MoveResult
             {
                 DirectionX = x, DirectionY = y,
-                Speed = length > 0f ? baseSpeed * multiplier * length : 0f,
+                Speed = length > 0f ? baseSpeed * multiplier * length * SpeedScale : 0f,
                 Sprinting = sprinting
             };
         }

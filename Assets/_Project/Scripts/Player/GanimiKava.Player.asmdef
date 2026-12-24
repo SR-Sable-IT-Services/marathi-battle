@@ -1,7 +1,17 @@
 {
   "name": "GanimiKava.Player",
   "rootNamespace": "GanimiKava.Player",
-  "references": ["GanimiKava.Core", "GanimiKava.Content", "GanimiKava.Gameplay", "GanimiKava.Meta", "GanimiKava.Services", "GanimiKava.UI", "Unity.InputSystem", "Unity.Cinemachine"],
+  "references": [
+    "GanimiKava.Core",
+    "GanimiKava.Content",
+    "GanimiKava.Gameplay",
+    "GanimiKava.Meta",
+    "GanimiKava.Services",
+    "GanimiKava.UI",
+    "Unity.InputSystem",
+    "Unity.Cinemachine",
+    "GanimiKava.Combat"
+  ],
   "noEngineReferences": false,
   "autoReferenced": true
 }

@@ -9,8 +9,8 @@ namespace GanimiKava.UI
     {
         private const int Samples = 5;
 
-        private readonly VisualElement fill, test;
-        private readonly Label stamina, hidden, language, open;
+        private readonly VisualElement fill, healthFill, crosshair, test;
+        private readonly Label stamina, hidden, language, open, health, fallen;
         private ContentRegistry content;
         private string currentLanguage;
 
@@ -23,6 +23,21 @@ namespace GanimiKava.UI
             panel.style.left = 60;
             panel.style.top = 40;
             root.Add(panel);
+
+            health = GameUI.Label(panel, 30);
+            var healthBar = GameUI.Box(panel, 420, 24, 12, new Color(0f, 0f, 0f, 0.5f));
+            healthBar.style.alignItems = Align.FlexStart;
+            healthFill = GameUI.Box(healthBar, 420, 24, 12, new Color(0.85f, 0.15f, 0.1f));
+
+            var centre = new VisualElement { pickingMode = PickingMode.Ignore };
+            centre.style.position = Position.Absolute;
+            centre.style.left = centre.style.right = centre.style.top = centre.style.bottom = 0;
+            centre.style.alignItems = Align.Center;
+            centre.style.justifyContent = Justify.Center;
+            root.Add(centre);
+            crosshair = GameUI.Box(centre, 14, 14, 7, Color.white);
+            crosshair.pickingMode = PickingMode.Ignore;
+            fallen = GameUI.Label(centre, 72);
 
             stamina = GameUI.Label(panel, 30);
             var bar = GameUI.Box(panel, 420, 18, 9, new Color(0f, 0f, 0f, 0.5f));
@@ -41,6 +56,8 @@ namespace GanimiKava.UI
             language.text = content.Text("hud.language", newLanguage);
             open.text = content.Text("test.open", newLanguage);
             stamina.text = content.Text("hud.stamina", newLanguage);
+            health.text = content.Text("hud.health", newLanguage);
+            fallen.text = content.Text("hud.fallen", newLanguage);
         }
 
         public void Show(float staminaFraction, float concealment)
@@ -50,6 +67,13 @@ namespace GanimiKava.UI
                 ? $"{content.Text("hud.hidden", currentLanguage)} {Mathf.RoundToInt(concealment * 100f)}%"
                 : content.Text("hud.exposed", currentLanguage);
             hidden.style.color = concealment > 0f ? new Color(0.5f, 1f, 0.5f) : Color.white;
+        }
+
+        public void ShowCombat(float healthFraction, bool aiming, bool down)
+        {
+            healthFill.style.width = 420f * Mathf.Clamp01(healthFraction);
+            crosshair.style.display = aiming && !down ? DisplayStyle.Flex : DisplayStyle.None;
+            fallen.style.display = down ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private static Label TopButton(VisualElement root, float right, System.Action clicked)

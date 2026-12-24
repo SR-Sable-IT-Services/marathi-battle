@@ -1,0 +1,7 @@
+{
+  "name": "GanimiKava.Combat",
+  "rootNamespace": "GanimiKava.Combat",
+  "references": ["GanimiKava.Core", "GanimiKava.Content", "GanimiKava.Gameplay", "GanimiKava.Services"],
+  "noEngineReferences": false,
+  "autoReferenced": true
+}

@@ -15,7 +15,7 @@ All files live in `Assets/StreamingAssets/content/`. The code truth is `Scripts/
 - Check content: menu **Ganimi Kava > Content > Validate**.
 
 ## manifest.json
-File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level, player, camera, controls, animation. Bump `contentVersion` on every content release.
+File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level, player, camera, controls, animation, combat. Bump `contentVersion` on every content release.
 
 ```json
 {
@@ -92,7 +92,8 @@ Optional: `unlockAfter` (profile id), `badgeId`. `aimAssist` 0..1; the rest are 
 ```
 
 ## abilities
-`effect`: rally, holdGround (a new effect needs code). `parameters` are numbers.
+`effect`: rally (needs `radius`, `damageMultiplier`, `durationSeconds`) or holdGround (needs `damageTakenMultiplier`,
+`durationSeconds`). A new effect needs code. Heroes need at least one melee weapon.
 
 ```json
 {
@@ -556,7 +557,7 @@ Over-the-shoulder camera. Angles in degrees; look speed is per screen unit dragg
 ```
 
 ## controls
-Exactly one control per `action`: move, sprint, crouch, dodge. `corner`: bottomLeft, bottomRight. `x`, `y`, `size` in
+Exactly one control per `action`: move, sprint, crouch, dodge, attack, shoot, special. `corner`: bottomLeft, bottomRight. `x`, `y`, `size` in
 1920x1080 units. The saved control layout overrides these.
 
 ```json
@@ -585,12 +586,37 @@ Blend points are movement speed / the unit's base speed.
 }
 ```
 
+## combat.json
+Angles in degrees, times in seconds. A weapon's `cooldown` is the length of one swing or the gap between shots.
+
+```json
+{
+  "meleeArcDegrees": 120,
+  "hitAtFraction": 0.45,
+  "comboWindowSeconds": 0.35,
+  "comboDamageStep": 0.15,
+  "finisherRecoverySeconds": 0.3,
+  "attackMoveMultiplier": 0.3,
+  "hitStunSeconds": 0.25,
+  "knockbackMetres": 0.4,
+  "finisherKnockbackMetres": 1.4,
+  "knockbackSeconds": 0.15,
+  "aimAssistDegrees": 14,
+  "meleeAssistDegrees": 100,
+  "meleeAssistRangeMultiplier": 1.5,
+  "projectileRadius": 0.12,
+  "projectileGravity": 4,
+  "projectileLifetimeSeconds": 4,
+  "respawnSeconds": 5
+}
+```
+
 ## Asset keys and art
 Keys look like `folder/name` and one key means one kind of asset. **Ganimi Kava > Content > Build Characters and
 Addressables** (also part of Project Setup) registers every key, using:
 - `Assets/_Project/Art/Keys/<key>.prefab` or `.fbx` if present, else a generated placeholder.
 - Animation sets: `Assets/_Project/Art/Animations/<set>/<slot>.fbx`, slots: idle, walk, run, sprint, crouch_idle,
-  crouch_walk, dodge.
+  crouch_walk, dodge, attack_1 to attack_4, shoot, hit, death.
 
 ## Save file
 `save.json` in `persistentDataPath`, with `save.json.bak`. Format: `Scripts/Meta/SaveData.cs`. To change it, raise

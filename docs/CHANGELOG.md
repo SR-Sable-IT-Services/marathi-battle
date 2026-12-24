@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Combat: health, sword combos, bow with aim-assist and ammo, hit stun, knockback, falling and getting up, rally
+  and hold-the-pass abilities, pooled arrows, attack/shoot/special buttons, training enemies.
 - Characters: spawn any unit from data through Addressables, shared Animator + override controllers, placeholder
   generator, Mixamo import rules and guide, squads shown in cover, asset key checks.
 - Player controller: move, sprint, dodge, crouch/hide, stamina, over-the-shoulder camera, touch controls, keyboard

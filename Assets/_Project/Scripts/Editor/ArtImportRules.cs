@@ -29,7 +29,8 @@ namespace GanimiKava.EditorTools
             foreach (var clip in clips)
             {
                 clip.name = slot;
-                clip.loopTime = slot != "dodge";
+                clip.loopTime = slot == "idle" || slot == "walk" || slot == "run" || slot == "sprint"
+                    || slot == "crouch_idle" || slot == "crouch_walk";
             }
             importer.clipAnimations = clips;
         }

@@ -366,7 +366,32 @@ namespace GanimiKava.Content
         public float dampSeconds;
     }
 
-    public enum ControlAction { Move, Sprint, Crouch, Dodge }
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class CombatTuning
+    {
+        public float meleeArcDegrees;
+        /// <summary>Point in a swing where the hit lands, 0..1.</summary>
+        public float hitAtFraction;
+        public float comboWindowSeconds;
+        /// <summary>Extra damage per combo step, as a fraction.</summary>
+        public float comboDamageStep;
+        public float finisherRecoverySeconds;
+        public float attackMoveMultiplier;
+        public float hitStunSeconds;
+        public float knockbackMetres;
+        public float finisherKnockbackMetres;
+        public float knockbackSeconds;
+        /// <summary>Widest angle aim-assist reaches at full strength.</summary>
+        public float aimAssistDegrees;
+        public float meleeAssistDegrees;
+        public float meleeAssistRangeMultiplier;
+        public float projectileRadius;
+        public float projectileGravity;
+        public float projectileLifetimeSeconds;
+        public float respawnSeconds;
+    }
+
+    public enum ControlAction { Move, Sprint, Crouch, Dodge, Attack, Shoot, Special }
 
     public enum ScreenCorner { BottomLeft, BottomRight }
 

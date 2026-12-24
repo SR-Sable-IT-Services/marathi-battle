@@ -12,7 +12,7 @@ A step is ticked only after it works in Unity. Checked against BRIEF.md on 2026-
   - third-person move/sprint/dodge/crouch, stamina, Cinemachine camera, touch joystick + buttons, event bus
 - [ ] 4. Characters and animation (system written, not verified in Unity; real art waits for LFS budget): Humanoid + Mixamo steps, shared Animator + override controllers, data-driven
       spawning, Addressables groups made by an Editor script, check asset keys resolve, CC0 art + CREDITS.md
-- [ ] 5. Combat: talwar/dandpatta combos, bow and thrown weapons, hit reactions, knockback, health, aim-assist,
+- [ ] 5. Combat (written; rules tested; not verified in Unity): talwar/dandpatta combos, bow and thrown weapons, hit reactions, knockback, health, aim-assist,
       hero special abilities, object pooling
 - [ ] 6. Enemy AI: NavMesh, patrol, vision cones, noise, alert states, search, flank, call for help,
       reinforcements; infantry, scouts, cavalry, elephants (fear fire), artillery, supply carts

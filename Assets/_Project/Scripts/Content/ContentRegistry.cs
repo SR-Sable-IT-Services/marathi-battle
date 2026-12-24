@@ -24,6 +24,7 @@ namespace GanimiKava.Content
         public PlayerTuning Player;
         public CameraTuning Camera;
         public AnimationTuning Animation;
+        public CombatTuning Combat;
         public Economy Economy;
         public DailyChallenge Daily;
 

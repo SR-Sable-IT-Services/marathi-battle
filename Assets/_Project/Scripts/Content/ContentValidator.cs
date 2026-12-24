@@ -38,6 +38,7 @@ namespace GanimiKava.Content
                 Chapters();
                 PlayerAndControls();
                 AnimationAndAssets();
+                CombatRules();
                 foreach (var level in r.Levels.Values) LevelRules(level);
             }
 
@@ -108,6 +109,13 @@ namespace GanimiKava.Content
                     Text(at, a.nameKey);
                     Text(at, a.descriptionKey);
                     Range(at, "cooldown", a.cooldown, 1f, 600f);
+                    Parameter(at, a, "durationSeconds", 0.5f, 120f);
+                    if (a.effect == AbilityEffect.Rally)
+                    {
+                        Parameter(at, a, "radius", 1f, 100f);
+                        Parameter(at, a, "damageMultiplier", 1f, 5f);
+                    }
+                    else Parameter(at, a, "damageTakenMultiplier", 0f, 1f);
                 }
             }
 
@@ -128,6 +136,9 @@ namespace GanimiKava.Content
                     Range(at, "loot", u.loot, 0, 10000);
                     if (u.abilityId != null) Ref(at, "ability", u.abilityId, r.Abilities);
                     if (u.upgradeCurveId != null) Ref(at, "upgrade curve", u.upgradeCurveId, r.UpgradeCurves);
+
+                    if (u.role == UnitRole.Hero && !u.weaponIds.Any(id => id != null && r.Weapons.TryGetValue(id, out var w) && w.type == WeaponType.Melee))
+                        Fail(at, "heroes need a melee weapon");
 
                     if (u.role == UnitRole.Enemy)
                     {
@@ -234,6 +245,35 @@ namespace GanimiKava.Content
                     Range("daily", "rewardHons", r.Daily.rewardHons, 0, 1000000);
                     foreach (var bonus in r.Daily.streakBonusHons) Range("daily", "streakBonusHons", bonus, 0, 1000000);
                 }
+            }
+
+            private void Parameter(string at, Ability ability, string name, float min, float max)
+            {
+                if (ability.parameters.TryGetValue(name, out var value)) Range(at, name, value, min, max);
+                else Fail(at, $"missing parameter '{name}'");
+            }
+
+            private void CombatRules()
+            {
+                var c = r.Combat;
+                if (c == null) { Fail("combat", "missing"); return; }
+                Range("combat", "meleeArcDegrees", c.meleeArcDegrees, 10f, 360f);
+                Range("combat", "hitAtFraction", c.hitAtFraction, 0.05f, 0.95f);
+                Range("combat", "comboWindowSeconds", c.comboWindowSeconds, 0f, 2f);
+                Range("combat", "comboDamageStep", c.comboDamageStep, 0f, 2f);
+                Range("combat", "finisherRecoverySeconds", c.finisherRecoverySeconds, 0f, 3f);
+                Range("combat", "attackMoveMultiplier", c.attackMoveMultiplier, 0f, 1f);
+                Range("combat", "hitStunSeconds", c.hitStunSeconds, 0f, 2f);
+                Range("combat", "knockbackMetres", c.knockbackMetres, 0f, 10f);
+                Range("combat", "finisherKnockbackMetres", c.finisherKnockbackMetres, 0f, 10f);
+                Range("combat", "knockbackSeconds", c.knockbackSeconds, 0.02f, 2f);
+                Range("combat", "aimAssistDegrees", c.aimAssistDegrees, 0f, 45f);
+                Range("combat", "meleeAssistDegrees", c.meleeAssistDegrees, 0f, 180f);
+                Range("combat", "meleeAssistRangeMultiplier", c.meleeAssistRangeMultiplier, 1f, 5f);
+                Range("combat", "projectileRadius", c.projectileRadius, 0.01f, 1f);
+                Range("combat", "projectileGravity", c.projectileGravity, 0f, 30f);
+                Range("combat", "projectileLifetimeSeconds", c.projectileLifetimeSeconds, 0.5f, 20f);
+                Range("combat", "respawnSeconds", c.respawnSeconds, 1f, 60f);
             }
 
             private void AnimationAndAssets()

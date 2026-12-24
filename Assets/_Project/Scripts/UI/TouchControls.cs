@@ -14,11 +14,15 @@ namespace GanimiKava.UI
         private static readonly Color Idle = new Color(0f, 0f, 0f, 0.4f);
 
         private readonly PlayerInputState input;
-        private readonly List<(Label label, string key)> labels = new List<(Label, string)>();
+        private readonly Dictionary<ControlAction, (Label label, string key, VisualElement box)> labels =
+            new Dictionary<ControlAction, (Label, string, VisualElement)>();
+        private ContentRegistry content;
+        private string language;
 
         public TouchControls(VisualElement root, ContentRegistry content, Settings settings, PlayerInputState input)
         {
             this.input = input;
+            this.content = content;
             LookArea(root);
 
             foreach (var control in content.Controls.Values)
@@ -39,20 +43,57 @@ namespace GanimiKava.UI
                 if (control.action == ControlAction.Move) Joystick(box, size, content.Player.joystickDeadZone);
                 else
                 {
-                    labels.Add((GameUI.Label(box, 34), control.textKey));
-                    if (control.action == ControlAction.Sprint)
-                        Press(box, () => input.TouchSprint = true, () => input.TouchSprint = false);
-                    else if (control.action == ControlAction.Crouch)
-                        Press(box, () => input.CrouchPressed = true, null);
-                    else
-                        Press(box, () => input.DodgePressed = true, null);
+                    labels[control.action] = (GameUI.Label(box, 34), control.textKey, box);
+                    switch (control.action)
+                    {
+                        case ControlAction.Sprint: Press(box, () => input.TouchSprint = true, () => input.TouchSprint = false); break;
+                        case ControlAction.Crouch: Press(box, () => input.CrouchPressed = true, null); break;
+                        case ControlAction.Dodge: Press(box, () => input.DodgePressed = true, null); break;
+                        case ControlAction.Attack: Press(box, () => input.AttackPressed = true, null); break;
+                        case ControlAction.Special: Press(box, () => input.SpecialPressed = true, null); break;
+                        case ControlAction.Shoot: ShootButton(box); break;
+                    }
                 }
             }
         }
 
-        public void Refresh(ContentRegistry content, string language)
+        public void Refresh(string newLanguage)
         {
-            foreach (var (label, key) in labels) label.text = content.Text(key, language);
+            language = newLanguage;
+            foreach (var entry in labels.Values) entry.label.text = content.Text(entry.key, language);
+        }
+
+        /// <summary>Adds a count or timer under a button's name.</summary>
+        public void Note(ControlAction action, string note)
+        {
+            if (!labels.TryGetValue(action, out var entry)) return;
+            var name = content.Text(entry.key, language);
+            entry.label.text = string.IsNullOrEmpty(note) ? name : $"{name}\n{note}";
+        }
+
+        public void Hide(ControlAction action)
+        {
+            if (labels.TryGetValue(action, out var entry)) entry.box.style.display = DisplayStyle.None;
+        }
+
+        // Hold to aim, drag to adjust, lift to loose.
+        private void ShootButton(VisualElement box)
+        {
+            var released = false;
+            Press(box, () => input.Aiming = true, () =>
+            {
+                input.Aiming = false;
+                if (released) input.ShootReleased = true;
+                released = false;
+            });
+            box.RegisterCallback<PointerMoveEvent>(e =>
+            {
+                if (!box.HasPointerCapture(e.pointerId)) return;
+                input.LookX += e.deltaPosition.x;
+                input.LookY += e.deltaPosition.y;
+            });
+            // Registered before the capture is dropped, so a lifted finger fires and a cancelled touch does not.
+            box.RegisterCallback<PointerUpEvent>(_ => released = true, TrickleDown.TrickleDown);
         }
 
         private void LookArea(VisualElement root)

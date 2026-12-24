@@ -1,0 +1,19 @@
+{
+  "meleeArcDegrees": 120,
+  "hitAtFraction": 0.45,
+  "comboWindowSeconds": 0.35,
+  "comboDamageStep": 0.15,
+  "finisherRecoverySeconds": 0.3,
+  "attackMoveMultiplier": 0.3,
+  "hitStunSeconds": 0.25,
+  "knockbackMetres": 0.4,
+  "finisherKnockbackMetres": 1.4,
+  "knockbackSeconds": 0.15,
+  "aimAssistDegrees": 14,
+  "meleeAssistDegrees": 100,
+  "meleeAssistRangeMultiplier": 1.5,
+  "projectileRadius": 0.12,
+  "projectileGravity": 4,
+  "projectileLifetimeSeconds": 4,
+  "respawnSeconds": 5
+}

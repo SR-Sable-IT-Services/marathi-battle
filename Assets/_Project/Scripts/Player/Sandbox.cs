@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using GanimiKava.Combat;
 using GanimiKava.Core;
 using GanimiKava.Gameplay;
 using GanimiKava.Services;
@@ -12,6 +13,7 @@ namespace GanimiKava.Player
     public sealed class Sandbox : MonoBehaviour
     {
         private const string LevelId = "tutorial_01";
+        private const string DifficultyId = "normal";
 
         private readonly PlayerInputState input = new PlayerInputState();
         private GameServices services;
@@ -19,6 +21,8 @@ namespace GanimiKava.Player
         private HeroController hero;
         private TouchControls controls;
         private Hud hud;
+        private HeroCombat combat;
+        private Battlefield field;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
@@ -38,6 +42,8 @@ namespace GanimiKava.Player
             Application.targetFrameRate = settings.targetFps;
 
             Playground.Build(level);
+            field = new GameObject("Battlefield").AddComponent<Battlefield>();
+            field.Init(content, content.Difficulties[DifficultyId], new EventBus());
 
             var cameraRig = new GameObject("CameraPivot").AddComponent<HeroCamera>();
             cameraRig.Init(content.Camera, input, settings.sensitivity, level.heroSpawn.rotationY);
@@ -48,6 +54,7 @@ namespace GanimiKava.Player
             var root = GameUI.CreateRoot(gameObject);
             controls = new TouchControls(root, content, settings, input);
             hud = new Hud(root, content, ToggleLanguage);
+            combat.Attach(controls, hud);
             Refresh();
             StartCoroutine(ClearAtEndOfFrame());
         }
@@ -70,7 +77,17 @@ namespace GanimiKava.Player
 
             var controller = body.AddComponent<HeroController>();
             var speed = content.Conditions[level.conditionId].moveSpeedMultiplier;
-            controller.Init(content.Player, new HeroMovement(content.Player, unit.stats, speed), input, visual.transform, cameraPivot);
+            var movement = new HeroMovement(content.Player, unit.stats, speed);
+            controller.Init(content.Player, movement, input, visual.transform, cameraPivot);
+
+            var combatant = body.AddComponent<Combatant>();
+            combatant.Init(field, unit, false);
+            controller.Combatant = combatant;
+            var weapons = body.AddComponent<WeaponUser>();
+            weapons.Init(field, movement.Stamina.TrySpend);
+            weapons.AssistStrength = services.Save.Data.settings.aimAssist ? field.Difficulty.aimAssist : 0f;
+            combat = body.AddComponent<HeroCombat>();
+            combat.Init(field, controller, input, Playground.ToVector(level.heroSpawn.position));
             return controller;
         }
 
@@ -86,6 +103,8 @@ namespace GanimiKava.Player
                 if (model == null) return;
                 Destroy(hero.transform.Find("Stand-in").gameObject);
                 hero.SetModel(model.transform, model);
+                hero.Combatant.SetAnimator(model);
+                hero.GetComponent<WeaponUser>().SetAnimator(model);
 
                 for (var i = 0; i < level.squadIds.Count && i < level.coverSpots.Count; i++)
                 {
@@ -95,13 +114,49 @@ namespace GanimiKava.Player
                     {
                         var place = new GameObject($"{unit.id}_{n}");
                         place.transform.position = centre + new Vector3((n - unit.squadSize / 2f) * 0.9f, 0f, 0f);
-                        await spawner.SpawnAsync(unit, place.transform);
+                        var ally = place.AddComponent<Combatant>();
+                        ally.Init(field, unit, true);
+                        ally.SetAnimator(await spawner.SpawnAsync(unit, place.transform));
                     }
                 }
+
+                await SpawnTrainingEnemies(spawner);
             }
             catch (System.Exception e)
             {
                 Debug.LogWarning($"[Ganimi Kava] {e.Message} Run 'Ganimi Kava > Setup > Run Project Setup'.");
+            }
+        }
+
+        // A few of each enemy from the level, lined up near the hero to practise on.
+        private async System.Threading.Tasks.Task SpawnTrainingEnemies(CharacterSpawner spawner)
+        {
+            var spawn = Playground.ToVector(level.heroSpawn.position);
+            var index = 0;
+            foreach (var wave in level.waves)
+            foreach (var group in wave.groups)
+            for (var n = 0; n < Mathf.Min(group.count, 3); n++)
+            {
+                var unit = services.Content.Units[group.unitId];
+                var place = new GameObject($"{unit.id}_{index}");
+                place.transform.SetPositionAndRotation(spawn + new Vector3(4f + index % 4 * 2.5f, 0f, 6f + index / 4 * 3f),
+                    Quaternion.Euler(0f, 180f, 0f));
+                index++;
+
+                var collider = place.AddComponent<CapsuleCollider>();
+                collider.height = 1.8f;
+                collider.radius = 0.4f;
+                collider.center = Vector3.up * 0.9f;
+
+                var combatant = place.AddComponent<Combatant>();
+                combatant.Init(field, unit, true);
+                var weapons = place.AddComponent<WeaponUser>();
+                weapons.Init(field, _ => true);
+                place.AddComponent<TrainingEnemy>().Init(field);
+
+                var model = await spawner.SpawnAsync(unit, place.transform);
+                combatant.SetAnimator(model);
+                weapons.SetAnimator(model);
             }
         }
 
@@ -120,7 +175,7 @@ namespace GanimiKava.Player
         private void Refresh()
         {
             var language = services.Save.Data.settings.language;
-            controls.Refresh(services.Content, language);
+            controls.Refresh(language);
             hud.Refresh(language);
         }
 
@@ -145,7 +200,7 @@ namespace GanimiKava.Player
             }
         }
 
-        // For testing in the Editor: WASD, Shift sprint, C crouch, Space dodge; drag with the mouse to look.
+        // For testing in the Editor: WASD, Shift sprint, C crouch, Space dodge, J attack, K aim/shoot, Q special; drag with the mouse to look.
         private void ReadKeyboard()
         {
             var keys = Keyboard.current;
@@ -155,6 +210,14 @@ namespace GanimiKava.Player
             input.KeySprint = keys.leftShiftKey.isPressed;
             if (keys.cKey.wasPressedThisFrame) input.CrouchPressed = true;
             if (keys.spaceKey.wasPressedThisFrame) input.DodgePressed = true;
+            if (keys.jKey.wasPressedThisFrame) input.AttackPressed = true;
+            if (keys.qKey.wasPressedThisFrame) input.SpecialPressed = true;
+            if (keys.kKey.wasPressedThisFrame) input.Aiming = true;
+            if (keys.kKey.wasReleasedThisFrame)
+            {
+                input.Aiming = false;
+                input.ShootReleased = true;
+            }
         }
     }
 }

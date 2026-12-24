@@ -31,7 +31,8 @@ namespace GanimiKava.EditorTools
         private const string Materials = Root + "/Data/Materials/";
         private const string BaseControllerPath = AnimationData + "Character.controller";
 
-        public static readonly string[] Slots = { "idle", "walk", "run", "sprint", "crouch_idle", "crouch_walk", "dodge" };
+        public static readonly string[] Slots = { "idle", "walk", "run", "sprint", "crouch_idle", "crouch_walk", "dodge",
+            "attack_1", "attack_2", "attack_3", "attack_4", "shoot", "hit", "death" };
 
         [MenuItem("Ganimi Kava/Content/Build Characters and Addressables")]
         public static void Run()
@@ -108,6 +109,12 @@ namespace GanimiKava.EditorTools
             crouchTree.AddChild(clips["crouch_idle"], 0f);
             crouchTree.AddChild(clips["crouch_walk"], tuning.crouchWalkBlend);
 
+            controller.AddParameter(CharacterAnimator.Attack, AnimatorControllerParameterType.Trigger);
+            controller.AddParameter(CharacterAnimator.ComboStep, AnimatorControllerParameterType.Int);
+            controller.AddParameter(CharacterAnimator.Shoot, AnimatorControllerParameterType.Trigger);
+            controller.AddParameter(CharacterAnimator.Hit, AnimatorControllerParameterType.Trigger);
+            controller.AddParameter(CharacterAnimator.Fallen, AnimatorControllerParameterType.Bool);
+
             var machine = controller.layers[0].stateMachine;
             machine.defaultState = standing;
             Switch(standing.AddTransition(crouching), AnimatorConditionMode.If, CharacterAnimator.Crouch, tuning);
@@ -121,7 +128,37 @@ namespace GanimiKava.EditorTools
             recover.exitTime = 0.9f;
             recover.duration = tuning.transitionSeconds;
 
+            for (var step = 0; step < 4; step++)
+            {
+                var swing = OneShot(machine, standing, $"Attack{step + 1}", clips[$"attack_{step + 1}"], CharacterAnimator.Attack, tuning);
+                swing.AddCondition(AnimatorConditionMode.Equals, step, CharacterAnimator.ComboStep);
+            }
+            OneShot(machine, standing, "Shoot", clips["shoot"], CharacterAnimator.Shoot, tuning);
+            OneShot(machine, standing, "Hit", clips["hit"], CharacterAnimator.Hit, tuning);
+
+            var death = machine.AddState("Death");
+            death.motion = clips["death"];
+            var fall = machine.AddAnyStateTransition(death);
+            Switch(fall, AnimatorConditionMode.If, CharacterAnimator.Fallen, tuning);
+            fall.canTransitionToSelf = false;
+            Switch(death.AddTransition(standing), AnimatorConditionMode.IfNot, CharacterAnimator.Fallen, tuning);
+
             return controller;
+        }
+
+        /// <summary>A state entered by a trigger from anywhere, which returns to standing when it finishes.</summary>
+        private static AnimatorStateTransition OneShot(AnimatorStateMachine machine, AnimatorState standing, string name,
+            AnimationClip clip, string trigger, AnimationTuning tuning)
+        {
+            var state = machine.AddState(name);
+            state.motion = clip;
+            var enter = machine.AddAnyStateTransition(state);
+            Switch(enter, AnimatorConditionMode.If, trigger, tuning);
+            var leave = state.AddTransition(standing);
+            leave.hasExitTime = true;
+            leave.exitTime = 0.9f;
+            leave.duration = tuning.transitionSeconds;
+            return enter;
         }
 
         private static void Switch(AnimatorStateTransition transition, AnimatorConditionMode mode, string parameter,

@@ -5,7 +5,9 @@ namespace GanimiKava.Gameplay
     {
         public float TouchX, TouchY, KeyX, KeyY;
         public bool TouchSprint, KeySprint;
-        public bool CrouchPressed, DodgePressed;
+        public bool CrouchPressed, DodgePressed, AttackPressed, SpecialPressed;
+        /// <summary>Held while aiming; the shot goes on release.</summary>
+        public bool Aiming, ShootReleased;
         /// <summary>Drag since last frame, in screen units.</summary>
         public float LookX, LookY;
 
@@ -16,7 +18,7 @@ namespace GanimiKava.Gameplay
         /// <summary>Call once at the end of each frame.</summary>
         public void ClearFrame()
         {
-            CrouchPressed = DodgePressed = false;
+            CrouchPressed = DodgePressed = AttackPressed = SpecialPressed = ShootReleased = false;
             LookX = LookY = 0f;
         }
     }

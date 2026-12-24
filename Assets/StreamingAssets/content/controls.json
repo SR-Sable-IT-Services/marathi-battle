@@ -1,40 +1,9 @@
-{
-  "items": [
-    {
-      "id": "move",
-      "action": "move",
-      "textKey": "control.move",
-      "corner": "bottomLeft",
-      "x": 90,
-      "y": 80,
-      "size": 340
-    },
-    {
-      "id": "sprint",
-      "action": "sprint",
-      "textKey": "control.sprint",
-      "corner": "bottomRight",
-      "x": 330,
-      "y": 90,
-      "size": 170
-    },
-    {
-      "id": "dodge",
-      "action": "dodge",
-      "textKey": "control.dodge",
-      "corner": "bottomRight",
-      "x": 110,
-      "y": 190,
-      "size": 190
-    },
-    {
-      "id": "crouch",
-      "action": "crouch",
-      "textKey": "control.crouch",
-      "corner": "bottomRight",
-      "x": 250,
-      "y": 330,
-      "size": 160
-    }
-  ]
-}
+{"items": [
+  {"id": "move", "action": "move", "textKey": "control.move", "corner": "bottomLeft", "x": 90, "y": 80, "size": 340},
+  {"id": "sprint", "action": "sprint", "textKey": "control.sprint", "corner": "bottomRight", "x": 330, "y": 90, "size": 170},
+  {"id": "dodge", "action": "dodge", "textKey": "control.dodge", "corner": "bottomRight", "x": 110, "y": 190, "size": 190},
+  {"id": "crouch", "action": "crouch", "textKey": "control.crouch", "corner": "bottomRight", "x": 250, "y": 330, "size": 160},
+  {"id": "attack", "action": "attack", "textKey": "control.attack", "corner": "bottomRight", "x": 80, "y": 430, "size": 220},
+  {"id": "shoot", "action": "shoot", "textKey": "control.shoot", "corner": "bottomRight", "x": 360, "y": 510, "size": 160},
+  {"id": "special", "action": "special", "textKey": "control.special", "corner": "bottomRight", "x": 100, "y": 700, "size": 150}
+]}

@@ -9,6 +9,11 @@ namespace GanimiKava.Services
         public const string Speed = "Speed";
         public const string Crouch = "Crouch";
         public const string Dodge = "Dodge";
+        public const string Attack = "Attack";
+        public const string ComboStep = "ComboStep";
+        public const string Shoot = "Shoot";
+        public const string Hit = "Hit";
+        public const string Fallen = "Fallen";
 
         private Animator animator;
         private AnimationTuning tuning;
@@ -29,9 +34,28 @@ namespace GanimiKava.Services
             animator.SetBool(Crouch, crouching);
         }
 
-        public void PlayDodge()
+        public void PlayDodge() => Trigger(Dodge);
+        public void PlayShoot() => Trigger(Shoot);
+        public void PlayHit() => Trigger(Hit);
+
+        public void PlayAttack(int step)
         {
-            if (Ready) animator.SetTrigger(Dodge);
+            if (!Ready) return;
+            animator.SetInteger(ComboStep, step);
+            animator.SetTrigger(Attack);
+        }
+
+        public void SetFallen(bool fallen)
+        {
+            if (Ready) animator.SetBool(Fallen, fallen);
+            // Stand-ins have no animations, so lay them down.
+            if (GetComponent<PlaceholderBody>() != null)
+                transform.localRotation = Quaternion.Euler(fallen ? -90f : 0f, 0f, 0f);
+        }
+
+        private void Trigger(string name)
+        {
+            if (Ready) animator.SetTrigger(name);
         }
     }
 }
