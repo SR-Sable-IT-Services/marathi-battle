@@ -12,4 +12,4 @@
 - Step 2: content system.
 
 ## Open issues
-- UNTESTED: all C# (no Unity or C# compiler run here), project setup menu, APK build.
+- UNTESTED: package resolution in the Editor, editor patch version 6000.3.31f1, all C# (no Unity or C# compiler run here), project setup menu, APK build.
