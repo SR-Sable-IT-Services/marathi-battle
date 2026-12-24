@@ -13,5 +13,6 @@
 | 3 stars per level, chosen from 4 goal types | Keeps the usual 3-star map while covering loot, losses and stealth. |
 | Own JSON text table, mr default; Unity Localization wired in step 9 | Text must come from the same data/backend as everything else. |
 | `stats.damage`/`range` are multipliers on weapon values | One place holds weapon numbers. |
+| Levels have a `mode` (ambush, holdPass, raid) and `trapSpots` | Pavan Khind and night raids are not plain ambushes; traps need places. |
 | Newtonsoft JSON for content | JsonUtility cannot read dictionaries or report missing fields well. |
 | Unity `.meta` files are generated on the laptop and committed | GUIDs must come from the Editor that imports the assets. |

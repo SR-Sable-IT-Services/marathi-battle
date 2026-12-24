@@ -285,6 +285,20 @@ namespace GanimiKava.Content
                     foreach (var point in path.points) Position(at, $"path '{path.id}'", point);
                 }
 
+                if (level.mode == LevelMode.HoldPass) Range(at, "holdSeconds", level.holdSeconds, 10f, 1800f);
+
+                var spotIds = new HashSet<string>();
+                foreach (var spot in level.trapSpots)
+                {
+                    if (!spotIds.Add(spot.id)) Fail(at, $"duplicate trap spot '{spot.id}'");
+                    Position(at, $"trap spot '{spot.id}'", spot.position);
+                    NotEmpty(at, "trapSpot.allowedTypes", spot.allowedTypes);
+                }
+
+                foreach (var id in level.trapIds)
+                    if (id != null && r.Traps.TryGetValue(id, out var trap) && !level.trapSpots.Any(s => s.allowedTypes.Contains(trap.type)))
+                        Fail(at, $"trap '{id}' has no trap spot to go in");
+
                 var coverIds = new HashSet<string>();
                 foreach (var spot in level.coverSpots)
                 {

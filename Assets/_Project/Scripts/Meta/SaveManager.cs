@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -69,6 +70,17 @@ namespace GanimiKava.Meta
             storage.Write(JsonConvert.SerializeObject(Data, Formatting.Indented));
         }
 
+        /// <summary>A null in the file would replace a default with a hole.</summary>
+        private static void RemoveNulls(JToken token)
+        {
+            foreach (var child in token.Children().ToList())
+            {
+                var value = child is JProperty property ? property.Value : child;
+                if (value.Type == JTokenType.Null) child.Remove();
+                else RemoveNulls(value);
+            }
+        }
+
         private SaveData Fresh() => new SaveData { version = currentVersion, hons = startingHons };
 
         private SaveLoadStatus Parse(string json, out SaveData data)
@@ -90,10 +102,11 @@ namespace GanimiKava.Meta
                     root["version"] = version + 1;
                 }
 
+                RemoveNulls(root);
                 data = root.ToObject<SaveData>();
                 return SaveLoadStatus.Loaded;
             }
-            catch (Exception e) when (e is JsonException || e is FormatException || e is InvalidCastException || e is ArgumentException)
+            catch (Exception e) when (e is JsonException || e is FormatException || e is InvalidCastException || e is ArgumentException || e is OverflowException)
             {
                 return SaveLoadStatus.Reset;
             }

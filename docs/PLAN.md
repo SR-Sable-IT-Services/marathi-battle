@@ -1,18 +1,37 @@
 # Plan
 
-One module at a time, commit after each. Mobile app first, backend later.
+One module at a time, commit after each. Local app first (steps 1-13), backend later.
+A step is ticked only after it works in Unity. Checked against BRIEF.md on 2026-12-24.
 
-- [ ] 1. Project setup: Unity 6 URP, packages, folders, .gitignore, Git LFS, docs (written; not yet verified in the Editor)
-- [ ] 2. Content system: JSON schemas, manifest, loaders, validation, registry, service interfaces, save system, tests (written; tests pass with dotnet; not yet verified in Unity)
-- [ ] 3. Player controller: third-person movement, mobile controls, camera, stamina, crouch/hide
-- [ ] 4. Characters and animation: Humanoid + Mixamo pipeline, data-driven spawning via Addressables
-- [ ] 5. Combat: melee + ranged, hit reactions, health
-- [ ] 6. Enemy AI: patrol, vision, alert states, search, reinforcements
-- [ ] 7. Squad orders, ambush trigger, traps, slow-mo
-- [ ] 8. LevelBuilder + level flow from JSON, results, stars per difficulty
-- [ ] 9. UI: menu, chapter map, level/difficulty select, HUD, pause, results, settings + layout editor, mr/en
-- [ ] 10. Content: tutorial + 15 levels x 3 difficulties, story cards
-- [ ] 11. Meta: hons, upgrades, ranks, achievements, daily challenge
-- [ ] 12. Juice + performance: VFX, audio, haptics, 60 fps pass, ARMv7+ARM64 APK
-- [ ] 13. Release prep for local-only v1
+- [ ] 1. Project setup (written, not verified in Unity): Unity 6 URP, packages, folders, .gitignore, Git LFS, docs
+- [ ] 2. Content system (written; engine-free tests pass; not verified in Unity): JSON formats, manifest, loader,
+      validation, registry, service interfaces, save + migration, difficulty math + ScriptableObject mirror
+- [ ] 3. Player controller
+  - first: Marathi rendering test on a phone (TextMeshPro vs UI Toolkit Advanced Text Generator), bundle
+    Noto Sans Devanagari (OFL)
+  - third-person move/sprint/dodge/crouch, stamina, Cinemachine camera, touch joystick + buttons, event bus
+- [ ] 4. Characters and animation: Humanoid + Mixamo steps, shared Animator + override controllers, data-driven
+      spawning, Addressables groups made by an Editor script, check asset keys resolve, CC0 art + CREDITS.md
+- [ ] 5. Combat: talwar/dandpatta combos, bow and thrown weapons, hit reactions, knockback, health, aim-assist,
+      hero special abilities, object pooling
+- [ ] 6. Enemy AI: NavMesh, patrol, vision cones, noise, alert states, search, flank, call for help,
+      reinforcements; infantry, scouts, cavalry, elephants (fear fire), artillery, supply carts
+- [ ] 7. Squad orders (hold, attack, flank, retreat, trigger trap), tutari ambush trigger, 5 traps, slow-mo,
+      camera punch
+- [ ] 8. LevelBuilder + flow from JSON
+  - state machine Scout > Plan > Stealth > Strike > Withdraw > Result, with tests
+  - scout camera, budget placement, cover/detection meter, loot, escape zones, units left behind are lost
+  - level modes (ambush, hold the pass, raid); day, night torches, fog, monsoon
+  - results, fail reasons (spotted/overrun/timeout), stars per difficulty, Hard unlock, level analytics events
+- [ ] 9. UI: menu, chapter map, level + difficulty select, story cards, HUD, pause, results; settings (control
+      layout editor, sensitivity, aim assist, graphics presets, 30/60 fps, music/SFX, haptics, language);
+      UI strings in JSON, mr default + en
+- [ ] 10. Content: tutorial (tutorial_step events) + 15 levels x 3 difficulties, Chapters 1-3, bilingual story
+      cards, history and Marathi review
+- [ ] 11. Meta: hons, XP + ranks, hero/unit/trap upgrades, achievements, daily challenge, day streak,
+      economy tests
+- [ ] 12. Juice + performance: VFX, sound, music, haptics, kill-cam, 60 fps pass, ARMv7 + ARM64 APK on a
+      32-bit and a 64-bit phone
+- [ ] 13. Release prep for local-only v1: icon, splash, signing key, privacy policy, store listing, full
+      device test
 - [ ] Backend phase (BACKEND_PLAN.md)

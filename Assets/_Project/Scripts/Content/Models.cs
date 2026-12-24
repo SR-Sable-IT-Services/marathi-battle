@@ -7,6 +7,7 @@ namespace GanimiKava.Content
     public interface IContentItem { string Id { get; } }
 
     [JsonObject(ItemRequired = Required.Always)]
+    [System.Serializable]
     public abstract class ContentItem : IContentItem
     {
         public string id;
@@ -19,6 +20,7 @@ namespace GanimiKava.Content
         public string en;
     }
 
+    [System.Serializable]
     public sealed class DifficultyProfile : ContentItem
     {
         public string nameKey;
@@ -278,8 +280,22 @@ namespace GanimiKava.Content
         public int xp;
     }
 
+    public enum LevelMode { Ambush, HoldPass, Raid }
+
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class TrapSpot
+    {
+        public string id;
+        public float[] position;
+        public List<TrapType> allowedTypes;
+    }
+
     public sealed class Level : ContentItem
     {
+        public LevelMode mode;
+        /// <summary>HoldPass only: how long the pass must be held.</summary>
+        [JsonProperty(Required = Required.Default)] public float holdSeconds;
+        public List<TrapSpot> trapSpots;
         public string chapterId;
         public string nameKey;
         public string storyKey;

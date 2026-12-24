@@ -1,5 +1,6 @@
 {
   "id": "tutorial_01",
+  "mode": "ambush",
   "chapterId": "tutorial",
   "nameKey": "level.tutorial_01.name",
   "storyKey": "level.tutorial_01.story",
@@ -96,6 +97,20 @@
       ],
       "radius": 5,
       "concealment": 0.6
+    }
+  ],
+  "trapSpots": [
+    {
+      "id": "east_slope",
+      "position": [
+        7,
+        0,
+        -4
+      ],
+      "allowedTypes": [
+        "rockslide",
+        "rollingLogs"
+      ]
     }
   ],
   "waves": [

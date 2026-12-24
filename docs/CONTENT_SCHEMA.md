@@ -10,6 +10,7 @@ All files live in `Assets/StreamingAssets/content/`. The code truth is `Scripts/
   `environmentAssetKey` are Addressables keys (not checked against Addressables until step 4).
 - Positions are `[x, y, z]` in metres. Enum values are camelCase strings.
 - One error anywhere rejects all content; every error found is logged.
+- Lists cannot contain `null`.
 - List files are `{"items": [...]}`; `level`, `economy`, `daily` hold a single object.
 - Check content: menu **Ganimi Kava > Content > Validate**.
 
@@ -331,11 +332,15 @@ A level's `chapterId` and the chapter's `levelIds` must agree.
 ```
 
 ## level
-Exactly 3 `starGoals`, each a different type: lootCollected, enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock, ridge, treeLine, tallGrass; `concealment` 0..1.
+`mode`: ambush, holdPass, raid. `holdSeconds` is required for holdPass. Every trap in `trapIds` needs a `trapSpots`
+entry whose `allowedTypes` includes its type. Exactly 3 `starGoals`, each a different type: lootCollected,
+enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock, ridge, treeLine, tallGrass;
+`concealment` 0..1.
 
 ```json
 {
   "id": "tutorial_01",
+  "mode": "ambush",
   "chapterId": "tutorial",
   "nameKey": "level.tutorial_01.name",
   "storyKey": "level.tutorial_01.story",
@@ -432,6 +437,20 @@ Exactly 3 `starGoals`, each a different type: lootCollected, enemyLosses, unitsS
       ],
       "radius": 5,
       "concealment": 0.6
+    }
+  ],
+  "trapSpots": [
+    {
+      "id": "east_slope",
+      "position": [
+        7,
+        0,
+        -4
+      ],
+      "allowedTypes": [
+        "rockslide",
+        "rollingLogs"
+      ]
     }
   ],
   "waves": [

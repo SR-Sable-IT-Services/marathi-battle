@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using GanimiKava.Core;
 using Newtonsoft.Json;
@@ -145,7 +146,13 @@ namespace GanimiKava.Content
         {
             try
             {
-                return JObject.Parse(await source.ReadTextAsync(path));
+                // Some Windows editors add a byte order mark, which the parser rejects.
+                var json = JObject.Parse((await source.ReadTextAsync(path)).TrimStart('\uFEFF'));
+                var empty = json.Descendants().FirstOrDefault(t => t.Type == JTokenType.Null && t.Parent is JArray);
+                if (empty == null) return json;
+
+                errors.Add($"{path}: {empty.Path} is null; lists cannot contain empty entries.");
+                return null;
             }
             catch (Exception e)
             {

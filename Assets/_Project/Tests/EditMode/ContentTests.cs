@@ -63,6 +63,30 @@ namespace GanimiKava.Tests
         }
 
         [Test]
+        public void EveryTrapNeedsASpot()
+        {
+            var content = new TestContent();
+            content.Replace("levels/tutorial_01.json", "\"trapIds\": [", "\"trapIds\": [\"smoke\",");
+            AssertRejected(content, "no trap spot");
+        }
+
+        [Test]
+        public void HoldThePassNeedsAHoldTime()
+        {
+            var content = new TestContent();
+            content.Replace("levels/tutorial_01.json", "\"mode\": \"ambush\"", "\"mode\": \"holdPass\"");
+            AssertRejected(content, "holdSeconds");
+        }
+
+        [Test]
+        public void AByteOrderMarkIsAccepted()
+        {
+            var content = new TestContent();
+            content.Set("units.json", "\uFEFF" + content.Read("units.json"));
+            Assert.IsTrue(content.Load().Success);
+        }
+
+        [Test]
         public void EmptyMarathiTextIsRejected()
         {
             var content = new TestContent();
