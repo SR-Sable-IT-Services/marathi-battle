@@ -1,9 +1,13 @@
 # Progress
 
 ## Done
-- Engine-free logic of steps 2-12: 110 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
+- Engine-free logic of steps 2-12 and the playability work: 118 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
 
 ## In progress
+- Build server: `.github/workflows/build.yml` is written but GitHub ends every run with `startup_failure`, even a
+  one-line workflow, so it is an account/organisation setting or billing. Then it needs Unity secrets (docs/CI.md).
+- All code compiles against Unity 6000.3.31f1 and its packages (checked outside the editor, Editor and Android).
+  Nothing has been run.
 - Steps 1-12 wait for the first open on the laptop.
 - Step 4: spawning, Animator, Addressables generator and Mixamo import rules written. No art yet (placeholders).
 
@@ -19,13 +23,12 @@
 - Sounds are made in code and effects are plain particles: stand-ins until recordings and art exist.
 - Performance is not measured. Sensing interval, shared materials and batching are untested guesses.
 - None of the 16 levels has been played. Enemy numbers, budgets, timers and positions are first guesses.
-- Story cards were written from memory and not checked against sources; dates, wording and Marathi need review.
+- Story cards: main claims compared with web sources (docs/HISTORY.md); a historian and a Marathi reader should still review.
 - Hons, XP, prices and streak bonuses are untuned. The daily date is the phone's clock.
 - The damaged-content test now takes about 2 minutes.
 - Graphics presets change the URP asset at runtime; in the Editor that change stays after Play.
-- Orders go to all squads at once. 
 - Loot counts when an enemy falls. Monsoon changes light, fog and speed.
-- Terrain art keys in levels are not loaded yet; levels are built from placeholder shapes.
+- Terrain art keys in levels are not loaded; levels, figures and hills are built from shapes in code.
 - AI numbers (sight, hearing, timers) are untuned.
 - Step 5 numbers (damage, timing, assist) are untuned. Feel can only be judged in Unity.
 - BLOCKER for art/audio: the repository's Git LFS budget is exceeded, so LFS files cannot be pushed. Raise the

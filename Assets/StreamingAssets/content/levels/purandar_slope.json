@@ -161,7 +161,7 @@
         },
         {
           "unitId": "enemy_infantry",
-          "count": 5
+          "count": 3
         }
       ]
     },
@@ -171,7 +171,7 @@
       "groups": [
         {
           "unitId": "enemy_infantry",
-          "count": 7
+          "count": 5
         }
       ]
     },

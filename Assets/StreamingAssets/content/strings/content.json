@@ -79,7 +79,7 @@
   {"id": "level.monsoon_convoy.name", "mr": "पावसातील तांडा", "en": "The Monsoon Convoy"},
   {"id": "level.monsoon_convoy.story", "mr": "पावसाळ्यात घाटवाटा चिखलाने भरत आणि जड सैन्याची गती मंदावे. ही मोहीम पूर्णपणे कल्पित आहे: हत्ती आणि तोफांचा तांडा रोखा.", "en": "In the monsoon the ghat roads turned to mud and heavy armies crawled. This mission is wholly imagined: stop a column with elephants and guns."},
   {"id": "level.kondhana_road.name", "mr": "कोंढाण्याची वाट", "en": "The Road to Kondhana"},
-  {"id": "level.kondhana_road.story", "mr": "१६७० साली तानाजी मालुसरे यांनी रात्री कोंढाणा सर केला आणि लढाईत वीरमरण पत्करले. पुढे तो किल्ला सिंहगड म्हणून ओळखला जातो. या कल्पित मोहिमेत चढाईपूर्वी शत्रूची कुमक रोखा.", "en": "In 1670 Tanaji Malusare took Kondhana by night and died in the fight; the fort is known as Sinhagad. In this imagined mission, stop enemy help before the climb."},
+  {"id": "level.kondhana_road.story", "mr": "१६७० साली तानाजी मालुसरे यांनी रात्री कोंढाणा सर केला आणि लढाईत वीरमरण पत्करले. तो किल्ला आज सिंहगड म्हणून ओळखला जातो. या कल्पित मोहिमेत चढाईपूर्वी शत्रूची कुमक रोखा.", "en": "In 1670 Tanaji Malusare took Kondhana by night and died in the fight; the fort is known as Sinhagad. In this imagined mission, stop enemy help before the climb."},
   {"id": "achievement.campaigner.name", "mr": "मोहीमवीर", "en": "Campaigner"},
   {"id": "achievement.campaigner.desc", "mr": "१० मोहिमा जिंका.", "en": "Win 10 missions."},
   {"id": "achievement.warrior.name", "mr": "रणधुरंधर", "en": "Warrior"},

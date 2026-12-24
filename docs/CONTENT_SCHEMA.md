@@ -877,6 +877,10 @@ The choices offered in Settings. `msaa` is 1, 2, 4 or 8.
   Addressables**.
 - conditions.json `rain` turns on rain; ai.json `senseSeconds` is how often enemies look.
 
+## scenery.json, animation.json `figure`
+- scenery: valleyMarginMetres, hillHeightMetres, hillSpacingMetres, treesPerHill, rockColor, earthColor, leafColor.
+- figure: colours, strideMetres, legSwingDegrees, armSwingDegrees, crouchDrop and action durations.
+
 ## Asset keys and art
 Keys look like `folder/name` and one key means one kind of asset. **Ganimi Kava > Content > Build Characters and
 Addressables** (also part of Project Setup) registers every key, using:

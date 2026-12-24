@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Playability: jointed figures with walk, attack and fall animation; valley around each level; orders to one squad
+  at a time; Purandar slope made easier; GitHub Actions build. Fixed a missing assembly reference.
 - Juice: horn, combat and trap sounds, two music loops, hit, rockfall, fire, smoke and rain effects, vibration,
   kill-cam (can be turned off), development APK with a frame-rate readout.
 - Performance: enemies look a few times a second; level scenery shares materials and is batched.
