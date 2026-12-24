@@ -108,6 +108,7 @@ namespace GanimiKava.AI
                 }
 
                 var path = Path(wave.pathId);
+                var loop = level.paths.Exists(p => p.id == wave.pathId && p.loop);
                 var row = 0;
                 foreach (var group in wave.groups)
                 {
@@ -115,7 +116,7 @@ namespace GanimiKava.AI
                     for (var i = 0; i < count; i++, row++)
                     {
                         if (this == null) return;
-                        await Spawn(field.Content.Units[group.unitId], path, row, convoy);
+                        await Spawn(field.Content.Units[group.unitId], path, row, convoy, loop);
                     }
                 }
             }
@@ -147,7 +148,7 @@ namespace GanimiKava.AI
             return points;
         }
 
-        private async System.Threading.Tasks.Task Spawn(Unit unit, List<Vector3> path, int row, bool convoy)
+        private async System.Threading.Tasks.Task Spawn(Unit unit, List<Vector3> path, int row, bool convoy, bool loop)
         {
             // Two abreast, strung out along the start of the path.
             var forward = (path[1] - path[0]).normalized;
@@ -173,7 +174,7 @@ namespace GanimiKava.AI
             var weapons = body.AddComponent<WeaponUser>();
             weapons.Init(field, _ => true);
             var enemy = body.AddComponent<EnemyAgent>();
-            enemy.Init(this, field, field.Content.Conditions[level.conditionId], path, spawned % 2 == 0 ? 1f : -1f);
+            enemy.Init(this, field, field.Content.Conditions[level.conditionId], path, loop, spawned % 2 == 0 ? 1f : -1f);
             enemy.Convoy = convoy;
             agents.Add(enemy);
             spawned++;

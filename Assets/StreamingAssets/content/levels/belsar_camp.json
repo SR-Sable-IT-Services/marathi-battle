@@ -1,0 +1,225 @@
+{
+  "id": "belsar_camp",
+  "mode": "raid",
+  "chapterId": "maval",
+  "nameKey": "level.belsar_camp.name",
+  "storyKey": "level.belsar_camp.story",
+  "conditionId": "night",
+  "heroIds": [
+    "tanaji"
+  ],
+  "squadIds": [
+    "mavla_spearmen",
+    "mavla_archers",
+    "gofan_slingers"
+  ],
+  "trapIds": [
+    "grass_fire",
+    "smoke"
+  ],
+  "planBudget": 125,
+  "reinforcementSeconds": 110,
+  "winEnemyLosses": 0.35,
+  "heroSpawn": {
+    "position": [
+      -32,
+      0,
+      -34
+    ],
+    "rotationY": 45
+  },
+  "terrain": [
+    {
+      "assetKey": "terrain/camp",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "scale": 1
+    }
+  ],
+  "paths": [
+    {
+      "id": "camp_rounds",
+      "points": [
+        [
+          -11,
+          0,
+          26
+        ],
+        [
+          11,
+          0,
+          26
+        ],
+        [
+          11,
+          0,
+          4
+        ],
+        [
+          -11,
+          0,
+          4
+        ]
+      ],
+      "loop": true
+    },
+    {
+      "id": "camp_road",
+      "points": [
+        [
+          0,
+          0,
+          75
+        ],
+        [
+          0,
+          0,
+          45
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ]
+    }
+  ],
+  "coverSpots": [
+    {
+      "id": "cover_1",
+      "type": "tallGrass",
+      "position": [
+        -28,
+        0,
+        30
+      ],
+      "radius": 4,
+      "concealment": 0.85
+    },
+    {
+      "id": "cover_2",
+      "type": "treeLine",
+      "position": [
+        28,
+        0,
+        24
+      ],
+      "radius": 4,
+      "concealment": 0.75
+    },
+    {
+      "id": "cover_3",
+      "type": "bush",
+      "position": [
+        -26,
+        0,
+        -6
+      ],
+      "radius": 4,
+      "concealment": 0.7
+    },
+    {
+      "id": "cover_4",
+      "type": "rock",
+      "position": [
+        22,
+        0,
+        -10
+      ],
+      "radius": 4,
+      "concealment": 0.8
+    }
+  ],
+  "trapSpots": [
+    {
+      "id": "trap_1",
+      "position": [
+        -11,
+        0,
+        15
+      ],
+      "allowedTypes": [
+        "grassFire"
+      ]
+    },
+    {
+      "id": "trap_2",
+      "position": [
+        11,
+        0,
+        15
+      ],
+      "allowedTypes": [
+        "smoke"
+      ]
+    }
+  ],
+  "waves": [
+    {
+      "delaySeconds": 0,
+      "pathId": "camp_rounds",
+      "groups": [
+        {
+          "unitId": "enemy_scout",
+          "count": 2
+        },
+        {
+          "unitId": "enemy_infantry",
+          "count": 7
+        },
+        {
+          "unitId": "supply_cart",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "reinforcements": [
+    {
+      "delaySeconds": 0,
+      "pathId": "camp_road",
+      "groups": [
+        {
+          "unitId": "enemy_cavalry",
+          "count": 2
+        },
+        {
+          "unitId": "enemy_infantry",
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "escapeZones": [
+    {
+      "position": [
+        -46,
+        0,
+        -30
+      ],
+      "radius": 6
+    }
+  ],
+  "starGoals": [
+    {
+      "type": "lootCollected",
+      "threshold": 0.5
+    },
+    {
+      "type": "unitsSurvived",
+      "threshold": 0.7
+    },
+    {
+      "type": "enemyLosses",
+      "threshold": 0.7
+    }
+  ],
+  "reward": {
+    "hons": 125,
+    "xp": 90
+  }
+}

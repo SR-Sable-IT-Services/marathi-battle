@@ -68,7 +68,8 @@ namespace GanimiKava.Gameplay
             if (level.mode == LevelMode.HoldPass)
             {
                 if (facts.Leaked > 0) { Fail(FailReason.Overrun); return; }
-                if (Phase == LevelPhase.Strike && (Held += deltaTime) >= level.holdSeconds) Win();
+                // Held for long enough, or nobody left to hold it against.
+                if (Phase == LevelPhase.Strike && ((Held += deltaTime) >= level.holdSeconds || facts.ConvoyGone)) Win();
                 return;
             }
 

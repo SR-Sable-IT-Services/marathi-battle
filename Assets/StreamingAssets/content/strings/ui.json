@@ -99,5 +99,14 @@
   {"id": "layout.bigger", "mr": "मोठे", "en": "Bigger"},
   {"id": "layout.smaller", "mr": "लहान", "en": "Smaller"},
   {"id": "layout.reset", "mr": "मूळ जागा", "en": "Reset"},
-  {"id": "layout.done", "mr": "झाले", "en": "Done"}
+  {"id": "layout.done", "mr": "झाले", "en": "Done"},
+  {"id": "tutorial.scout", "mr": "दरी पहा, मग \"योजना आखा\" दाबा.", "en": "Look over the valley, then press Make the plan."},
+  {"id": "tutorial.place", "mr": "एका जागेवर टॅप करून पथक ठेवा.", "en": "Tap a spot to place a squad."},
+  {"id": "tutorial.begin", "mr": "सापळेही ठेवा, मग \"मोहीम सुरू करा\" दाबा.", "en": "Add a trap too, then press Begin."},
+  {"id": "tutorial.move", "mr": "डाव्या जॉयस्टिकने चाला.", "en": "Walk with the left stick."},
+  {"id": "tutorial.crouch", "mr": "\"लपा\" दाबा. गवतात वाकून रहा.", "en": "Press Crouch and stay low in cover."},
+  {"id": "tutorial.horn", "mr": "शत्रू जवळ आल्यावर तुतारी वाजवा.", "en": "When they are close, sound the horn."},
+  {"id": "tutorial.attack", "mr": "\"वार\" दाबून हल्ला करा.", "en": "Press Attack to fight."},
+  {"id": "tutorial.retreat", "mr": "\"माघार\" आदेश द्या.", "en": "Order your men to Retreat."},
+  {"id": "tutorial.escape", "mr": "हिरव्या जागी निघून जा.", "en": "Get to the green ground."}
 ]}

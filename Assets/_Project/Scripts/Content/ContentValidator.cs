@@ -542,6 +542,13 @@ namespace GanimiKava.Content
                     Range(at, "escape.radius", zone.radius, 1f, 100f);
                 }
 
+                var stepIds = new HashSet<string>();
+                foreach (var step in level.tutorial)
+                {
+                    if (!stepIds.Add(step.id)) Fail(at, $"duplicate tutorial step '{step.id}'");
+                    Text(at, step.textKey);
+                }
+
                 if (level.starGoals.Count != 3) Fail(at, "needs exactly 3 starGoals");
                 if (level.starGoals.Select(g => g.type).Distinct().Count() != level.starGoals.Count) Fail(at, "starGoals repeat a type");
                 foreach (var goal in level.starGoals) Range(at, "starGoal.threshold", goal.threshold, 0f, 1f);

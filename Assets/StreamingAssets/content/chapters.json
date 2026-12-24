@@ -1,6 +1,6 @@
 {"items": [
   {"id": "tutorial", "nameKey": "chapter.tutorial.name", "order": 0, "levelIds": ["tutorial_01"]},
-  {"id": "maval", "nameKey": "chapter.maval.name", "order": 1, "levelIds": []},
-  {"id": "khind", "nameKey": "chapter.khind.name", "order": 2, "levelIds": []},
-  {"id": "night_raids", "nameKey": "chapter.night_raids.name", "order": 3, "levelIds": []}
+  {"id": "maval", "nameKey": "chapter.maval.name", "order": 1, "levelIds": ["torna_road", "rajgad_supplies", "belsar_camp", "purandar_slope", "javli_forest"]},
+  {"id": "khind", "nameKey": "chapter.khind.name", "order": 2, "levelIds": ["javli_1659", "panhala_siege", "pavan_khind", "umberkhind_scouts", "umberkhind"]},
+  {"id": "night_raids", "nameKey": "chapter.night_raids.name", "order": 3, "levelIds": ["pune_supplies", "lal_mahal", "katraj_torches", "monsoon_convoy", "kondhana_road"]}
 ]}

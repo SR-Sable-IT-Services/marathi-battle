@@ -26,7 +26,7 @@ A step is ticked only after it works in Unity. Checked against BRIEF.md on 2026-
 - [ ] 9. (written; rules tested; not verified in Unity) UI: menu, chapter map, level + difficulty select, story cards, HUD, pause, results; settings (control
       layout editor, sensitivity, aim assist, graphics presets, 30/60 fps, music/SFX, haptics, language);
       UI strings in JSON, mr default + en
-- [ ] 10. Content: tutorial (tutorial_step events) + 15 levels x 3 difficulties, Chapters 1-3, bilingual story
+- [ ] 10. (written; checked by tests; not played; history not reviewed) Content: tutorial (tutorial_step events) + 15 levels x 3 difficulties, Chapters 1-3, bilingual story
       cards, history and Marathi review
 - [ ] 11. Meta: hons, XP + ranks, hero/unit/trap upgrades, achievements, daily challenge, day streak,
       economy tests

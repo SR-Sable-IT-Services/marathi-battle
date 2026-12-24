@@ -237,6 +237,8 @@ namespace GanimiKava.Content
     {
         public string id;
         public List<float[]> points;
+        /// <summary>Walkers go round again instead of leaving, as guards in a camp do.</summary>
+        [JsonProperty(Required = Required.Default)] public bool loop;
     }
 
     public enum CoverType { Bush, Rock, Ridge, TreeLine, TallGrass }
@@ -301,6 +303,16 @@ namespace GanimiKava.Content
         public List<TrapType> allowedTypes;
     }
 
+    public enum TutorialTrigger { PlanOpened, UnitPlaced, Began, Moved, Crouched, AmbushSprung, Attacked, Ordered, Won }
+
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class TutorialStep
+    {
+        public string id;
+        public string textKey;
+        public TutorialTrigger trigger;
+    }
+
     public sealed class Level : ContentItem
     {
         public LevelMode mode;
@@ -321,6 +333,9 @@ namespace GanimiKava.Content
         public Pose heroSpawn;
         public List<TerrainPiece> terrain;
         public List<EnemyPath> paths;
+        /// <summary>Hints shown one after another; empty outside the tutorial.</summary>
+        [JsonProperty(Required = Required.Default, NullValueHandling = NullValueHandling.Ignore)]
+        public List<TutorialStep> tutorial = new List<TutorialStep>();
         public List<CoverSpot> coverSpots;
         public List<Wave> waves;
         /// <summary>Arrive when the alarm timer runs out; delaySeconds counts from then.</summary>

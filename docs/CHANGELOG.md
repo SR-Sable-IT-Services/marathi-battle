@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Campaign: tutorial with on-screen hints and `tutorial_step` events, 15 levels in three chapters with Marathi and
+  English story cards, looping camp patrols; a pass is also won when no enemy is left.
 - Menus: main menu, chapter map with stars, story card with difficulty choice, pause, settings with button layout
   editor, graphics presets and frame rate. The Marathi text test moved into Settings.
 - Level flow: scout view with route and composition, budgeted planning by tapping spots, stealth, strike,

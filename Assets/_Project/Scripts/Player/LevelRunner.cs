@@ -43,6 +43,7 @@ namespace GanimiKava.Player
         private bool arrived, ended, alive, paused;
         private string levelId, difficultyId;
         private Page pausePage;
+        private TutorialGuide tutorial;
 
         public void Build(GameServices ready, string playLevelId, string playDifficultyId)
         {
@@ -58,6 +59,7 @@ namespace GanimiKava.Player
             field = new GameObject("Battlefield").AddComponent<Battlefield>();
             field.Init(content, difficulty, Listen());
             flow = new LevelFlow(level, content.Ambush);
+            tutorial = new TutorialGuide(level.tutorial);
             plan = new PlanState(level, content, difficulty);
             tally = LevelScore.Totals(level, content, difficulty);
             spawner = new CharacterSpawner(services.Assets, content.Animation);
@@ -97,6 +99,7 @@ namespace GanimiKava.Player
                 Log(AnalyticsEvents.AmbushTriggered, "surprise", e.Surprise);
                 tally.Surprise = e.Surprise;
                 flow.Spring(e.Surprise);
+                Teach(TutorialTrigger.AmbushSprung);
             });
             events.Subscribe<TrapSprung>(e => Log(AnalyticsEvents.TrapUsed, "trap", e.TrapId));
             events.Subscribe<UnitFell>(e =>
@@ -113,6 +116,15 @@ namespace GanimiKava.Player
             if (key != null) parameters[key] = value;
             services.Analytics.Log(name, parameters);
         }
+
+        private void Teach(TutorialTrigger trigger)
+        {
+            var done = tutorial.Notify(trigger);
+            if (done != null) Log(AnalyticsEvents.TutorialStep, "step", done.id);
+        }
+
+        // The current tutorial hint, or else the usual line.
+        private string Hint(string otherwise) => tutorial.Current != null ? Say(tutorial.Current.textKey) : otherwise;
 
         private void SpawnHero(Transform cameraPivot)
         {
@@ -193,17 +205,18 @@ namespace GanimiKava.Player
                     parts.Add($"{Say(content.Units[group.unitId].nameKey)} ×{DifficultyScaler.EnemyCount(group.count, difficulty)}");
                 lines.Add($"{Say("flow.wave")} {number++} ({wave.delaySeconds:0} {Say("flow.after")}): {string.Join(", ", parts)}");
             }
-            screens.Objective(Say(level.nameKey));
+            screens.Objective(Hint(Say(level.nameKey)));
             screens.ShowBriefing(Say("flow.scout"), lines, Say("flow.to_plan"), () =>
             {
                 flow.FinishScout();
+                Teach(TutorialTrigger.PlanOpened);
                 ShowPlan();
             }, Say("pause.button"), Pause);
         }
 
         private void ShowPlan()
         {
-            screens.Objective(Say(level.nameKey));
+            screens.Objective(Hint(Say(level.nameKey)));
             screens.ShowBriefing(Say("flow.plan"),
                 new[] { Say("flow.plan_hint"), $"{Say("flow.budget")}: {plan.Left} / {plan.Budget}" },
                 Say("flow.start"), StartStealth, Say("pause.button"), Pause);
@@ -220,7 +233,11 @@ namespace GanimiKava.Player
                 : $"{Say(content.Units[choice].nameKey)} ({content.Units[choice].planCost})";
             screens.Spot(spotId, $"{title}\n{name}", choice != null, () =>
             {
-                if (plan.Cycle(spotId) != null) Log(AnalyticsEvents.UnitPlaced, "item", plan.At(spotId));
+                if (plan.Cycle(spotId) != null)
+                {
+                    Log(AnalyticsEvents.UnitPlaced, "item", plan.At(spotId));
+                    Teach(TutorialTrigger.UnitPlaced);
+                }
                 ShowPlan();
             });
         }
@@ -240,6 +257,7 @@ namespace GanimiKava.Player
                 ActionView(true);
                 started = Time.time;
                 Log(AnalyticsEvents.LevelStart);
+                Teach(TutorialTrigger.Began);
 
                 enemies = new GameObject("EnemyDirector").AddComponent<EnemyDirector>();
                 squads = new GameObject("SquadCommander").AddComponent<SquadCommander>();
@@ -285,6 +303,7 @@ namespace GanimiKava.Player
                 renderer.sharedMaterial = material;
                 renderer.widthMultiplier = 0.8f;
                 renderer.positionCount = path.points.Count;
+                renderer.loop = path.loop;
                 for (var i = 0; i < path.points.Count; i++)
                     renderer.SetPosition(i, LevelBuilder.ToVector(path.points[i]) + Vector3.up * 0.3f);
                 routes.Add(line);
@@ -305,6 +324,10 @@ namespace GanimiKava.Player
             if (flow.Phase == LevelPhase.Scout || flow.Phase == LevelPhase.Plan) return;
 
             if (squads.Order == SquadOrder.Retreat) flow.Withdraw();
+            if (hero.Moving) Teach(TutorialTrigger.Moved);
+            if (hero.Movement.Crouching) Teach(TutorialTrigger.Crouched);
+            if (input.AttackPressed) Teach(TutorialTrigger.Attacked);
+            if (input.Order == SquadOrder.Retreat) Teach(TutorialTrigger.Ordered);
             flow.Tick(Time.deltaTime, Facts());
             if (flow.Phase == LevelPhase.Result) StartCoroutine(Finish());
         }
@@ -347,7 +370,7 @@ namespace GanimiKava.Player
             var tuning = content.Ambush;
             var left = arrived ? Mathf.Max(0f, tuning.escapeGraceSeconds - flow.Closing) : enemies.Reinforcements.Left;
             hud.ShowAlarm(enemies.Reinforcements.Started, left);
-            screens.Objective(Objective());
+            screens.Objective(Hint(Objective()));
         }
 
         private string Objective()
@@ -386,6 +409,7 @@ namespace GanimiKava.Player
             combat.enabled = false;
             Time.timeScale = 1f;
             Record(out var stars, out var reward);
+            if (flow.Won) Teach(TutorialTrigger.Won);
 
             yield return new WaitForSecondsRealtime(content.Combat.resultDelaySeconds);
             Time.timeScale = 0f;

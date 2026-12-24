@@ -1,0 +1,235 @@
+{
+  "id": "rajgad_supplies",
+  "mode": "ambush",
+  "chapterId": "maval",
+  "nameKey": "level.rajgad_supplies.name",
+  "storyKey": "level.rajgad_supplies.story",
+  "conditionId": "day",
+  "heroIds": [
+    "tanaji"
+  ],
+  "squadIds": [
+    "mavla_spearmen",
+    "mavla_archers"
+  ],
+  "trapIds": [
+    "rockslide",
+    "rolling_logs",
+    "smoke"
+  ],
+  "planBudget": 125,
+  "reinforcementSeconds": 125,
+  "winEnemyLosses": 0.3,
+  "heroSpawn": {
+    "position": [
+      22,
+      0,
+      -26
+    ],
+    "rotationY": -45
+  },
+  "terrain": [
+    {
+      "assetKey": "terrain/pass_straight",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "scale": 1
+    }
+  ],
+  "paths": [
+    {
+      "id": "road",
+      "points": [
+        [
+          8,
+          0,
+          60
+        ],
+        [
+          6,
+          0,
+          18
+        ],
+        [
+          -6,
+          0,
+          -8
+        ],
+        [
+          -8,
+          0,
+          -60
+        ]
+      ]
+    }
+  ],
+  "coverSpots": [
+    {
+      "id": "cover_1",
+      "type": "ridge",
+      "position": [
+        15.2,
+        0,
+        14
+      ],
+      "radius": 3,
+      "concealment": 0.6
+    },
+    {
+      "id": "cover_2",
+      "type": "tallGrass",
+      "position": [
+        -12.5,
+        0,
+        4
+      ],
+      "radius": 4,
+      "concealment": 0.85
+    },
+    {
+      "id": "cover_3",
+      "type": "treeLine",
+      "position": [
+        6.8,
+        0,
+        -14
+      ],
+      "radius": 3,
+      "concealment": 0.75
+    },
+    {
+      "id": "cover_4",
+      "type": "bush",
+      "position": [
+        -17.5,
+        0,
+        -22
+      ],
+      "radius": 4,
+      "concealment": 0.7
+    }
+  ],
+  "trapSpots": [
+    {
+      "id": "trap_1",
+      "position": [
+        -4.2,
+        0,
+        -4
+      ],
+      "allowedTypes": [
+        "rockslide"
+      ]
+    },
+    {
+      "id": "trap_2",
+      "position": [
+        3.2,
+        0,
+        12
+      ],
+      "allowedTypes": [
+        "rollingLogs"
+      ]
+    },
+    {
+      "id": "trap_3",
+      "position": [
+        6.3,
+        0,
+        24
+      ],
+      "allowedTypes": [
+        "smoke"
+      ]
+    }
+  ],
+  "waves": [
+    {
+      "delaySeconds": 4,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_scout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "delaySeconds": 14,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_infantry",
+          "count": 6
+        },
+        {
+          "unitId": "supply_cart",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "delaySeconds": 34,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_infantry",
+          "count": 4
+        },
+        {
+          "unitId": "supply_cart",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "reinforcements": [
+    {
+      "delaySeconds": 0,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_cavalry",
+          "count": 1
+        },
+        {
+          "unitId": "enemy_infantry",
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "escapeZones": [
+    {
+      "position": [
+        36,
+        0,
+        -32
+      ],
+      "radius": 6
+    }
+  ],
+  "starGoals": [
+    {
+      "type": "lootCollected",
+      "threshold": 0.5
+    },
+    {
+      "type": "unitsSurvived",
+      "threshold": 0.7
+    },
+    {
+      "type": "stealth",
+      "threshold": 1
+    }
+  ],
+  "reward": {
+    "hons": 110,
+    "xp": 80
+  }
+}

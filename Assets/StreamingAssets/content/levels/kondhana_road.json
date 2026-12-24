@@ -1,0 +1,274 @@
+{
+  "id": "kondhana_road",
+  "mode": "ambush",
+  "chapterId": "night_raids",
+  "nameKey": "level.kondhana_road.name",
+  "storyKey": "level.kondhana_road.story",
+  "conditionId": "night",
+  "heroIds": [
+    "tanaji"
+  ],
+  "squadIds": [
+    "mavla_spearmen",
+    "mavla_archers",
+    "gofan_slingers",
+    "light_cavalry"
+  ],
+  "trapIds": [
+    "rockslide",
+    "rolling_logs",
+    "grass_fire",
+    "rope_bridge"
+  ],
+  "planBudget": 200,
+  "reinforcementSeconds": 120,
+  "winEnemyLosses": 0.5,
+  "heroSpawn": {
+    "position": [
+      22,
+      0,
+      -26
+    ],
+    "rotationY": -45
+  },
+  "terrain": [
+    {
+      "assetKey": "terrain/pass_straight",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "scale": 1
+    }
+  ],
+  "paths": [
+    {
+      "id": "road",
+      "points": [
+        [
+          2,
+          0,
+          60
+        ],
+        [
+          -2,
+          0,
+          22
+        ],
+        [
+          2,
+          0,
+          -18
+        ],
+        [
+          -2,
+          0,
+          -60
+        ]
+      ]
+    }
+  ],
+  "coverSpots": [
+    {
+      "id": "cover_1",
+      "type": "bush",
+      "position": [
+        9.8,
+        0,
+        14
+      ],
+      "radius": 3,
+      "concealment": 0.7
+    },
+    {
+      "id": "cover_2",
+      "type": "rock",
+      "position": [
+        -12.2,
+        0,
+        4
+      ],
+      "radius": 4,
+      "concealment": 0.8
+    },
+    {
+      "id": "cover_3",
+      "type": "ridge",
+      "position": [
+        14.6,
+        0,
+        -14
+      ],
+      "radius": 3,
+      "concealment": 0.6
+    },
+    {
+      "id": "cover_4",
+      "type": "tallGrass",
+      "position": [
+        -9.4,
+        0,
+        -22
+      ],
+      "radius": 4,
+      "concealment": 0.85
+    },
+    {
+      "id": "cover_5",
+      "type": "treeLine",
+      "position": [
+        -15.6,
+        0,
+        26
+      ],
+      "radius": 3,
+      "concealment": 0.75
+    }
+  ],
+  "trapSpots": [
+    {
+      "id": "trap_1",
+      "position": [
+        0.6,
+        0,
+        -4
+      ],
+      "allowedTypes": [
+        "rockslide"
+      ]
+    },
+    {
+      "id": "trap_2",
+      "position": [
+        -1.0,
+        0,
+        12
+      ],
+      "allowedTypes": [
+        "rollingLogs"
+      ]
+    },
+    {
+      "id": "trap_3",
+      "position": [
+        -1.8,
+        0,
+        24
+      ],
+      "allowedTypes": [
+        "grassFire"
+      ]
+    },
+    {
+      "id": "trap_4",
+      "position": [
+        2.0,
+        0,
+        -18
+      ],
+      "allowedTypes": [
+        "bridgeCut"
+      ]
+    }
+  ],
+  "waves": [
+    {
+      "delaySeconds": 4,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_scout",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "delaySeconds": 14,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_infantry",
+          "count": 10
+        },
+        {
+          "unitId": "supply_cart",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "delaySeconds": 30,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "war_elephant",
+          "count": 1
+        },
+        {
+          "unitId": "enemy_infantry",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "delaySeconds": 48,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_cavalry",
+          "count": 4
+        },
+        {
+          "unitId": "artillery_crew",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "reinforcements": [
+    {
+      "delaySeconds": 0,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_cavalry",
+          "count": 4
+        },
+        {
+          "unitId": "enemy_infantry",
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "escapeZones": [
+    {
+      "position": [
+        36,
+        0,
+        -32
+      ],
+      "radius": 6
+    }
+  ],
+  "starGoals": [
+    {
+      "type": "lootCollected",
+      "threshold": 0.5
+    },
+    {
+      "type": "unitsSurvived",
+      "threshold": 0.7
+    },
+    {
+      "type": "stealth",
+      "threshold": 1
+    }
+  ],
+  "reward": {
+    "hons": 305,
+    "xp": 210
+  }
+}

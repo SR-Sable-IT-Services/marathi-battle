@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 8,
+  "contentVersion": 9,
   "files": [
     {
       "type": "difficulty",
@@ -97,6 +97,66 @@
     {
       "type": "options",
       "path": "options.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/torna_road.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/rajgad_supplies.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/belsar_camp.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/purandar_slope.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/javli_forest.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/javli_1659.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/panhala_siege.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/pavan_khind.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/umberkhind_scouts.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/umberkhind.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/pune_supplies.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/lal_mahal.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/katraj_torches.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/monsoon_convoy.json"
+    },
+    {
+      "type": "level",
+      "path": "levels/kondhana_road.json"
     }
   ]
 }

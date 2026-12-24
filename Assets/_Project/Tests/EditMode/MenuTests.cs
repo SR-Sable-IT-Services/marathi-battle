@@ -14,12 +14,14 @@ namespace GanimiKava.Tests
         [Test]
         public void LevelsOpenOneAfterAnother()
         {
-            content.Chapters["maval"].levelIds.Add("next_level");
+            var levels = Campaign.Levels(content);
+            Assert.AreEqual("tutorial_01", levels[0]);
+            var second = levels[1];
             var save = new SaveData();
             Assert.IsTrue(Campaign.IsOpen(content, save, "tutorial_01"));
-            Assert.IsFalse(Campaign.IsOpen(content, save, "next_level"));
+            Assert.IsFalse(Campaign.IsOpen(content, save, second));
             save.RecordClear("tutorial_01", "easy", 2);
-            Assert.IsTrue(Campaign.IsOpen(content, save, "next_level"));
+            Assert.IsTrue(Campaign.IsOpen(content, save, second));
             Assert.IsFalse(Campaign.IsOpen(content, save, "no_such_level"));
             Assert.AreEqual(2, Campaign.BestStars(save, "tutorial_01"));
             Assert.AreEqual(0, Campaign.Stars(save, "tutorial_01", "normal"));

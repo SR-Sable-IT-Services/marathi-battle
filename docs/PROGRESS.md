@@ -1,10 +1,10 @@
 # Progress
 
 ## Done
-- Engine-free logic of steps 2-9: 89 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
+- Engine-free logic of steps 2-10: 97 tests pass with `dotnet test tools/dotnet-tests/Tests/Tests.csproj`.
 
 ## In progress
-- Steps 1-9 wait for the first open on the laptop.
+- Steps 1-10 wait for the first open on the laptop.
 - Step 4: spawning, Animator, Addressables generator and Mixamo import rules written. No art yet (placeholders).
 
 ## Next
@@ -12,15 +12,18 @@
 - Commit the files Unity generates (`.meta`, `ProjectSettings/`, `Packages/`, `Assets/AddressableAssetsData`,
   `Assets/_Project/Data`, `Prefabs`, `Scenes`).
 - Add Mixamo characters (docs/MIXAMO.md) and CC0 art once LFS budget allows.
-- Step 10: tutorial events, 15 levels, Chapters 1-3, story cards.
+- Step 11: hons, XP and ranks, upgrades, unlocks, achievements, daily challenge, streak.
 
 ## Open issues
+- None of the 16 levels has been played. Enemy numbers, budgets, timers and positions are first guesses.
+- Story cards were written from memory and not checked against sources; dates, wording and Marathi need review.
+- Locked units (cavalry, Baji Prabhu) can still appear in levels; unlock rules arrive with step 11.
+- The damaged-content test now takes about 2 minutes.
 - Music, sound and vibration settings are saved but do nothing until step 12.
 - Graphics presets change the URP asset at runtime; in the Editor that change stays after Play.
 - Orders go to all squads at once. 
 - Loot counts when an enemy falls. Monsoon changes light, fog and speed; rain effects are step 12.
 - Terrain art keys in levels are not loaded yet; levels are built from placeholder shapes.
-- Only the tutorial level exists, so hold-the-pass, raid, night, fog and monsoon are untried in play.
 - No horn sound or effects yet (step 12); traps and smoke are flat placeholder shapes.
 - AI numbers (sight, hearing, timers) are untuned.
 - Step 5 numbers (damage, timing, assist) are untuned. Feel can only be judged in Unity.

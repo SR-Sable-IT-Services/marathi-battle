@@ -22,6 +22,7 @@ namespace GanimiKava.AI
         private LineRenderer cone;
         private Renderer marker;
         private int waypoint;
+        private bool loops;
         private float pause, range;
         private bool heard;
         private Vector3 heardAt;
@@ -33,12 +34,13 @@ namespace GanimiKava.AI
         internal int LootCarried => self.Unit.loot;
 
         internal void Init(EnemyDirector owner, Battlefield battlefield, Condition levelCondition,
-            IReadOnlyList<Vector3> path, float side)
+            IReadOnlyList<Vector3> path, bool loop, float side)
         {
             director = owner;
             field = battlefield;
             condition = levelCondition;
             route = path;
+            loops = loop;
             self = GetComponent<Combatant>();
             weapons = GetComponent<WeaponUser>();
             agent = GetComponent<NavMeshAgent>();
@@ -184,12 +186,12 @@ namespace GanimiKava.AI
             if (to.magnitude <= field.Content.Ai.arriveMetres)
             {
                 // The end of the path leads out of the valley.
-                if (waypoint == route.Count - 1)
+                if (waypoint == route.Count - 1 && !loops)
                 {
                     director.Left(this);
                     return;
                 }
-                waypoint++;
+                waypoint = (waypoint + 1) % route.Count;
             }
             Go(route[waypoint], speed);
         }

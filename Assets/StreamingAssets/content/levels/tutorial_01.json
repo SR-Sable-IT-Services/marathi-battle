@@ -218,5 +218,52 @@
       ]
     }
   ],
-  "winEnemyLosses": 0.3
+  "winEnemyLosses": 0.3,
+  "tutorial": [
+    {
+      "id": "scout",
+      "textKey": "tutorial.scout",
+      "trigger": "planOpened"
+    },
+    {
+      "id": "place",
+      "textKey": "tutorial.place",
+      "trigger": "unitPlaced"
+    },
+    {
+      "id": "begin",
+      "textKey": "tutorial.begin",
+      "trigger": "began"
+    },
+    {
+      "id": "move",
+      "textKey": "tutorial.move",
+      "trigger": "moved"
+    },
+    {
+      "id": "crouch",
+      "textKey": "tutorial.crouch",
+      "trigger": "crouched"
+    },
+    {
+      "id": "horn",
+      "textKey": "tutorial.horn",
+      "trigger": "ambushSprung"
+    },
+    {
+      "id": "attack",
+      "textKey": "tutorial.attack",
+      "trigger": "attacked"
+    },
+    {
+      "id": "retreat",
+      "textKey": "tutorial.retreat",
+      "trigger": "ordered"
+    },
+    {
+      "id": "escape",
+      "textKey": "tutorial.escape",
+      "trigger": "won"
+    }
+  ]
 }

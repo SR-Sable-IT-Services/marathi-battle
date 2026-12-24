@@ -343,7 +343,9 @@ A level's `chapterId` and the chapter's `levelIds` must agree.
 ## level
 `mode`: ambush, holdPass, raid. `holdSeconds` is required for holdPass. Every trap in `trapIds` needs a `trapSpots`
 entry whose `allowedTypes` includes its type. `reinforcements` are waves (may be empty) that arrive when the alarm timer runs out. `winEnemyLosses` is the share of the convoy that must fall for an escape to win. Cover and trap spot ids must
-be unique within a level. Exactly 3 `starGoals`, each a different type: lootCollected,
+be unique within a level. A path with `"loop": true` is walked round and round (camp guards); otherwise walkers leave at its end.
+`tutorial` (optional) is a list of hints; `trigger`: planOpened, unitPlaced, began, moved, crouched, ambushSprung,
+attacked, ordered (retreat), won. Exactly 3 `starGoals`, each a different type: lootCollected,
 enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock, ridge, treeLine, tallGrass;
 `concealment` 0..1.
 
@@ -568,7 +570,54 @@ enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock,
       ]
     }
   ],
-  "winEnemyLosses": 0.3
+  "winEnemyLosses": 0.3,
+  "tutorial": [
+    {
+      "id": "scout",
+      "textKey": "tutorial.scout",
+      "trigger": "planOpened"
+    },
+    {
+      "id": "place",
+      "textKey": "tutorial.place",
+      "trigger": "unitPlaced"
+    },
+    {
+      "id": "begin",
+      "textKey": "tutorial.begin",
+      "trigger": "began"
+    },
+    {
+      "id": "move",
+      "textKey": "tutorial.move",
+      "trigger": "moved"
+    },
+    {
+      "id": "crouch",
+      "textKey": "tutorial.crouch",
+      "trigger": "crouched"
+    },
+    {
+      "id": "horn",
+      "textKey": "tutorial.horn",
+      "trigger": "ambushSprung"
+    },
+    {
+      "id": "attack",
+      "textKey": "tutorial.attack",
+      "trigger": "attacked"
+    },
+    {
+      "id": "retreat",
+      "textKey": "tutorial.retreat",
+      "trigger": "ordered"
+    },
+    {
+      "id": "escape",
+      "textKey": "tutorial.escape",
+      "trigger": "won"
+    }
+  ]
 }
 ```
 

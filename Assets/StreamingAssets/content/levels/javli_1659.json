@@ -1,0 +1,233 @@
+{
+  "id": "javli_1659",
+  "mode": "ambush",
+  "chapterId": "khind",
+  "nameKey": "level.javli_1659.name",
+  "storyKey": "level.javli_1659.story",
+  "conditionId": "fog",
+  "heroIds": [
+    "tanaji"
+  ],
+  "squadIds": [
+    "mavla_spearmen",
+    "mavla_archers",
+    "gofan_slingers",
+    "light_cavalry"
+  ],
+  "trapIds": [
+    "rockslide",
+    "rolling_logs",
+    "rope_bridge"
+  ],
+  "planBudget": 165,
+  "reinforcementSeconds": 115,
+  "winEnemyLosses": 0.4,
+  "heroSpawn": {
+    "position": [
+      22,
+      0,
+      -26
+    ],
+    "rotationY": -45
+  },
+  "terrain": [
+    {
+      "assetKey": "terrain/pass_straight",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationY": 0,
+      "scale": 1
+    }
+  ],
+  "paths": [
+    {
+      "id": "road",
+      "points": [
+        [
+          2,
+          0,
+          60
+        ],
+        [
+          -2,
+          0,
+          22
+        ],
+        [
+          2,
+          0,
+          -18
+        ],
+        [
+          -2,
+          0,
+          -60
+        ]
+      ]
+    }
+  ],
+  "coverSpots": [
+    {
+      "id": "cover_1",
+      "type": "rock",
+      "position": [
+        9.8,
+        0,
+        14
+      ],
+      "radius": 3,
+      "concealment": 0.8
+    },
+    {
+      "id": "cover_2",
+      "type": "ridge",
+      "position": [
+        -12.2,
+        0,
+        4
+      ],
+      "radius": 4,
+      "concealment": 0.6
+    },
+    {
+      "id": "cover_3",
+      "type": "tallGrass",
+      "position": [
+        14.6,
+        0,
+        -14
+      ],
+      "radius": 3,
+      "concealment": 0.85
+    },
+    {
+      "id": "cover_4",
+      "type": "treeLine",
+      "position": [
+        -9.4,
+        0,
+        -22
+      ],
+      "radius": 4,
+      "concealment": 0.75
+    }
+  ],
+  "trapSpots": [
+    {
+      "id": "trap_1",
+      "position": [
+        0.6,
+        0,
+        -4
+      ],
+      "allowedTypes": [
+        "rockslide"
+      ]
+    },
+    {
+      "id": "trap_2",
+      "position": [
+        -1.0,
+        0,
+        12
+      ],
+      "allowedTypes": [
+        "rollingLogs"
+      ]
+    },
+    {
+      "id": "trap_3",
+      "position": [
+        -1.8,
+        0,
+        24
+      ],
+      "allowedTypes": [
+        "bridgeCut"
+      ]
+    }
+  ],
+  "waves": [
+    {
+      "delaySeconds": 4,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_scout",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "delaySeconds": 14,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_infantry",
+          "count": 10
+        },
+        {
+          "unitId": "supply_cart",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "delaySeconds": 34,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_cavalry",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "reinforcements": [
+    {
+      "delaySeconds": 0,
+      "pathId": "road",
+      "groups": [
+        {
+          "unitId": "enemy_cavalry",
+          "count": 2
+        },
+        {
+          "unitId": "enemy_infantry",
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "escapeZones": [
+    {
+      "position": [
+        36,
+        0,
+        -32
+      ],
+      "radius": 6
+    }
+  ],
+  "starGoals": [
+    {
+      "type": "lootCollected",
+      "threshold": 0.5
+    },
+    {
+      "type": "unitsSurvived",
+      "threshold": 0.7
+    },
+    {
+      "type": "stealth",
+      "threshold": 1
+    }
+  ],
+  "reward": {
+    "hons": 170,
+    "xp": 120
+  }
+}
