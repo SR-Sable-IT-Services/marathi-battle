@@ -31,3 +31,6 @@
 *.dll filter=lfs diff=lfs merge=lfs -text
 *.so filter=lfs diff=lfs merge=lfs -text
 *.aar filter=lfs diff=lfs merge=lfs -text
+
+# Small fonts kept in plain Git: the repository's LFS budget was exceeded (2026-12-24).
+Assets/_Project/UI/Resources/Fonts/*.ttf -filter -diff -merge -text

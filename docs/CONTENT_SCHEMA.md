@@ -15,7 +15,7 @@ All files live in `Assets/StreamingAssets/content/`. The code truth is `Scripts/
 - Check content: menu **Ganimi Kava > Content > Validate**.
 
 ## manifest.json
-File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level. Bump `contentVersion` on every content release.
+File `type`: strings, difficulty, weapons, abilities, units, traps, conditions, upgradeCurves, ranks, economy, achievements, daily, chapters, level, player, camera, controls. Bump `contentVersion` on every content release.
 
 ```json
 {
@@ -510,9 +510,70 @@ enemyLosses, unitsSurvived, stealth; `threshold` 0..1. Cover `type`: bush, rock,
 }
 ```
 
+## player.json
+Hero movement tuning: speeds are multipliers on the unit's `stats.speed`; times in seconds, lengths in metres.
+
+```json
+{
+  "sprintMultiplier": 1.6,
+  "crouchMultiplier": 0.5,
+  "turnDegreesPerSecond": 720,
+  "sprintStaminaPerSecond": 12,
+  "staminaRegenPerSecond": 18,
+  "staminaRegenDelaySeconds": 0.8,
+  "minStaminaToSprint": 10,
+  "dodgeStaminaCost": 25,
+  "dodgeDistance": 3.5,
+  "dodgeSeconds": 0.4,
+  "dodgeCooldownSeconds": 0.6,
+  "movingConcealmentMultiplier": 0.6,
+  "gravity": 20,
+  "standingHeight": 1.8,
+  "crouchingHeight": 1.1,
+  "bodyRadius": 0.35,
+  "joystickDeadZone": 0.15
+}
+```
+
+## camera.json
+Over-the-shoulder camera. Angles in degrees; look speed is per screen unit dragged.
+
+```json
+{
+  "distance": 4,
+  "shoulderOffset": 0.6,
+  "armLength": 0.4,
+  "pivotHeight": 1.6,
+  "crouchPivotHeight": 1.0,
+  "fieldOfView": 60,
+  "yawDegreesPerPixel": 0.18,
+  "pitchDegreesPerPixel": 0.12,
+  "minPitch": -30,
+  "maxPitch": 60,
+  "damping": 0.1,
+  "collisionRadius": 0.2
+}
+```
+
+## controls
+Exactly one control per `action`: move, sprint, crouch, dodge. `corner`: bottomLeft, bottomRight. `x`, `y`, `size` in
+1920x1080 units. The saved control layout overrides these.
+
+```json
+{
+  "id": "move",
+  "action": "move",
+  "textKey": "control.move",
+  "corner": "bottomLeft",
+  "x": 90,
+  "y": 80,
+  "size": 340
+}
+```
+
 ## Save file
 `save.json` in `persistentDataPath`, with `save.json.bak`. Format: `Scripts/Meta/SaveData.cs`. To change it, raise
 `SaveData.CurrentVersion` and add the upgrade step to the `migrations` passed to `SaveManager`.
 
 ## Not defined yet
-UI strings (step 9) and live events (backend phase).
+Live events (backend phase). UI strings use the same `strings` format, in `strings/ui.json`.

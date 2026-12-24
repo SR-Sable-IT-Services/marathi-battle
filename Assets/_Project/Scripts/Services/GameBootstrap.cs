@@ -7,10 +7,12 @@ using UnityEngine;
 
 namespace GanimiKava.Services
 {
-    /// <summary>Loads content and the save at app start. The on-screen text is a temporary debug readout.</summary>
+    /// <summary>Loads content and the save at app start. On-screen text appears only while loading or on failure.</summary>
     public sealed class GameBootstrap : MonoBehaviour
     {
         public static GameServices Services { get; private set; }
+        /// <summary>Raised once, after content and save are loaded.</summary>
+        public static event Action<GameServices> Ready;
 
         private string status = "Loading content...";
         private GUIStyle style;
@@ -40,11 +42,9 @@ namespace GanimiKava.Services
                 var saveStatus = Services.Save.Load();
                 Services.Save.Save();
 
-                var c = result.Registry;
-                status = $"Ganimi Kava content v{c.ContentVersion} OK\n" +
-                         $"Units {c.Units.Count}, weapons {c.Weapons.Count}, traps {c.Traps.Count}, " +
-                         $"levels {c.Levels.Count}, texts {c.Texts.Count}\nSave: {saveStatus}";
-                Debug.Log(status);
+                Debug.Log($"Ganimi Kava content v{result.Registry.ContentVersion} OK, save: {saveStatus}");
+                status = null;
+                Ready?.Invoke(Services);
             }
             catch (Exception e)
             {
@@ -55,6 +55,7 @@ namespace GanimiKava.Services
 
         private void OnGUI()
         {
+            if (status == null) return;
             if (style == null) style = new GUIStyle(GUI.skin.label) { fontSize = Mathf.Max(16, Screen.height / 30), wordWrap = true };
             GUI.Label(new Rect(40, 20, Screen.width - 80, Screen.height - 40), status, style);
         }

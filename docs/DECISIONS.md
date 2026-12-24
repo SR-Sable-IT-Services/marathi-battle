@@ -14,5 +14,8 @@
 | Own JSON text table, mr default; Unity Localization wired in step 9 | Text must come from the same data/backend as everything else. |
 | `stats.damage`/`range` are multipliers on weapon values | One place holds weapon numbers. |
 | Levels have a `mode` (ambush, holdPass, raid) and `trapSpots` | Pavan Khind and night raids are not plain ambushes; traps need places. |
+| UI built with UI Toolkit from code, Advanced Text Generator on | TextMeshPro has no Devanagari shaping; differs from the brief. Confirm with the on-phone text test. |
+| Input goes through `PlayerInputState` | Touch, keyboard and future layouts stay separate from gameplay. |
+| Step 3 playground uses placeholder shapes from the tutorial level | Feel can be tested before art and LevelBuilder. |
 | Newtonsoft JSON for content | JsonUtility cannot read dictionaries or report missing fields well. |
 | Unity `.meta` files are generated on the laptop and committed | GUIDs must come from the Editor that imports the assets. |

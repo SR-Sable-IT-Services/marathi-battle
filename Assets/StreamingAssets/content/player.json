@@ -1,0 +1,19 @@
+{
+  "sprintMultiplier": 1.6,
+  "crouchMultiplier": 0.5,
+  "turnDegreesPerSecond": 720,
+  "sprintStaminaPerSecond": 12,
+  "staminaRegenPerSecond": 18,
+  "staminaRegenDelaySeconds": 0.8,
+  "minStaminaToSprint": 10,
+  "dodgeStaminaCost": 25,
+  "dodgeDistance": 3.5,
+  "dodgeSeconds": 0.4,
+  "dodgeCooldownSeconds": 0.6,
+  "movingConcealmentMultiplier": 0.6,
+  "gravity": 20,
+  "standingHeight": 1.8,
+  "crouchingHeight": 1.1,
+  "bodyRadius": 0.35,
+  "joystickDeadZone": 0.15
+}

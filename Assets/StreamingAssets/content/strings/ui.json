@@ -1,0 +1,19 @@
+{"items": [
+  {"id": "control.move", "mr": "चाल", "en": "Move"},
+  {"id": "control.sprint", "mr": "धावा", "en": "Sprint"},
+  {"id": "control.dodge", "mr": "चुकवा", "en": "Dodge"},
+  {"id": "control.crouch", "mr": "बसा", "en": "Crouch"},
+  {"id": "hud.stamina", "mr": "दम", "en": "Stamina"},
+  {"id": "hud.hidden", "mr": "लपलेले", "en": "Hidden"},
+  {"id": "hud.exposed", "mr": "उघड्यावर", "en": "Exposed"},
+  {"id": "hud.language", "mr": "इंग्रजी (EN)", "en": "मराठी"},
+  {"id": "test.open", "mr": "अक्षर चाचणी", "en": "Text test"},
+  {"id": "test.close", "mr": "बंद करा", "en": "Close"},
+  {"id": "test.standard", "mr": "साधे", "en": "Standard"},
+  {"id": "test.advanced", "mr": "प्रगत", "en": "Advanced"},
+  {"id": "test.sample_1", "mr": "गनिमी कावा", "en": "गनिमी कावा"},
+  {"id": "test.sample_2", "mr": "तिरंदाज मावळे आणि किल्ला", "en": "तिरंदाज मावळे आणि किल्ला"},
+  {"id": "test.sample_3", "mr": "क्षत्रिय, ज्ञान, श्री, त्र", "en": "क्षत्रिय, ज्ञान, श्री, त्र"},
+  {"id": "test.sample_4", "mr": "बाजीप्रभू देशपांडे यांची खिंड", "en": "बाजीप्रभू देशपांडे यांची खिंड"},
+  {"id": "test.sample_5", "mr": "हुंकार, सह्याद्री, दऱ्या", "en": "हुंकार, सह्याद्री, दऱ्या"}
+]}

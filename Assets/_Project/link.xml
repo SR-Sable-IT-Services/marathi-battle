@@ -2,4 +2,11 @@
   <!-- Newtonsoft creates these by reflection; keep IL2CPP from stripping them. -->
   <assembly fullname="GanimiKava.Content" preserve="all"/>
   <assembly fullname="GanimiKava.Meta" preserve="all"/>
+  <!-- CreatePrimitive adds these by name. -->
+  <assembly fullname="UnityEngine.PhysicsModule">
+    <type fullname="UnityEngine.BoxCollider" preserve="all"/>
+    <type fullname="UnityEngine.SphereCollider" preserve="all"/>
+    <type fullname="UnityEngine.CapsuleCollider" preserve="all"/>
+    <type fullname="UnityEngine.MeshCollider" preserve="all"/>
+  </assembly>
 </linker>

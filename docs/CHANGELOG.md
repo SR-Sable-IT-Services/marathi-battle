@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Player controller: move, sprint, dodge, crouch/hide, stamina, over-the-shoulder camera, touch controls, keyboard
+  for the Editor, Marathi/English toggle, Marathi text test, player/camera/control data, event bus, font.
 - Fixed: loader crashed on `null` list entries; damaged save values could crash the game.
 - Added level modes, trap spots, difficulty ScriptableObject mirror, robustness tests.
 - Content system: JSON format v1 with starter content and one tutorial level, loader, validator, registry,

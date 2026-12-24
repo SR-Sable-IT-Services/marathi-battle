@@ -20,6 +20,9 @@ namespace GanimiKava.Content
         public readonly Dictionary<string, Achievement> Achievements = new Dictionary<string, Achievement>();
         public readonly Dictionary<string, Chapter> Chapters = new Dictionary<string, Chapter>();
         public readonly Dictionary<string, Level> Levels = new Dictionary<string, Level>();
+        public readonly Dictionary<string, ControlButton> Controls = new Dictionary<string, ControlButton>();
+        public PlayerTuning Player;
+        public CameraTuning Camera;
         public Economy Economy;
         public DailyChallenge Daily;
 

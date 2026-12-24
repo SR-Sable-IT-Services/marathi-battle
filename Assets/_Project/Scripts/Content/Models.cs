@@ -316,6 +316,60 @@ namespace GanimiKava.Content
     }
 
     [JsonObject(ItemRequired = Required.Always)]
+    public sealed class PlayerTuning
+    {
+        public float sprintMultiplier;
+        public float crouchMultiplier;
+        public float turnDegreesPerSecond;
+        public float sprintStaminaPerSecond;
+        public float staminaRegenPerSecond;
+        public float staminaRegenDelaySeconds;
+        public float minStaminaToSprint;
+        public float dodgeStaminaCost;
+        public float dodgeDistance;
+        public float dodgeSeconds;
+        public float dodgeCooldownSeconds;
+        public float movingConcealmentMultiplier;
+        public float gravity;
+        public float standingHeight;
+        public float crouchingHeight;
+        public float bodyRadius;
+        public float joystickDeadZone;
+    }
+
+    [JsonObject(ItemRequired = Required.Always)]
+    public sealed class CameraTuning
+    {
+        public float distance;
+        public float shoulderOffset;
+        public float armLength;
+        public float pivotHeight;
+        public float crouchPivotHeight;
+        public float fieldOfView;
+        public float yawDegreesPerPixel;
+        public float pitchDegreesPerPixel;
+        public float minPitch;
+        public float maxPitch;
+        public float damping;
+        public float collisionRadius;
+    }
+
+    public enum ControlAction { Move, Sprint, Crouch, Dodge }
+
+    public enum ScreenCorner { BottomLeft, BottomRight }
+
+    /// <summary>Default place of one touch control, in 1920x1080 units from a corner.</summary>
+    public sealed class ControlButton : ContentItem
+    {
+        public ControlAction action;
+        public string textKey;
+        public ScreenCorner corner;
+        public float x;
+        public float y;
+        public float size;
+    }
+
+    [JsonObject(ItemRequired = Required.Always)]
     public sealed class ManifestFile
     {
         public string type;

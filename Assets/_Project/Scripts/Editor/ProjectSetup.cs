@@ -103,9 +103,6 @@ namespace GanimiKava.EditorTools
                 if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
                 var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-                var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
-                ground.name = "Ground";
-                ground.transform.localScale = new Vector3(5f, 1f, 5f);
                 EditorSceneManager.SaveScene(scene, BootScenePath);
             }
 

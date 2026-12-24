@@ -1,0 +1,59 @@
+using GanimiKava.Content;
+using GanimiKava.Gameplay;
+using UnityEngine;
+
+namespace GanimiKava.Player
+{
+    /// <summary>Moves the hero body from the engine-free movement rules.</summary>
+    [RequireComponent(typeof(CharacterController))]
+    public sealed class HeroController : MonoBehaviour
+    {
+        private CharacterController body;
+        private Transform visual, view;
+        private PlayerTuning tuning;
+        private PlayerInputState input;
+        private float fallSpeed;
+
+        public HeroMovement Movement { get; private set; }
+        public bool Moving { get; private set; }
+
+        public void Init(PlayerTuning playerTuning, HeroMovement movement, PlayerInputState inputState,
+            Transform heroVisual, Transform cameraPivot)
+        {
+            tuning = playerTuning;
+            Movement = movement;
+            input = inputState;
+            visual = heroVisual;
+            view = cameraPivot;
+            body = GetComponent<CharacterController>();
+            SetHeight(tuning.standingHeight);
+        }
+
+        private void Update()
+        {
+            var move = Movement.Tick(Time.deltaTime, input);
+            var yaw = Quaternion.Euler(0f, view.eulerAngles.y, 0f);
+            var direction = yaw * new Vector3(move.DirectionX, 0f, move.DirectionY);
+            if (move.Dodging && direction == Vector3.zero) direction = transform.forward;
+            Moving = move.Speed > 0f;
+
+            if (direction.sqrMagnitude > 0.001f)
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(direction),
+                    tuning.turnDegreesPerSecond * Time.deltaTime);
+
+            fallSpeed = body.isGrounded ? 2f : fallSpeed + tuning.gravity * Time.deltaTime;
+            body.Move((direction.normalized * move.Speed + Vector3.down * fallSpeed) * Time.deltaTime);
+
+            SetHeight(Movement.Crouching ? tuning.crouchingHeight : tuning.standingHeight);
+        }
+
+        private void SetHeight(float height)
+        {
+            body.radius = tuning.bodyRadius;
+            body.height = height;
+            body.center = new Vector3(0f, height / 2f, 0f);
+            visual.localScale = new Vector3(tuning.bodyRadius * 2f, height / 2f, tuning.bodyRadius * 2f);
+            visual.localPosition = body.center;
+        }
+    }
+}

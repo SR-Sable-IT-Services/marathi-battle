@@ -89,6 +89,9 @@ namespace GanimiKava.Content
                 case "achievements": AddItems(r.Achievements, json, path, errors); break;
                 case "chapters": AddItems(r.Chapters, json, path, errors); break;
                 case "level": AddItem(r.Levels, Convert<Level>(json, path, errors), path, errors); break;
+                case "controls": AddItems(r.Controls, json, path, errors); break;
+                case "player": SetSingle(ref r.Player, Convert<PlayerTuning>(json, path, errors), path, errors); break;
+                case "camera": SetSingle(ref r.Camera, Convert<CameraTuning>(json, path, errors), path, errors); break;
                 case "economy": SetSingle(ref r.Economy, Convert<Economy>(json, path, errors), path, errors); break;
                 case "daily": SetSingle(ref r.Daily, Convert<DailyChallenge>(json, path, errors), path, errors); break;
                 default: errors.Add($"{ManifestPath}: unknown file type '{file.type}' for '{path}'."); break;

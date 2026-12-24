@@ -10,6 +10,7 @@
     <Compile Include="../../../Assets/_Project/Scripts/Core/**/*.cs" />
     <Compile Include="../../../Assets/_Project/Scripts/Content/**/*.cs" />
     <Compile Include="../../../Assets/_Project/Scripts/Meta/**/*.cs" />
+    <Compile Include="../../../Assets/_Project/Scripts/Gameplay/**/*.cs" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
   </ItemGroup>
 </Project>

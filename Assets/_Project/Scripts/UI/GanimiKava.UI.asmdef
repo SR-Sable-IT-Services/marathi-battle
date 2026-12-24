@@ -1,0 +1,7 @@
+{
+  "name": "GanimiKava.UI",
+  "rootNamespace": "GanimiKava.UI",
+  "references": ["GanimiKava.Core", "GanimiKava.Content", "GanimiKava.Gameplay", "GanimiKava.Meta"],
+  "noEngineReferences": false,
+  "autoReferenced": true
+}

@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "move",
+      "action": "move",
+      "textKey": "control.move",
+      "corner": "bottomLeft",
+      "x": 90,
+      "y": 80,
+      "size": 340
+    },
+    {
+      "id": "sprint",
+      "action": "sprint",
+      "textKey": "control.sprint",
+      "corner": "bottomRight",
+      "x": 330,
+      "y": 90,
+      "size": 170
+    },
+    {
+      "id": "dodge",
+      "action": "dodge",
+      "textKey": "control.dodge",
+      "corner": "bottomRight",
+      "x": 110,
+      "y": 190,
+      "size": 190
+    },
+    {
+      "id": "crouch",
+      "action": "crouch",
+      "textKey": "control.crouch",
+      "corner": "bottomRight",
+      "x": 250,
+      "y": 330,
+      "size": 160
+    }
+  ]
+}

@@ -34,6 +34,7 @@ namespace GanimiKava.Content
                 TrapsAndConditions();
                 Progression();
                 Chapters();
+                PlayerAndControls();
                 foreach (var level in r.Levels.Values) LevelRules(level);
             }
 
@@ -230,6 +231,62 @@ namespace GanimiKava.Content
                     Range("daily", "rewardHons", r.Daily.rewardHons, 0, 1000000);
                     foreach (var bonus in r.Daily.streakBonusHons) Range("daily", "streakBonusHons", bonus, 0, 1000000);
                 }
+            }
+
+            private void PlayerAndControls()
+            {
+                var p = r.Player;
+                if (p == null) Fail("player", "missing");
+                else
+                {
+                    Range("player", "sprintMultiplier", p.sprintMultiplier, 1f, 3f);
+                    Range("player", "crouchMultiplier", p.crouchMultiplier, 0.1f, 1f);
+                    Range("player", "turnDegreesPerSecond", p.turnDegreesPerSecond, 90f, 3600f);
+                    Range("player", "sprintStaminaPerSecond", p.sprintStaminaPerSecond, 0f, 200f);
+                    Range("player", "staminaRegenPerSecond", p.staminaRegenPerSecond, 1f, 500f);
+                    Range("player", "staminaRegenDelaySeconds", p.staminaRegenDelaySeconds, 0f, 10f);
+                    Range("player", "minStaminaToSprint", p.minStaminaToSprint, 0f, 100f);
+                    Range("player", "dodgeStaminaCost", p.dodgeStaminaCost, 0f, 100f);
+                    Range("player", "dodgeDistance", p.dodgeDistance, 0.5f, 10f);
+                    Range("player", "dodgeSeconds", p.dodgeSeconds, 0.1f, 2f);
+                    Range("player", "dodgeCooldownSeconds", p.dodgeCooldownSeconds, 0f, 5f);
+                    Range("player", "movingConcealmentMultiplier", p.movingConcealmentMultiplier, 0f, 1f);
+                    Range("player", "gravity", p.gravity, 1f, 100f);
+                    Range("player", "standingHeight", p.standingHeight, 1f, 3f);
+                    Range("player", "crouchingHeight", p.crouchingHeight, 0.5f, p.standingHeight);
+                    Range("player", "bodyRadius", p.bodyRadius, 0.1f, 1f);
+                    Range("player", "joystickDeadZone", p.joystickDeadZone, 0f, 0.9f);
+                }
+
+                var c = r.Camera;
+                if (c == null) Fail("camera", "missing");
+                else
+                {
+                    Range("camera", "distance", c.distance, 1f, 20f);
+                    Range("camera", "shoulderOffset", c.shoulderOffset, -3f, 3f);
+                    Range("camera", "armLength", c.armLength, 0f, 3f);
+                    Range("camera", "pivotHeight", c.pivotHeight, 0.3f, 4f);
+                    Range("camera", "crouchPivotHeight", c.crouchPivotHeight, 0.3f, 4f);
+                    Range("camera", "fieldOfView", c.fieldOfView, 30f, 100f);
+                    Range("camera", "yawDegreesPerPixel", c.yawDegreesPerPixel, 0.01f, 2f);
+                    Range("camera", "pitchDegreesPerPixel", c.pitchDegreesPerPixel, 0.01f, 2f);
+                    Range("camera", "minPitch", c.minPitch, -80f, 0f);
+                    Range("camera", "maxPitch", c.maxPitch, 0f, 80f);
+                    Range("camera", "damping", c.damping, 0f, 2f);
+                    Range("camera", "collisionRadius", c.collisionRadius, 0.01f, 1f);
+                }
+
+                foreach (var button in r.Controls.Values)
+                {
+                    var at = Id("control", button.id);
+                    Text(at, button.textKey);
+                    Range(at, "x", button.x, 0f, 1500f);
+                    Range(at, "y", button.y, 0f, 900f);
+                    Range(at, "size", button.size, 80f, 600f);
+                }
+
+                foreach (ControlAction action in System.Enum.GetValues(typeof(ControlAction)))
+                    if (r.Controls.Values.Count(b => b.action == action) != 1) Fail("controls", $"need exactly one '{action}' control");
             }
 
             private void Chapters()

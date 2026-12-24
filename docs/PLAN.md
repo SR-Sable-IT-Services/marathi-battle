@@ -6,7 +6,7 @@ A step is ticked only after it works in Unity. Checked against BRIEF.md on 2026-
 - [ ] 1. Project setup (written, not verified in Unity): Unity 6 URP, packages, folders, .gitignore, Git LFS, docs
 - [ ] 2. Content system (written; engine-free tests pass; not verified in Unity): JSON formats, manifest, loader,
       validation, registry, service interfaces, save + migration, difficulty math + ScriptableObject mirror
-- [ ] 3. Player controller
+- [ ] 3. Player controller (written; movement tests pass; not verified in Unity)
   - first: Marathi rendering test on a phone (TextMeshPro vs UI Toolkit Advanced Text Generator), bundle
     Noto Sans Devanagari (OFL)
   - third-person move/sprint/dodge/crouch, stamina, Cinemachine camera, touch joystick + buttons, event bus

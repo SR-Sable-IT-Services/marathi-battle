@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": 1,
+  "contentVersion": 2,
   "files": [
     {
       "type": "difficulty",
@@ -57,6 +57,22 @@
     {
       "type": "strings",
       "path": "strings/content.json"
+    },
+    {
+      "type": "player",
+      "path": "player.json"
+    },
+    {
+      "type": "camera",
+      "path": "camera.json"
+    },
+    {
+      "type": "controls",
+      "path": "controls.json"
+    },
+    {
+      "type": "strings",
+      "path": "strings/ui.json"
     }
   ]
 }

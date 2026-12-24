@@ -97,6 +97,17 @@
       ],
       "radius": 5,
       "concealment": 0.6
+    },
+    {
+      "id": "south_grass",
+      "type": "tallGrass",
+      "position": [
+        -12,
+        0,
+        -15
+      ],
+      "radius": 4,
+      "concealment": 0.85
     }
   ],
   "trapSpots": [

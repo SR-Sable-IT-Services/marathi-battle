@@ -5,15 +5,18 @@
 ## First open
 1. Install Git LFS once: `git lfs install`
 2. In Unity Hub install **Unity 6.3 LTS** with **Android Build Support** (SDK, NDK, OpenJDK).
-3. Clone the repo and add the folder in Unity Hub. Open it and wait for packages to import.
-   If asked to enable the new Input System, choose **Yes**.
-4. Menu **Ganimi Kava > Setup > Run Project Setup**, then restart Unity.
-5. **Window > General > Test Runner > EditMode > Run All**. All tests should pass.
-6. Open `Assets/_Project/Scenes/Boot.unity` and press **Play**. You should see a flat ground and
-   "Ganimi Kava content v1 OK" with counts.
-7. Phone build: **File > Build Profiles > Android > Switch Platform**, then **Ganimi Kava > Build > Android APK**.
-   Output: `Builds/GanimiKava.apk`.
-8. Commit what Unity generated (`git add -A`) and push.
+3. Clone the repo, add the folder in Unity Hub and open it. If asked
+   to enable the new Input System, choose **Yes**.
+4. Menu **Ganimi Kava > Setup > Run Project Setup**.
+5. **Edit > Project Settings > UI Toolkit > Enable Advanced Text Generator**. Restart Unity.
+6. **Window > General > Test Runner > EditMode > Run All**. All tests should pass.
+7. Open `Assets/_Project/Scenes/Boot.unity` and press **Play**.
+   - Move **WASD**, sprint **Shift**, crouch **C**, dodge **Space**, drag to look. The on-screen controls also work.
+   - Crouch in the yellow grass: the top left should show "hidden".
+   - **अक्षर चाचणी** (Text test): see which column shows Marathi correctly.
+8. Phone: **File > Build Profiles > Android > Switch Platform**, then **Ganimi Kava > Build > Android APK**
+   (`Builds/GanimiKava.apk`). Repeat the text test there, and try moving and looking with two fingers.
+9. Commit what Unity generated (`git add -A`) and push.
 
 ## Tests without Unity
 `dotnet test tools/dotnet-tests/Tests/Tests.csproj`
